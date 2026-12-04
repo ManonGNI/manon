@@ -37,5 +37,5 @@ ffmpeg -nostdin -v error -y -loop 1 -t 2.8 -i assets/endcard.png \
   -c:v libx264 -crf 17 $OUT/99.mp4
 echo "file '99.mp4'" >> $OUT/list.txt
 ffmpeg -nostdin -v error -y -f concat -safe 0 -i $OUT/list.txt -f lavfi -i anullsrc=r=44100:cl=stereo -shortest \
-  -c:v libx264 -crf 18 -preset slow -pix_fmt yuv420p -c:a aac -movflags +faststart GNI-reel-noel-v3.mp4
-ffprobe -v error -show_entries format=duration -of csv=p=0 GNI-reel-noel-v3.mp4
+  -c:v libx264 -crf 18 -preset slow -pix_fmt yuv420p -c:a aac -movflags +faststart GNI-reel-noel-v4.mp4
+ffprobe -v error -show_entries format=duration -of csv=p=0 GNI-reel-noel-v4.mp4
