@@ -18,16 +18,25 @@ SEGMENTS="
 5983 0.90 1.70 1    les boules arrivent
 5986 3.80 0.90 1    sac rouge
 5989 0.40 1.00 1    le chien en bonnet de Noël
-6001 0.30 1.00 1    boule rouge sur le sapin décoré
 6030 0.20 1.10 1    pied du sapin, boules à facettes
-6034 0.40 2.70 1    le sapin terminé (révélation)
+6001 0.30 1.00 1    boule rouge sur le sapin décoré
+6034 0.00 3.20 1    dézoom de la boule au sapin entier
 "
 i=0; : > $OUT/list.txt
 while read -r clip ss dur speed note; do
   [ -z "$clip" ] && continue
   i=$((i+1)); f=$(printf "%s/%02d.mp4" $OUT $i)
+  PRE=""
+  if [ "$clip" = "6034" ]; then
+    # Dézoom : départ zoomé 2,6x sur la boule rouge à facettes (suivie pendant le recul caméra : x≈408+120t, y≈1032+55t),
+    # arrivée sur le plan entier ; e = smoothstep entre 0,3 s et 2,0 s
+    E="(st(0,clip((t-0.3)/1.7,0,1));ld(0)*ld(0)*(3-2*ld(0)))"
+    Z="(1+1.6*(1-$E))"
+    CX="((408+120*t)*(1-$E)+540*$E)"; CY="((1032+55*t)*(1-$E)+960*$E)"
+    PRE="scale=w='trunc(1080*$Z/2)*2':h='trunc(1920*$Z/2)*2':eval=frame:flags=lanczos,crop=1080:1920:x='clip($CX*$Z-540,0,iw-1080)':y='clip($CY*$Z-960,0,ih-1920)',"
+  fi
   ffmpeg -nostdin -v error -y -ss $ss -t $dur -i "$RUSH/IMG_$clip.MOV" -an \
-    -vf "setpts=PTS/$speed,scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,fps=30,setsar=1,eq=saturation=1.08:contrast=1.03,format=yuv420p" \
+    -vf "${PRE}setpts=PTS/$speed,scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,fps=30,setsar=1,eq=saturation=1.08:contrast=1.03,format=yuv420p" \
     -c:v libx264 -crf 17 -preset medium $f
   echo "file '$(basename $f)'" >> $OUT/list.txt
 done <<< "$SEGMENTS"
@@ -37,5 +46,5 @@ ffmpeg -nostdin -v error -y -loop 1 -t 2.8 -i assets/endcard.png \
   -c:v libx264 -crf 17 $OUT/99.mp4
 echo "file '99.mp4'" >> $OUT/list.txt
 ffmpeg -nostdin -v error -y -f concat -safe 0 -i $OUT/list.txt -f lavfi -i anullsrc=r=44100:cl=stereo -shortest \
-  -c:v libx264 -crf 18 -preset slow -pix_fmt yuv420p -c:a aac -movflags +faststart GNI-reel-noel-v4.mp4
-ffprobe -v error -show_entries format=duration -of csv=p=0 GNI-reel-noel-v4.mp4
+  -c:v libx264 -crf 18 -preset slow -pix_fmt yuv420p -c:a aac -movflags +faststart GNI-reel-noel-v5.mp4
+ffprobe -v error -show_entries format=duration -of csv=p=0 GNI-reel-noel-v5.mp4
