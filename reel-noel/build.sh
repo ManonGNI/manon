@@ -20,31 +20,24 @@ SEGMENTS="
 5989 0.40 1.00 1    le chien en bonnet de Noël
 6030 0.20 1.10 1    pied du sapin, boules à facettes
 6001 0.30 1.00 1    boule rouge sur le sapin décoré
-6034 0.00 3.20 1    dézoom de la boule au sapin entier
 "
+# Les rushs iPhone sont en HDR (HLG / BT.2020) : conversion en SDR BT.709 pour des couleurs justes sur Instagram
+SDR="zscale=tin=arib-std-b67:min=bt2020nc:pin=bt2020:rin=tv:t=linear:npl=100,format=gbrpf32le,zscale=p=bt709,tonemap=hable:desat=0,zscale=t=bt709:m=bt709:r=tv,format=yuv420p"
+TAGS="-colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv"
 i=0; : > $OUT/list.txt
 while read -r clip ss dur speed note; do
   [ -z "$clip" ] && continue
   i=$((i+1)); f=$(printf "%s/%02d.mp4" $OUT $i)
-  PRE=""
-  if [ "$clip" = "6034" ]; then
-    # Dézoom : départ zoomé 2,6x sur la boule rouge à facettes (suivie pendant le recul caméra : x≈408+120t, y≈1032+55t),
-    # arrivée sur le plan entier ; e = smoothstep entre 0,3 s et 2,0 s
-    E="(st(0,clip((t-0.3)/1.7,0,1));ld(0)*ld(0)*(3-2*ld(0)))"
-    Z="(1+1.6*(1-$E))"
-    CX="((408+120*t)*(1-$E)+540*$E)"; CY="((1032+55*t)*(1-$E)+960*$E)"
-    PRE="scale=w='trunc(1080*$Z/2)*2':h='trunc(1920*$Z/2)*2':eval=frame:flags=lanczos,crop=1080:1920:x='clip($CX*$Z-540,0,iw-1080)':y='clip($CY*$Z-960,0,ih-1920)',"
-  fi
   ffmpeg -nostdin -v error -y -ss $ss -t $dur -i "$RUSH/IMG_$clip.MOV" -an \
-    -vf "${PRE}setpts=PTS/$speed,scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,fps=30,setsar=1,eq=saturation=1.08:contrast=1.03,format=yuv420p" \
-    -c:v libx264 -crf 17 -preset medium $f
+    -vf "setpts=PTS/$speed,$SDR,scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,fps=30,setsar=1" \
+    -c:v libx264 -crf 17 -preset medium $TAGS $f
   echo "file '$(basename $f)'" >> $OUT/list.txt
 done <<< "$SEGMENTS"
-# carton final (2,8 s, léger zoom)
-ffmpeg -nostdin -v error -y -loop 1 -t 2.8 -i assets/endcard.png \
-  -vf "scale=1188:2112,zoompan=z='1+0.03*on/84':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=1:s=1080x1920:fps=30,setsar=1,format=yuv420p" \
-  -c:v libx264 -crf 17 $OUT/99.mp4
+# carton final fixe (3 s), converti en BT.709 pour garder le bleu charte exact
+ffmpeg -nostdin -v error -y -loop 1 -framerate 30 -t 3 -i assets/endcard.png \
+  -vf "scale=out_color_matrix=bt709:out_range=tv,setsar=1,format=yuv420p" \
+  -c:v libx264 -crf 12 -tune stillimage $TAGS $OUT/99.mp4
 echo "file '99.mp4'" >> $OUT/list.txt
 ffmpeg -nostdin -v error -y -f concat -safe 0 -i $OUT/list.txt -f lavfi -i anullsrc=r=44100:cl=stereo -shortest \
-  -c:v libx264 -crf 18 -preset slow -pix_fmt yuv420p -c:a aac -movflags +faststart GNI-reel-noel-v5.mp4
-ffprobe -v error -show_entries format=duration -of csv=p=0 GNI-reel-noel-v5.mp4
+  -c:v libx264 -crf 18 -preset slow -pix_fmt yuv420p $TAGS -c:a aac -movflags +faststart GNI-reel-noel-v6.mp4
+ffprobe -v error -show_entries format=duration -of csv=p=0 GNI-reel-noel-v6.mp4
