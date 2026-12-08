@@ -15,7 +15,6 @@ SEGMENTS="
 5972 1.50 3.50 1.25 le sapin arrive (+ le chien)
 5985 1.40 3.80 1.25 les deux filles apportent le sapin
 5983 0.90 1.70 1    les boules arrivent
-5977 2.40 1.70 1    guirlande lumineuse
 5986 3.80 0.90 1    sac rouge
 5989 0.40 1.00 1    le chien en bonnet de Noël
 6001 0.30 1.00 1    boule rouge sur le sapin décoré
@@ -29,8 +28,11 @@ i=0; : > $OUT/list.txt
 while read -r clip ss dur speed note; do
   [ -z "$clip" ] && continue
   i=$((i+1)); f=$(printf "%s/%02d.mp4" $OUT $i)
+  EXTRA=""
+  # Escalier : horizon redressé (penchait de 1,8°) et cadre resserré x1,45 sur l'escalier et la porte (moins de sol vide)
+  [ "$clip" = "2672" ] && EXTRA="rotate=-1.8*PI/180,crop=744:1324:138:24,"
   ffmpeg -nostdin -v error -y -ss $ss -t $dur -i "$RUSH/IMG_$clip.MOV" -an \
-    -vf "setpts=PTS/$speed,$SDR,scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,fps=30,setsar=1" \
+    -vf "setpts=PTS/$speed,$SDR,${EXTRA}scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,fps=30,setsar=1" \
     -c:v libx264 -crf 17 -preset medium $TAGS $f
   echo "file '$(basename $f)'" >> $OUT/list.txt
 done <<< "$SEGMENTS"
@@ -41,5 +43,5 @@ ffmpeg -nostdin -v error -y -framerate 30 -i $OUT/end/%03d.png \
   -c:v libx264 -crf 14 $TAGS $OUT/99.mp4
 echo "file '99.mp4'" >> $OUT/list.txt
 ffmpeg -nostdin -v error -y -f concat -safe 0 -i $OUT/list.txt -f lavfi -i anullsrc=r=44100:cl=stereo -shortest \
-  -c:v libx264 -crf 18 -preset slow -pix_fmt yuv420p $TAGS -c:a aac -movflags +faststart GNI-reel-noel-v9.mp4
-ffprobe -v error -show_entries format=duration -of csv=p=0 GNI-reel-noel-v9.mp4
+  -c:v libx264 -crf 18 -preset slow -pix_fmt yuv420p $TAGS -c:a aac -movflags +faststart GNI-reel-noel-v10.mp4
+ffprobe -v error -show_entries format=duration -of csv=p=0 GNI-reel-noel-v10.mp4
