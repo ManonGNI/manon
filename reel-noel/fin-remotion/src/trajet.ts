@@ -48,12 +48,8 @@ const bezier = (a: Point, c1: Point, c2: Point, b: Point, t: number): Point => {
 // Trajet de la luciole sur toute la fin (image globale)
 export const luciole = (f: number): Point | null => {
   if (f < 0) return null;
-  if (f < DEBUT_FIL) {
-    // arrivée en courbe depuis le haut de l'image jusqu'au sommet de la barre
-    const b = surBarre(DEBUT_FIL, 0);
-    const t = Easing.out(Easing.cubic)(f / DEBUT_FIL);
-    return bezier({ x: 620, y: 260 }, { x: 520, y: 520 }, { x: b.x + 160, y: b.y - 140 }, b, t);
-  }
+  // la luciole naît au bout en haut de la barre, puis la parcourt
+  if (f < DEBUT_FIL) return surBarre(f, 0);
   if (f <= FIN_FIL) return surBarre(f, progressionFil(f));
   if (f <= ENVOL) {
     const p = surBarre(f, 1);
@@ -76,7 +72,7 @@ export const luciole = (f: number): Point | null => {
 };
 
 export const intensiteLuciole = (f: number) =>
-  interpolate(f, [0, 5, FIN_PLUME + 4, FIN_PLUME + 22], [0, 1, 1, 0], {
+  interpolate(f, [0, 7, FIN_PLUME + 4, FIN_PLUME + 22], [0, 1, 1, 0], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });

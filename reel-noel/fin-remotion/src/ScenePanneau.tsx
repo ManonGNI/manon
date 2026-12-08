@@ -26,6 +26,11 @@ export const ScenePanneau: React.FC = () => {
               <feGaussianBlur stdDeviation={4} />
             </filter>
           </defs>
+          {/* la barre est légèrement dorée dès le début */}
+          <g opacity={0.55}>
+            <line x1={b.x1} y1={b.y1} x2={b.x2} y2={b.y2} stroke={OR} strokeWidth={26} strokeLinecap="round" filter="url(#halo-or)" opacity={0.5} />
+            <line x1={b.x1} y1={b.y1} x2={b.x2} y2={b.y2} stroke={OR} strokeWidth={14} strokeLinecap="round" />
+          </g>
           {p > 0 && (
             <g opacity={pouls}>
               <line x1={b.x1} y1={b.y1} x2={xs} y2={ys} stroke={OR} strokeWidth={40} strokeLinecap="round" filter="url(#halo-or)" opacity={0.7} />
