@@ -4,10 +4,15 @@ W, H = 1080, 1920
 BLEU, OR = (0x2B, 0x42, 0x58), (0xD9, 0xAE, 0x57)  # charte : marine #2B4258, or #D9AE57
 img = Image.new("RGB", (W, H), BLEU)
 d = ImageDraw.Draw(img)
-script = ImageFont.truetype("assets/allison-latin-400-normal.ttf", 210)
-d.text((W/2, 640), "Noël s'installe", font=script, fill=OR, anchor="mm")
-d.text((W/2, 800), "au siège", font=script, fill=OR, anchor="mm")
+# phrase sur une seule ligne, taille ajustée pour tenir dans 900 px de large
+TXT = "Noël s'installe au siège"
+size = 210
+while True:
+    script = ImageFont.truetype("assets/allison-latin-400-normal.ttf", size)
+    if d.textlength(TXT, font=script) <= 900: break
+    size -= 2
+d.text((W/2, 760), TXT, font=script, fill=OR, anchor="mm")
 logo = Image.open("assets/nouveau-logo-blanc.png").convert("RGBA")
 lw = 520; logo = logo.resize((lw, int(logo.height*lw/logo.width)), Image.LANCZOS)
-img.paste(logo, ((W-lw)//2, 1020), logo)
+img.paste(logo, ((W-lw)//2, 930), logo)
 img.save("assets/endcard.png")

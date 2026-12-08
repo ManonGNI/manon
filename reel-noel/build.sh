@@ -18,8 +18,9 @@ SEGMENTS="
 5983 0.90 1.70 1    les boules arrivent
 5986 3.80 0.90 1    sac rouge
 5989 0.40 1.00 1    le chien en bonnet de Noël
-6030 0.20 1.10 1    pied du sapin, boules à facettes
 6001 0.30 1.00 1    boule rouge sur le sapin décoré
+6035 0.40 2.60 1    le sapin terminé (la caméra avance)
+6037 0.20 1.80 1    panneau lumineux GNI devant le sapin
 "
 # Les rushs iPhone sont en HDR (HLG / BT.2020) : conversion en SDR BT.709 pour des couleurs justes sur Instagram
 SDR="zscale=tin=arib-std-b67:min=bt2020nc:pin=bt2020:rin=tv:t=linear:npl=100,format=gbrpf32le,zscale=p=bt709,tonemap=hable:desat=0,zscale=t=bt709:m=bt709:r=tv,format=yuv420p"
@@ -39,5 +40,5 @@ ffmpeg -nostdin -v error -y -loop 1 -framerate 30 -t 3 -i assets/endcard.png \
   -c:v libx264 -crf 12 -tune stillimage $TAGS $OUT/99.mp4
 echo "file '99.mp4'" >> $OUT/list.txt
 ffmpeg -nostdin -v error -y -f concat -safe 0 -i $OUT/list.txt -f lavfi -i anullsrc=r=44100:cl=stereo -shortest \
-  -c:v libx264 -crf 18 -preset slow -pix_fmt yuv420p $TAGS -c:a aac -movflags +faststart GNI-reel-noel-v6.mp4
-ffprobe -v error -show_entries format=duration -of csv=p=0 GNI-reel-noel-v6.mp4
+  -c:v libx264 -crf 18 -preset slow -pix_fmt yuv420p $TAGS -c:a aac -movflags +faststart GNI-reel-noel-v7.mp4
+ffprobe -v error -show_entries format=duration -of csv=p=0 GNI-reel-noel-v7.mp4
