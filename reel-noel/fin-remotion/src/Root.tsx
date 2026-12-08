@@ -3,16 +3,16 @@ import { Composition, Folder } from "remotion";
 import { FinFilDore } from "./FinFilDore";
 import { ScenePanneau } from "./ScenePanneau";
 import { SceneEcriture } from "./SceneEcriture";
+import { DUREE_ECRITURE, DUREE_PANNEAU, FONDU } from "./trajet";
 
 export const RemotionRoot: React.FC = () => {
   return (
     <>
       <Folder name="Scenes">
-        <Composition id="Panneau" component={ScenePanneau} durationInFrames={63} fps={30} width={1080} height={1920} />
-        <Composition id="Ecriture" component={SceneEcriture} durationInFrames={110} fps={30} width={1080} height={1920} />
+        <Composition id="Panneau" component={ScenePanneau} durationInFrames={DUREE_PANNEAU} fps={30} width={1080} height={1920} />
+        <Composition id="Ecriture" component={SceneEcriture} durationInFrames={DUREE_ECRITURE} fps={30} width={1080} height={1920} />
       </Folder>
-      {/* 63 + 110 - 15 (fondu) = 158 images */}
-      <Composition id="FinFilDore" component={FinFilDore} durationInFrames={158} fps={30} width={1080} height={1920} />
+      <Composition id="FinFilDore" component={FinFilDore} durationInFrames={DUREE_PANNEAU + DUREE_ECRITURE - FONDU} fps={30} width={1080} height={1920} />
     </>
   );
 };

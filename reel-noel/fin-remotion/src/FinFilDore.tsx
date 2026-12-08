@@ -1,20 +1,59 @@
 import React from "react";
+import { AbsoluteFill, interpolate, useCurrentFrame } from "remotion";
 import { linearTiming, TransitionSeries } from "@remotion/transitions";
 import { fade } from "@remotion/transitions/fade";
+import { DefsLuciole, Eclat, Luciole } from "./Luciole";
 import { ScenePanneau } from "./ScenePanneau";
 import { SceneEcriture } from "./SceneEcriture";
+import { H, W } from "./theme";
+import { DEBUT_ECRITURE_SCENE, DUREE_ECRITURE, DUREE_PANNEAU, FONDU, intensiteLuciole, luciole } from "./trajet";
 
-// Fin du reel : barre du logo → fil doré étincelant → fondu → le fil écrit la phrase → logo
+// Une seule luciole dorée, continue d'une scène à l'autre
+const LucioleGuide: React.FC = () => {
+  const frame = useCurrentFrame();
+  // plus petite quand elle écrit la phrase
+  const rayon = interpolate(frame, [34, 50, DEBUT_ECRITURE_SCENE + 26], [64, 42, 26], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
+  // longue traînée en vol, plus courte quand elle écrit
+  const trainee = interpolate(frame, [DEBUT_ECRITURE_SCENE + 20, DEBUT_ECRITURE_SCENE + 30], [20, 9], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
+  // éclat doré au moment du fondu
+  const force = interpolate(frame, [46, 54, 66], [0, 0.75, 0], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
+  const p = luciole(frame);
+  return (
+    <AbsoluteFill>
+      <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`}>
+        <defs>
+          <DefsLuciole />
+        </defs>
+        {p && <Eclat x={p.x} y={p.y} force={force} />}
+        <Luciole frame={frame} position={luciole} rayon={rayon} trainee={trainee} intensite={intensiteLuciole(frame)} />
+      </svg>
+    </AbsoluteFill>
+  );
+};
+
+// Fin du reel : la luciole illumine la barre du logo → fondu → elle écrit la phrase → logo
 export const FinFilDore: React.FC = () => {
   return (
-    <TransitionSeries>
-      <TransitionSeries.Sequence name="Panneau, barre en fil doré" durationInFrames={63}>
-        <ScenePanneau />
-      </TransitionSeries.Sequence>
-      <TransitionSeries.Transition presentation={fade()} timing={linearTiming({ durationInFrames: 15 })} />
-      <TransitionSeries.Sequence name="Écriture de la phrase" durationInFrames={110}>
-        <SceneEcriture />
-      </TransitionSeries.Sequence>
-    </TransitionSeries>
+    <AbsoluteFill>
+      <TransitionSeries>
+        <TransitionSeries.Sequence name="Panneau, barre illuminée" durationInFrames={DUREE_PANNEAU}>
+          <ScenePanneau />
+        </TransitionSeries.Sequence>
+        <TransitionSeries.Transition presentation={fade()} timing={linearTiming({ durationInFrames: FONDU })} />
+        <TransitionSeries.Sequence name="Écriture de la phrase" durationInFrames={DUREE_ECRITURE}>
+          <SceneEcriture />
+        </TransitionSeries.Sequence>
+      </TransitionSeries>
+      <LucioleGuide />
+    </AbsoluteFill>
   );
 };
