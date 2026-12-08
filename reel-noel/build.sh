@@ -34,11 +34,12 @@ while read -r clip ss dur speed note; do
     -c:v libx264 -crf 17 -preset medium $TAGS $f
   echo "file '$(basename $f)'" >> $OUT/list.txt
 done <<< "$SEGMENTS"
-# carton final fixe (3 s), converti en BT.709 pour garder le bleu charte exact
-ffmpeg -nostdin -v error -y -loop 1 -framerate 30 -t 3 -i assets/endcard.png \
+# carton final animé (3 s) : neige douce sur fond marine charte, converti en BT.709
+python3 -I endcard.py $OUT/end 3
+ffmpeg -nostdin -v error -y -framerate 30 -i $OUT/end/%03d.png \
   -vf "scale=out_color_matrix=bt709:out_range=tv,setsar=1,format=yuv420p" \
-  -c:v libx264 -crf 12 -tune stillimage $TAGS $OUT/99.mp4
+  -c:v libx264 -crf 14 $TAGS $OUT/99.mp4
 echo "file '99.mp4'" >> $OUT/list.txt
 ffmpeg -nostdin -v error -y -f concat -safe 0 -i $OUT/list.txt -f lavfi -i anullsrc=r=44100:cl=stereo -shortest \
-  -c:v libx264 -crf 18 -preset slow -pix_fmt yuv420p $TAGS -c:a aac -movflags +faststart GNI-reel-noel-v8.mp4
-ffprobe -v error -show_entries format=duration -of csv=p=0 GNI-reel-noel-v8.mp4
+  -c:v libx264 -crf 18 -preset slow -pix_fmt yuv420p $TAGS -c:a aac -movflags +faststart GNI-reel-noel-v9.mp4
+ffprobe -v error -show_entries format=duration -of csv=p=0 GNI-reel-noel-v9.mp4
