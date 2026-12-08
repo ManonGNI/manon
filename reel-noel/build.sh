@@ -46,5 +46,5 @@ fi
 ffmpeg -nostdin -v error -y -i $FIN -an -vf "fps=30,setsar=1,format=yuv420p" -c:v libx264 -crf 14 $TAGS $OUT/99.mp4
 echo "file '99.mp4'" >> $OUT/list.txt
 ffmpeg -nostdin -v error -y -f concat -safe 0 -i $OUT/list.txt -f lavfi -i anullsrc=r=44100:cl=stereo -shortest \
-  -c:v libx264 -crf 18 -preset slow -pix_fmt yuv420p $TAGS -c:a aac -movflags +faststart GNI-reel-noel-v20.mp4
-ffprobe -v error -show_entries format=duration -of csv=p=0 GNI-reel-noel-v20.mp4
+  -c:v libx264 -crf 18 -preset slow -pix_fmt yuv420p $TAGS -c:a aac -movflags +faststart GNI-reel-noel-v21.mp4
+ffprobe -v error -show_entries format=duration -of csv=p=0 GNI-reel-noel-v21.mp4

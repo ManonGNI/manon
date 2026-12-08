@@ -1,6 +1,6 @@
 import React from "react";
 import { AbsoluteFill, Easing, Img, interpolate, staticFile, useCurrentFrame } from "remotion";
-import { EPAISSEUR, FIN, longueursVisibles, TRAITS } from "./ecriture";
+import { DEBUT, EPAISSEUR, FIN, longueursVisibles, TRAITS } from "./ecriture";
 import { Neige } from "./Neige";
 import phrase from "./phrase.json";
 import { H, MARINE, OR, OR_CLAIR, W } from "./theme";
@@ -10,7 +10,7 @@ export const SceneEcriture: React.FC = () => {
   const frame = useCurrentFrame();
   const vis = longueursVisibles(frame);
 
-  const logoOp = interpolate(frame, [FIN + 8, FIN + 26], [0, 1], {
+  const logoOp = interpolate(frame, [DEBUT, DEBUT + 24], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
     easing: Easing.out(Easing.cubic),

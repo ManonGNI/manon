@@ -4,14 +4,12 @@ import { DEBUT, FIN, plume } from "./ecriture";
 import type { Point } from "./Luciole";
 
 // Minutage global de la fin (images à 30 i/s)
-export const DUREE_PANNEAU = 63;
+export const DUREE_PANNEAU = 45;
 export const FONDU = 15;
 export const DEBUT_ECRITURE_SCENE = DUREE_PANNEAU - FONDU; // la scène d'écriture commence ici (48)
-export const DUREE_ECRITURE = 248;
+export const DUREE_ECRITURE = 236;
 
-export const DEBUT_FIL = 8; // la luciole commence à descendre la barre
-export const FIN_FIL = 32; // la barre est entièrement dorée
-const ENVOL = 40; // la luciole quitte la barre
+export const ENVOL = 12; // la luciole, née au bas de la barre, s'envole
 const ARRIVEE = DEBUT_ECRITURE_SCENE + DEBUT; // elle commence à écrire (74)
 const FIN_PLUME = DEBUT_ECRITURE_SCENE + FIN; // fin de la phrase (138)
 
@@ -24,13 +22,6 @@ export const barre = (f: number) => {
   const r = bar[i].map((v, k) => v + (bar[j][k] - v) * u);
   return { x1: r[0], y1: r[1], x2: r[2], y2: r[3] };
 };
-
-export const progressionFil = (f: number) =>
-  interpolate(f, [DEBUT_FIL, FIN_FIL], [0, 1], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-    easing: Easing.inOut(Easing.cubic),
-  });
 
 const surBarre = (f: number, p: number): Point => {
   const b = barre(f);
@@ -45,34 +36,42 @@ const bezier = (a: Point, c1: Point, c2: Point, b: Point, t: number): Point => {
   };
 };
 
+// Écriture lissée dans le temps : la luciole glisse sans à-coups sur le trait de plume
+const plumeFluide = (f: number): Point => {
+  let x = 0;
+  let y = 0;
+  let w = 0;
+  for (let k = -6; k <= 6; k++) {
+    const g = Math.exp(-(k * k) / 18);
+    const p = plume(f + k * 0.5);
+    x += p.x * g;
+    y += p.y * g;
+    w += g;
+  }
+  return { x: x / w, y: y / w };
+};
+
 // Trajet de la luciole sur toute la fin (image globale)
 export const luciole = (f: number): Point | null => {
   if (f < 0) return null;
-  // la luciole naît au bout en haut de la barre, puis la parcourt
-  if (f < DEBUT_FIL) return surBarre(f, 0);
-  if (f <= FIN_FIL) return surBarre(f, progressionFil(f));
-  if (f <= ENVOL) {
-    const p = surBarre(f, 1);
-    return { x: p.x + 4 * Math.sin((f - FIN_FIL) / 3), y: p.y - 6 * Math.sin(((f - FIN_FIL) / (ENVOL - FIN_FIL)) * Math.PI) };
-  }
+  // la luciole naît au bas de la barre lumineuse du panneau
+  if (f <= ENVOL) return surBarre(f, 1);
   if (f < ARRIVEE) {
+    // vol en arc, fluide, jusqu'au début de la phrase
     const a = surBarre(ENVOL, 1);
-    const b = plume(DEBUT);
-    const t = Easing.inOut(Easing.cubic)((f - ENVOL) / (ARRIVEE - ENVOL));
-    const p = bezier(a, { x: a.x + 420, y: a.y - 120 }, { x: b.x + 260, y: b.y - 420 }, b, t);
-    // léger vol ondulant, comme une vraie luciole
-    const ond = Math.sin(t * Math.PI);
-    return { x: p.x + 14 * ond * Math.sin(f / 2.7), y: p.y + 12 * ond * Math.cos(f / 3.3) };
+    const b = plumeFluide(DEBUT);
+    const t = Easing.inOut(Easing.sin)((f - ENVOL) / (ARRIVEE - ENVOL));
+    return bezier(a, { x: a.x + 360, y: a.y - 40 }, { x: b.x - 160, y: b.y + 320 }, b, t);
   }
-  if (f <= FIN_PLUME) return plume(f - DEBUT_ECRITURE_SCENE);
+  if (f <= FIN_PLUME) return plumeFluide(f - DEBUT_ECRITURE_SCENE);
   // fin : la luciole s'élève doucement et s'éteint
-  const p = plume(FIN);
+  const p = plumeFluide(FIN);
   const u = f - FIN_PLUME;
   return { x: p.x + 18 * Math.sin(u / 6), y: p.y - 2.2 * u };
 };
 
 export const intensiteLuciole = (f: number) =>
-  interpolate(f, [0, 7, FIN_PLUME + 4, FIN_PLUME + 22], [0, 1, 1, 0], {
+  interpolate(f, [2, 9, FIN_PLUME + 4, FIN_PLUME + 22], [0, 1, 1, 0], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });

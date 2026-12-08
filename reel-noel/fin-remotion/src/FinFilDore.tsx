@@ -6,13 +6,13 @@ import { DefsLuciole, Eclat, Luciole } from "./Luciole";
 import { ScenePanneau } from "./ScenePanneau";
 import { SceneEcriture } from "./SceneEcriture";
 import { H, W } from "./theme";
-import { DEBUT_ECRITURE_SCENE, DUREE_ECRITURE, DUREE_PANNEAU, FONDU, intensiteLuciole, luciole } from "./trajet";
+import { DEBUT_ECRITURE_SCENE, ENVOL, DUREE_ECRITURE, DUREE_PANNEAU, FONDU, intensiteLuciole, luciole } from "./trajet";
 
 // Une seule luciole dorée, continue d'une scène à l'autre
 const LucioleGuide: React.FC = () => {
   const frame = useCurrentFrame();
   // plus petite quand elle écrit la phrase
-  const rayon = interpolate(frame, [34, 50, DEBUT_ECRITURE_SCENE + 26], [64, 42, 26], {
+  const rayon = interpolate(frame, [ENVOL, DEBUT_ECRITURE_SCENE + 26], [42, 26], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
@@ -22,7 +22,7 @@ const LucioleGuide: React.FC = () => {
     extrapolateRight: "clamp",
   });
   // éclat doré au moment du fondu
-  const force = interpolate(frame, [46, 54, 66], [0, 0.75, 0], {
+  const force = interpolate(frame, [DEBUT_ECRITURE_SCENE - 6, DEBUT_ECRITURE_SCENE + 4, DEBUT_ECRITURE_SCENE + 16], [0, 0.6, 0], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
