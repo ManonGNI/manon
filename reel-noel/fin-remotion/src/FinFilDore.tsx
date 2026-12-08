@@ -17,7 +17,7 @@ const LucioleGuide: React.FC = () => {
     extrapolateRight: "clamp",
   });
   // longue traînée en vol, plus courte quand elle écrit
-  const trainee = interpolate(frame, [DEBUT_ECRITURE_SCENE + 20, DEBUT_ECRITURE_SCENE + 30], [20, 9], {
+  const trainee = interpolate(frame, [DEBUT_ECRITURE_SCENE + 20, DEBUT_ECRITURE_SCENE + 30], [20, 14], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });

@@ -1,32 +1,20 @@
-import React, { useMemo } from "react";
+import React from "react";
 import { AbsoluteFill, Easing, Img, interpolate, staticFile, useCurrentFrame } from "remotion";
-import { DEBUT, DEPARTS, FIN, LONGUEUR, avance, plume, TRAITS } from "./ecriture";
-import { DefsLuciole } from "./Luciole";
+import { FIN, xEcriture } from "./ecriture";
 import { Neige } from "./Neige";
 import phrase from "./phrase.json";
 import { H, MARINE, OR, OR_CLAIR, W } from "./theme";
 
-// « Noël s'installe au siège » écrit par la luciole, trait après trait, puis le logo apparaît
+// « Noël s'installe au siège » se révèle en doré derrière la luciole, puis le logo apparaît
 export const SceneEcriture: React.FC = () => {
   const frame = useCurrentFrame();
-
-  // le remplissage doré se révèle derrière la luciole (abscisse maximale atteinte)
-  const xMax = useMemo(() => {
-    let m = phrase.left - 10;
-    const r: number[] = [];
-    for (let f = 0; f <= FIN + 2; f++) {
-      if (f >= DEBUT) m = Math.max(m, plume(f).x);
-      r.push(m);
-    }
-    return r;
-  }, []);
-
-  const trace = LONGUEUR * avance(frame);
-  const revele = frame > FIN ? W : xMax[Math.min(frame, xMax.length - 1)] - 6;
-  const opRemplissage = interpolate(frame, [DEBUT, FIN - 10, FIN + 8], [0.45, 0.8, 1], {
+  const FONDU_BORD = 36; // bord adouci de la révélation, en px
+  // en fin d'écriture, le bord adouci dépasse la dernière lettre pour qu'elle soit entièrement dorée
+  const x = xEcriture(frame) + interpolate(frame, [FIN - 6, FIN + 12], [0, FONDU_BORD + 4], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
+
   const logoOp = interpolate(frame, [FIN + 8, FIN + 26], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
@@ -40,32 +28,27 @@ export const SceneEcriture: React.FC = () => {
       <AbsoluteFill>
         <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`}>
           <defs>
-            <DefsLuciole />
-            <clipPath id="revelation">
-              <rect x={0} y={0} width={Math.max(0, revele)} height={H} />
-            </clipPath>
+            <linearGradient id="bord-revelation" gradientUnits="userSpaceOnUse" x1={x - FONDU_BORD} y1={0} x2={x} y2={0}>
+              <stop offset="0" stopColor="white" />
+              <stop offset="1" stopColor="black" />
+            </linearGradient>
+            <mask id="revelation" maskUnits="userSpaceOnUse" x={0} y={0} width={W} height={H}>
+              <rect x={0} y={0} width={W} height={H} fill="url(#bord-revelation)" />
+            </mask>
             <filter id="lueur" x="-20%" y="-50%" width="140%" height="200%">
               <feGaussianBlur stdDeviation={3} />
             </filter>
           </defs>
-          <g clipPath="url(#revelation)" opacity={opRemplissage}>
+          <g mask="url(#revelation)">
             {phrase.paths.map((d, i) => (
-              <path key={i} d={d} fill={OR} />
+              <path key={`f${i}`} d={d} fill={OR} />
             ))}
-          </g>
-          <g>
-            {TRAITS.map((t, i) => {
-              const vis = Math.max(0, Math.min(t.l, trace - DEPARTS[i]));
-              if (vis <= 0) return null;
-              return (
-                <g key={i}>
-                  <path d={t.d} fill="none" stroke={OR} strokeWidth={6} filter="url(#lueur)" opacity={0.7}
-                    strokeDasharray={`${vis} ${t.l + 1}`} />
-                  <path d={t.d} fill="none" stroke={OR_CLAIR} strokeWidth={2.2}
-                    strokeDasharray={`${vis} ${t.l + 1}`} />
-                </g>
-              );
-            })}
+            {phrase.paths.map((d, i) => (
+              <path key={`h${i}`} d={d} fill="none" stroke={OR} strokeWidth={6} filter="url(#lueur)" opacity={0.6} />
+            ))}
+            {phrase.paths.map((d, i) => (
+              <path key={`c${i}`} d={d} fill="none" stroke={OR_CLAIR} strokeWidth={1.8} opacity={0.9} />
+            ))}
           </g>
         </svg>
       </AbsoluteFill>
