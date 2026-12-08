@@ -1,7 +1,7 @@
 import React, { useMemo } from "react";
 import { AbsoluteFill, Easing, Img, interpolate, staticFile, useCurrentFrame } from "remotion";
 import { DEBUT, DEPARTS, FIN, LONGUEUR, avance, plume, TRAITS } from "./ecriture";
-import { DefsLuciole, LuciolesAmbiance } from "./Luciole";
+import { DefsLuciole } from "./Luciole";
 import { Neige } from "./Neige";
 import phrase from "./phrase.json";
 import { H, MARINE, OR, OR_CLAIR, W } from "./theme";
@@ -27,17 +27,12 @@ export const SceneEcriture: React.FC = () => {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });
-  const opTrait = interpolate(frame, [FIN, FIN + 14], [1, 0], {
-    extrapolateLeft: "clamp",
-    extrapolateRight: "clamp",
-  });
   const logoOp = interpolate(frame, [FIN + 8, FIN + 26], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
     easing: Easing.out(Easing.cubic),
   });
   const logoY = interpolate(logoOp, [0, 1], [18, 0]);
-  const ambiance = interpolate(frame, [0, 30], [0, 0.55], { extrapolateRight: "clamp" });
 
   return (
     <AbsoluteFill style={{ backgroundColor: MARINE }}>
@@ -53,14 +48,12 @@ export const SceneEcriture: React.FC = () => {
               <feGaussianBlur stdDeviation={3} />
             </filter>
           </defs>
-          {/* quelques lucioles dorées flottent en arrière-plan */}
-          <LuciolesAmbiance frame={frame} nombre={10} opacite={ambiance} zone={{ x: 60, y: 260, w: 960, h: 1400 }} />
           <g clipPath="url(#revelation)" opacity={opRemplissage}>
             {phrase.paths.map((d, i) => (
               <path key={i} d={d} fill={OR} />
             ))}
           </g>
-          <g opacity={opTrait}>
+          <g>
             {TRAITS.map((t, i) => {
               const vis = Math.max(0, Math.min(t.l, trace - DEPARTS[i]));
               if (vis <= 0) return null;
