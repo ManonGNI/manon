@@ -7,7 +7,7 @@ import type { Point } from "./Luciole";
 export const DUREE_PANNEAU = 63;
 export const FONDU = 15;
 export const DEBUT_ECRITURE_SCENE = DUREE_PANNEAU - FONDU; // la scène d'écriture commence ici (48)
-export const DUREE_ECRITURE = 160;
+export const DUREE_ECRITURE = 198;
 
 export const DEBUT_FIL = 8; // la luciole commence à descendre la barre
 export const FIN_FIL = 32; // la barre est entièrement dorée

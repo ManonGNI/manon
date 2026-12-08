@@ -4,7 +4,7 @@ import phrase from "./phrase.json";
 
 // Écriture de « Noël s'installe au siège » : chaque lettre est découpée en traits tracés l'un après l'autre
 export const DEBUT = 26; // image (locale à la scène d'écriture) où la luciole commence à écrire
-export const FIN = 112; // écriture ralentie (≈ 2,9 s)
+export const FIN = 150; // écriture lente (≈ 4,1 s)
 
 export const TRAITS = phrase.paths
   .flatMap((d) => d.split(/(?=M)/).map((s) => s.trim()).filter(Boolean))
