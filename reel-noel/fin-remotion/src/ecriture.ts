@@ -1,65 +1,74 @@
-import { getLength, getPointAtLength } from "@remotion/paths";
 import { Easing, interpolate } from "remotion";
-import phrase from "./phrase.json";
+import trace from "./trace.json";
 
-// Écriture de « Noël s'installe au siège » : la luciole avance calmement de gauche à droite
-// en suivant le milieu des lettres, et la phrase dorée se révèle derrière elle.
+// Écriture de « Noël s'installe au siège » : la luciole suit le trait de plume de chaque lettre
+// (squelette calculé par assets/squelette.py), dans l'ordre d'une écriture à la main.
 export const DEBUT = 26; // image (locale à la scène d'écriture) où la luciole commence à écrire
-export const FIN = 200; // ≈ 5,8 s d'écriture, à vitesse régulière
+export const FIN = 200; // ≈ 5,8 s d'écriture
+export const EPAISSEUR = 20; // largeur du trait qui révèle les lettres
 
-const GAUCHE = phrase.left - 6;
-const DROITE = phrase.right + 6;
+type P = { x: number; y: number };
+const dist = (a: P, b: P) => Math.hypot(a.x - b.x, a.y - b.y);
+const VITESSE_LEVEE = 1.4; // entre deux traits, la plume se déplace plus vite
 
-// Hauteur moyenne de l'encre pour chaque colonne de 4 px, lissée : un tracé doux qui épouse les lettres
-const PAS = 4;
-const colonnes = Math.ceil((DROITE - GAUCHE) / PAS) + 1;
-const somme = new Array(colonnes).fill(0);
-const nb = new Array(colonnes).fill(0);
-for (const d of phrase.paths) {
-  for (const s of d.split(/(?=M)/).map((x) => x.trim()).filter(Boolean)) {
-    const l = getLength(s);
-    for (let u = 0; u <= l; u += 3) {
-      const p = getPointAtLength(s, u);
-      if (!p) continue;
-      const c = Math.round((p.x - GAUCHE) / PAS);
-      if (c >= 0 && c < colonnes) {
-        somme[c] += p.y;
-        nb[c] += 1;
-      }
-    }
-  }
-}
-const MILIEU = (phrase.top + phrase.bottom) / 2 + 12;
-const brut = somme.map((s, c) => (nb[c] ? s / nb[c] : MILIEU));
-const RAYON_LISSAGE = 9; // ≈ 36 px
-const lisse = brut.map((_, c) => {
-  let t = 0;
-  let w = 0;
-  for (let k = -RAYON_LISSAGE; k <= RAYON_LISSAGE; k++) {
-    const j = Math.max(0, Math.min(colonnes - 1, c + k));
-    const poids = RAYON_LISSAGE + 1 - Math.abs(k);
-    t += (0.6 * brut[j] + 0.4 * MILIEU) * poids;
-    w += poids;
-  }
-  return t / w;
+export const TRAITS = trace.traits.map((t) => {
+  const pts = t.map(([x, y]) => ({ x, y }));
+  const cumul = [0];
+  for (let i = 1; i < pts.length; i++) cumul.push(cumul[i - 1] + dist(pts[i - 1], pts[i]));
+  return { pts, cumul, l: cumul[cumul.length - 1], d: "M" + t.map(([x, y]) => `${x} ${y}`).join(" L") };
 });
 
-export const avance = (f: number) =>
+// chronologie : levée de plume (déplacement) puis trait, en « longueur-temps »
+const ETAPES: { debut: number; duree: number; trait: number; levee: boolean }[] = [];
+let t0 = 0;
+TRAITS.forEach((t, i) => {
+  if (i > 0) {
+    const d = dist(TRAITS[i - 1].pts[TRAITS[i - 1].pts.length - 1], t.pts[0]) / VITESSE_LEVEE;
+    ETAPES.push({ debut: t0, duree: d, trait: i, levee: true });
+    t0 += d;
+  }
+  ETAPES.push({ debut: t0, duree: t.l, trait: i, levee: false });
+  t0 += t.l;
+});
+const TOTAL = t0;
+
+const avance = (f: number) =>
   interpolate(f, [DEBUT, FIN], [0, 1], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
     easing: Easing.bezier(0.3, 0, 0.7, 1),
   });
 
-// abscisse atteinte par l'écriture
-export const xEcriture = (f: number) => GAUCHE + (DROITE - GAUCHE) * avance(f);
+const surTrait = (i: number, s: number): P => {
+  const t = TRAITS[i];
+  const c = Math.max(0, Math.min(t.l, s));
+  let k = t.cumul.findIndex((v) => v >= c);
+  if (k <= 0) return t.pts[0];
+  const u = (c - t.cumul[k - 1]) / (t.cumul[k] - t.cumul[k - 1] || 1);
+  return { x: t.pts[k - 1].x + (t.pts[k].x - t.pts[k - 1].x) * u, y: t.pts[k - 1].y + (t.pts[k].y - t.pts[k - 1].y) * u };
+};
 
-// position de la luciole qui écrit (images fractionnaires acceptées)
-export const plume = (f: number) => {
-  const x = xEcriture(f);
-  const c = (x - GAUCHE) / PAS;
-  const i = Math.max(0, Math.min(colonnes - 1, Math.floor(c)));
-  const j = Math.min(colonnes - 1, i + 1);
-  const y = lisse[i] + (lisse[j] - lisse[i]) * (c - i);
-  return { x, y };
+// état de l'écriture à l'image f : position de la plume et longueur tracée de chaque trait
+const etat = (f: number) => {
+  const T = TOTAL * avance(f);
+  let e = ETAPES.findIndex((x) => T < x.debut + x.duree);
+  if (e < 0) e = ETAPES.length - 1;
+  const et = ETAPES[e];
+  const u = Math.max(0, Math.min(1, (T - et.debut) / (et.duree || 1)));
+  if (et.levee) {
+    const a = TRAITS[et.trait - 1].pts[TRAITS[et.trait - 1].pts.length - 1];
+    const b = TRAITS[et.trait].pts[0];
+    const v = Easing.inOut(Easing.sin)(u);
+    return { pos: { x: a.x + (b.x - a.x) * v, y: a.y + (b.y - a.y) * v }, trait: et.trait, longueur: 0 };
+  }
+  return { pos: surTrait(et.trait, u * et.duree), trait: et.trait, longueur: u * et.duree };
+};
+
+export const plume = (f: number): P => etat(f).pos;
+
+// longueur visible de chaque trait à l'image f
+export const longueursVisibles = (f: number) => {
+  if (f >= FIN) return TRAITS.map((t) => t.l);
+  const e = etat(f);
+  return TRAITS.map((t, i) => (i < e.trait ? t.l : i === e.trait ? e.longueur : 0));
 };
