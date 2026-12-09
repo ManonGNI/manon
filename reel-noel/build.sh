@@ -14,9 +14,9 @@ SEGMENTS="
 6004 1.30 2.20 1    rattrapée
 5972 1.50 3.50 1.25 le sapin arrive (+ le chien)
 5985 1.40 3.80 1.25 les deux filles apportent le sapin
-5983 0.90 1.70 1    les boules arrivent
 5986 3.80 0.90 1    sac rouge
 5989 0.40 1.00 1    le chien en bonnet de Noël
+5983 0.90 1.70 1    les boules arrivent
 6001 0.30 1.00 1    boule rouge sur le sapin décoré
 6035 0.40 2.60 1    le sapin terminé (la caméra avance)
 "
@@ -46,5 +46,5 @@ fi
 ffmpeg -nostdin -v error -y -i $FIN -an -vf "fps=30,setsar=1,format=yuv420p" -c:v libx264 -crf 14 $TAGS $OUT/99.mp4
 echo "file '99.mp4'" >> $OUT/list.txt
 ffmpeg -nostdin -v error -y -f concat -safe 0 -i $OUT/list.txt -f lavfi -i anullsrc=r=44100:cl=stereo -shortest \
-  -c:v libx264 -crf 18 -preset slow -pix_fmt yuv420p $TAGS -c:a aac -movflags +faststart GNI-reel-noel-v21.mp4
-ffprobe -v error -show_entries format=duration -of csv=p=0 GNI-reel-noel-v21.mp4
+  -c:v libx264 -crf 18 -preset slow -pix_fmt yuv420p $TAGS -c:a aac -movflags +faststart GNI-reel-noel-v22-classique.mp4
+ffprobe -v error -show_entries format=duration -of csv=p=0 GNI-reel-noel-v22-classique.mp4
