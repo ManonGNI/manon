@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Offre Omny - Groupe National Immobilier</title>
+<style>
+@font-face{font-family:M;src:url(fonts/montserrat-latin-400-normal.woff2);font-weight:400}
+@font-face{font-family:M;src:url(fonts/montserrat-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:M;src:url(fonts/montserrat-latin-600-normal.woff2);font-weight:600}
+@font-face{font-family:M;src:url(fonts/montserrat-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:M;src:url(fonts/montserrat-latin-800-normal.woff2);font-weight:800}
+:root{--navy:#2B4258;--gold:#D9AE57;--goldtxt:#8C6A24;--ink:#1E2B38;--grey:#5F6B76;--line:#DDE3EA;--tint:#EEF1F5}
+@page{size:A4;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:M,'Helvetica Neue',Helvetica,Arial,sans-serif;color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.page{width:210mm;height:297mm;position:relative;overflow:hidden;page-break-after:always;background:#fff}
+.page:last-child{page-break-after:auto}
+.wrap{padding:0 16mm}
+strong{font-weight:700}
+
+/* ---------- Co-branding ---------- */
+.brandbar{display:flex;align-items:center;justify-content:space-between}
+.partner{display:flex;align-items:center;gap:4mm;color:#C9D2DC;font-size:7.5pt;font-weight:600;letter-spacing:.06em;text-transform:uppercase;line-height:1.35}
+.partner .tile{background:#fff;border-radius:2.5mm;padding:2.6mm 4mm;display:flex;align-items:center}
+.partner .tile img{display:block;height:7.5mm}
+
+/* ---------- Page 1 : en-tête ---------- */
+.hero{background:var(--navy);color:#fff;padding:10mm 16mm 9mm}
+.hero .gni{height:15mm;display:block}
+.kicker{margin-top:8mm;font-size:8pt;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+h1{margin-top:3mm;font-size:23pt;line-height:1.1;font-weight:800;letter-spacing:-.01em;padding-left:5mm;border-left:1.4mm solid var(--gold);max-width:172mm}
+.hero-bottom{display:flex;align-items:flex-end;justify-content:space-between;gap:10mm;margin-top:6mm}
+.hero-bottom p{font-size:8.8pt;line-height:1.55;color:#D3DAE2;max-width:112mm}
+.hero-bottom p strong{color:#fff}
+.figure{text-align:right;white-space:nowrap}
+.figure .up{font-size:9pt;color:#C9D2DC;font-weight:500}
+.figure .big{font-size:38pt;line-height:1;font-weight:800;letter-spacing:-.02em}
+.figure .big small{font-size:14pt;font-weight:700;letter-spacing:0}
+.figure .down{font-size:9pt;color:#C9D2DC;font-weight:500;margin-top:1mm}
+
+/* ---------- Page 1 : formules ---------- */
+.plans{display:grid;grid-template-columns:1fr 1fr 1fr;margin-top:6mm;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.plan{padding:4.5mm 5mm 4mm;border-left:1px solid var(--line)}
+.plan:first-child{border-left:0;padding-left:0}
+.plan:last-child{padding-right:0}
+.plan.hl{background:var(--tint);border-left:0;box-shadow:inset 0 1.2mm 0 var(--navy);padding-left:5mm;padding-right:5mm}
+.plan.hl + .plan{border-left:0}
+.tag{height:4.5mm;font-size:7pt;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--navy)}
+.plan h3{font-size:14pt;font-weight:800;color:var(--navy);margin-top:1mm}
+.eng{font-size:8pt;color:var(--grey);margin-top:.6mm}
+.pub{font-size:8pt;color:var(--grey);margin-top:3mm}
+.pub s{color:var(--grey)}
+.price{font-size:30pt;line-height:1;font-weight:800;color:var(--navy);letter-spacing:-.02em;margin-top:1mm}
+.price small{font-size:9pt;font-weight:700;letter-spacing:0;margin-left:1.5mm;white-space:nowrap}
+.save{margin-top:3mm;padding-top:2.5mm;border-top:1px solid var(--line);font-size:8.2pt;line-height:1.4;color:var(--ink)}
+.plan.hl .save{border-top-color:#CFD7E0}
+.save strong{color:var(--navy);font-size:10.5pt}
+.feat{list-style:none;margin-top:3mm}
+.feat li{position:relative;padding-left:4mm;font-size:8pt;line-height:1.38;margin-bottom:1.3mm;color:var(--ink)}
+.feat li::before{content:"";position:absolute;left:0;top:2mm;width:2.2mm;height:.5mm;background:var(--navy)}
+.feat .inc{padding-left:0;font-weight:700;color:var(--navy)}
+.feat .inc::before{display:none}
+.soon{font-size:6.8pt;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--goldtxt);white-space:nowrap}
+.note{font-size:7.4pt;line-height:1.5;color:var(--grey);font-style:italic;margin-top:3mm}
+
+/* ---------- Page 1 : bénéfices ---------- */
+h2{font-size:15pt;font-weight:800;color:var(--navy)}
+.gains{margin-top:6mm}
+.gains-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7mm;margin-top:3.5mm}
+.gain{border-top:1.5px solid var(--navy);padding-top:3mm}
+.gain .n{font-size:8pt;font-weight:700;color:var(--grey)}
+.gain h4{font-size:10.5pt;font-weight:700;color:var(--navy);margin-top:1mm}
+.gain p{font-size:8.2pt;line-height:1.5;color:var(--ink);margin-top:1.5mm}
+
+/* ---------- Pied ---------- */
+.foot{position:absolute;left:16mm;right:16mm;bottom:9mm;display:flex;justify-content:space-between;gap:6mm;border-top:1px solid var(--line);padding-top:2.5mm;font-size:7pt;line-height:1.5;color:var(--grey)}
+
+/* ---------- Page 2 ---------- */
+.band{background:var(--navy);padding:5mm 16mm}
+.band .gni{height:11mm;display:block}
+.p2 h2{font-size:15pt;padding-left:4mm;border-left:1.2mm solid var(--gold);line-height:1.15}
+.p2 h2.plain{border-left:0;padding-left:0}
+table{width:100%;border-collapse:collapse;margin-top:3mm;font-size:8.2pt}
+th{background:var(--navy);color:#fff;font-size:7pt;font-weight:700;letter-spacing:.08em;text-transform:uppercase;text-align:left;padding:2.4mm 2.5mm}
+td{padding:1.6mm 2.5mm;border-bottom:1px solid var(--line)}
+.num{text-align:right;white-space:nowrap}
+th.num{text-align:right}
+tr.grp td{background:var(--tint);font-weight:700;color:var(--navy);padding:1.5mm 2.5mm}
+td.gni{font-weight:800;color:var(--navy)}
+td.win{font-weight:700;color:var(--navy)}
+td s{color:var(--grey)}
+.ft th.c,.ft td.c{text-align:center;width:19mm}
+.ft td{padding:1.45mm 2.5mm}
+.ok{color:var(--navy);font-weight:800;font-size:10pt}
+.no{color:#B5BEC8}
+.cta{margin-top:5mm;background:var(--navy);color:#fff;padding:5mm 8mm;display:flex;align-items:center;justify-content:space-between;gap:8mm}
+.cta h3{font-size:13pt;font-weight:800;line-height:1.25}
+.cta p{font-size:8.6pt;line-height:1.5;color:#D3DAE2;margin-top:1.5mm;max-width:105mm}
+.cta .contact{font-size:8.4pt;color:#fff;margin-top:2mm;font-weight:600}
+.btn{background:var(--gold);color:var(--navy);font-weight:800;font-size:8.6pt;letter-spacing:.06em;text-transform:uppercase;padding:4mm 6mm;border-radius:8mm;white-space:nowrap}
+</style>
+</head>
+<body>
+
+<!-- ======================= PAGE 1 ======================= -->
+<section class="page">
+  <header class="hero">
+    <div class="brandbar">
+      <img class="gni" src="img/logo-gni-blanc.png" alt="Groupe National Immobilier">
+      <div class="partner"><span>En partenariat<br>avec</span><span class="tile"><img src="img/logo-omny.png" alt="Omny"></span></div>
+    </div>
+    <p class="kicker">Offre partenaire · Omny</p>
+    <h1>Rendez votre agence visible dans les intelligences artificielles</h1>
+    <div class="hero-bottom">
+      <p>Vos futurs clients préparent désormais leur projet immobilier avec des assistants IA. <strong>Omny</strong> connecte vos annonces à ces outils, fait recommander vos biens et votre agence, et vous transmet des leads qualifiés. Agence du Groupe National Immobilier, vous bénéficiez de <strong>tarifs négociés, inférieurs aux prix publics Omny</strong>.</p>
+      <div class="figure">
+        <div class="up">jusqu'à</div>
+        <div class="big">480 € <small>HT</small></div>
+        <div class="down">économisés sur 12 mois</div>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <div class="plans">
+      <div class="plan">
+        <div class="tag">&nbsp;</div>
+        <h3>Omny Connect</h3>
+        <div class="eng">Engagement 12 mois</div>
+        <div class="pub">Prix public <s>89 € HT / mois</s></div>
+        <div class="price">69 €<small>HT / mois</small></div>
+        <div class="save"><strong>240 € HT</strong> économisés sur 12 mois<br>soit 20 € par mois (−22 %)</div>
+        <ul class="feat">
+          <li>Synchronisation de vos annonces depuis votre logiciel</li>
+          <li>Annonces optimisées pour les IA</li>
+          <li>Recommandation de vos biens et de votre agence dans les IA</li>
+          <li>Leads acquéreurs très qualifiés</li>
+          <li>Radar IA : suivi hebdomadaire de votre visibilité locale</li>
+        </ul>
+      </div>
+      <div class="plan hl">
+        <div class="tag">Pour piloter son secteur</div>
+        <h3>Omny Plus</h3>
+        <div class="eng">Engagement 12 mois</div>
+        <div class="pub">Prix public <s>135 € HT / mois</s></div>
+        <div class="price">109 €<small>HT / mois</small></div>
+        <div class="save"><strong>312 € HT</strong> économisés sur 12 mois<br>soit 26 € par mois (−19 %)</div>
+        <ul class="feat">
+          <li class="inc">Tout Omny Connect, plus :</li>
+          <li>Radar Demande : les projets exprimés par les acheteurs sur votre secteur</li>
+          <li>Radar Marché : annonces concurrentes et baisses de prix, chaque semaine</li>
+          <li>Vitrine agence enrichie <span class="soon">À venir</span></li>
+        </ul>
+      </div>
+      <div class="plan">
+        <div class="tag">Économie maximale</div>
+        <h3>Omny Advanced</h3>
+        <div class="eng">Engagement 12 mois</div>
+        <div class="pub">Prix public <s>199 € HT / mois</s></div>
+        <div class="price">159 €<small>HT / mois</small></div>
+        <div class="save"><strong>480 € HT</strong> économisés sur 12 mois<br>soit 40 € par mois (−20 %)</div>
+        <ul class="feat">
+          <li class="inc">Tout Omny Plus, plus :</li>
+          <li>Leads vendeurs qualifiés pour développer vos prises de mandat</li>
+          <li>Mise en avant de l'historique des biens <span class="soon">À venir</span></li>
+        </ul>
+      </div>
+    </div>
+    <p class="note">Prix barrés : prix publics Omny en vigueur, hors offre Groupe National Immobilier. Formules également disponibles sans engagement (voir page 2).</p>
+
+    <div class="gains">
+      <h2>Ce que vous y gagnez</h2>
+      <div class="gains-grid">
+        <div class="gain"><div class="n">01</div><h4>Être recommandé</h4><p>Vos biens apparaissent quand un particulier décrit son projet à une IA sur votre secteur.</p></div>
+        <div class="gain"><div class="n">02</div><h4>Recevoir des leads qualifiés</h4><p>Des contacts issus de recherches déjà accompagnées et précisées par l'IA Omny.</p></div>
+        <div class="gain"><div class="n">03</div><h4>Piloter votre secteur</h4><p>Les radars vous montrent votre visibilité, la demande locale et les mouvements de la concurrence.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="foot"><span>Offre partenaire Omny réservée aux agences du Groupe National Immobilier · tarifs en € HT, par agence et par mois · décembre 2026</span><span>1/2</span></footer>
+</section>
+
+<!-- ======================= PAGE 2 ======================= -->
+<section class="page p2">
+  <div class="band brandbar">
+    <img class="gni" src="img/logo-gni-blanc.png" alt="Groupe National Immobilier">
+    <div class="partner"><span>En partenariat<br>avec</span><span class="tile"><img src="img/logo-omny.png" alt="Omny"></span></div>
+  </div>
+
+  <div class="wrap" style="padding-top:7mm">
+    <h2>Votre tarif adhérent et votre gain</h2>
+    <table>
+      <thead><tr><th>Formule</th><th>Engagement</th><th class="num">Prix public</th><th class="num">Prix GNI</th><th class="num">Gain / mois</th><th class="num">Gain 12 mois</th><th class="num">Remise</th></tr></thead>
+      <tbody>
+        <tr class="grp"><td colspan="7">Omny Connect</td></tr>
+        <tr><td>Omny Connect</td><td>12 mois</td><td class="num"><s>89 €</s></td><td class="num gni">69 €</td><td class="num win">20 €</td><td class="num win">240 €</td><td class="num">−22 %</td></tr>
+        <tr><td>Omny Connect</td><td>Sans engagement</td><td class="num"><s>99 €</s></td><td class="num gni">89 €</td><td class="num win">10 €</td><td class="num win">120 €</td><td class="num">−10 %</td></tr>
+        <tr class="grp"><td colspan="7">Omny Plus</td></tr>
+        <tr><td>Omny Plus</td><td>12 mois</td><td class="num"><s>135 €</s></td><td class="num gni">109 €</td><td class="num win">26 €</td><td class="num win">312 €</td><td class="num">−19 %</td></tr>
+        <tr><td>Omny Plus</td><td>Sans engagement</td><td class="num"><s>149 €</s></td><td class="num gni">129 €</td><td class="num win">20 €</td><td class="num win">240 €</td><td class="num">−13 %</td></tr>
+        <tr class="grp"><td colspan="7">Omny Advanced</td></tr>
+        <tr><td>Omny Advanced</td><td>12 mois</td><td class="num"><s>199 €</s></td><td class="num gni">159 €</td><td class="num win">40 €</td><td class="num win">480 €</td><td class="num">−20 %</td></tr>
+        <tr><td>Omny Advanced</td><td>Sans engagement</td><td class="num"><s>219 €</s></td><td class="num gni">199 €</td><td class="num win">20 €</td><td class="num win">240 €</td><td class="num">−9 %</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Montants en € HT, par agence. Gain sur 12 mois = (prix public − prix GNI) × 12, à formule et engagement identiques.</p>
+
+    <h2 class="plain" style="margin-top:5.5mm">Ce que comprend chaque formule</h2>
+    <table class="ft">
+      <thead><tr><th>Fonctionnalité</th><th class="c">Connect</th><th class="c">Plus</th><th class="c">Advanced</th></tr></thead>
+      <tbody>
+        <tr><td>Connexion et synchronisation des annonces depuis votre logiciel immobilier</td><td class="c ok">✓</td><td class="c ok">✓</td><td class="c ok">✓</td></tr>
+        <tr><td>Optimisation de la lisibilité des annonces pour les IA</td><td class="c ok">✓</td><td class="c ok">✓</td><td class="c ok">✓</td></tr>
+        <tr><td>Recommandation des biens et de l'agence dans les IA</td><td class="c ok">✓</td><td class="c ok">✓</td><td class="c ok">✓</td></tr>
+        <tr><td>Leads acquéreurs très qualifiés (IA Omny)</td><td class="c ok">✓</td><td class="c ok">✓</td><td class="c ok">✓</td></tr>
+        <tr><td>Radar IA : suivi hebdomadaire de la visibilité locale de l'agence</td><td class="c ok">✓</td><td class="c ok">✓</td><td class="c ok">✓</td></tr>
+        <tr><td>Radar Demande : intentions et projets des acheteurs sur votre secteur</td><td class="c no">—</td><td class="c ok">✓</td><td class="c ok">✓</td></tr>
+        <tr><td>Radar Marché : annonces concurrentes et baisses de prix (hebdomadaire)</td><td class="c no">—</td><td class="c ok">✓</td><td class="c ok">✓</td></tr>
+        <tr><td>Vitrine agence enrichie <span class="soon">À venir</span></td><td class="c no">—</td><td class="c ok">✓</td><td class="c ok">✓</td></tr>
+        <tr><td>Leads vendeurs qualifiés, pour développer vos prises de mandat</td><td class="c no">—</td><td class="c no">—</td><td class="c ok">✓</td></tr>
+        <tr><td>Mise en avant de l'historique des biens à vendre <span class="soon">À venir</span></td><td class="c no">—</td><td class="c no">—</td><td class="c ok">✓</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Les fonctionnalités « à venir » ne sont pas encore disponibles ; aucune date de mise à disposition n'est garantie à ce jour.</p>
+
+    <div class="cta">
+      <div>
+        <h3>Prêt à rendre votre agence visible dans les IA ?</h3>
+        <p>Votre conseiller Groupe National Immobilier vous aide à choisir la formule adaptée et vous accompagne dans la mise en place.</p>
+        <p class="contact">[À COMPLÉTER : e-mail ou téléphone du conseiller]</p>
+      </div>
+      <div class="btn">Contactez votre conseiller</div>
+    </div>
+  </div>
+
+  <footer class="foot"><span>SASU GN IMMO · 453 Route Nationale 7, 13670 Verquières · 494 380 686 R.C.S. Tarascon<br>Offre partenaire Omny. Tarifs en € HT, susceptibles d'évolution. Conditions détaillées auprès de votre conseiller.</span><span>2/2</span></footer>
+</section>
+
+</body>
+</html>
