@@ -9,6 +9,7 @@
    1. URL_PLAQUETTE    → lien vers le PDF « Offre Omny - Groupe National Immobilier » (Drive / WorkDrive, accès en lecture)
    2. EMAIL_CONSEILLER → adresse de contact (ex. adresse commerciale générique)
    3. URL_LOGO_OMNY    → URL publique du fichier logo-omny-email.png (bibliothèque d'images Zoho ou Drive public)
+   4. URL_ICONE_LINKEDIN / URL_ICONE_INSTAGRAM / URL_ICONE_FACEBOOK → URL publiques des fichiers icone-*-email.png
    (Logo GNI : remplacer l'URL lh3.googleusercontent.com aux 2 endroits si vous utilisez logo-blanc-GNI-email.png)
   Variables Zoho conservées du modèle de référence : ${userSignature} et ${Unsubscribe.Désinscription GNI}
 -->
@@ -197,9 +198,9 @@
     <p style="margin:18px 0 0;font-family:Montserrat,'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:11px;line-height:16px;font-weight:bold;letter-spacing:1.2px;text-transform:uppercase;color:#D9AE57;">Une marque nationale. Mille identités locales.</p>
     <p style="margin:22px 0 0;font-family:Montserrat,'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:12px;line-height:18px;font-weight:bold;color:#FFFFFF;">Suivez-nous</p>
     <table align="center" border="0" cellspacing="0" cellpadding="0" style="margin:10px auto 0;"><tr>
-      <td style="padding:0 6px;"><a href="https://www.linkedin.com/company/groupenationalimmobilier/" target="_blank" style="text-decoration:none;"><img src="https://crm.zoho.eu/crm/viewInLineImage?fileContent=704b7aaf8408627a61642485bda5dd5f3a81bc1b29daf0c8b763f2ed5f1054753fb8b2db6f83138f567d963bd97a242cd5d3bdbfba0089c62bd8b8ddff306b4cab7213a33b3bd71b32e0d10886b2d97d0843d0ced64ebae6405d75bcfb29820e" alt="LinkedIn" width="28" height="28" style="display:block;width:28px;height:28px;border:0;"></a></td>
-      <td style="padding:0 6px;"><a href="https://www.instagram.com/groupenationalimmobilier/" target="_blank" style="text-decoration:none;"><img src="https://crm.zoho.eu/crm/viewInLineImage?fileContent=f9c1a0790d66c4d321c204191be2efaea292c8ec22296fb4788b7582a8b589da366e9b2fee41a4367ea6972f05172947b63d2d89e917c88f007ce295769573745af2dc714e44cc488b3241f3c8329f85798f6c0be476fb8fcdb8664896c0faca" alt="Instagram" width="28" height="28" style="display:block;width:28px;height:28px;border:0;"></a></td>
-      <td style="padding:0 6px;"><a href="https://www.facebook.com/groupenationalimmobilier" target="_blank" style="text-decoration:none;"><img src="https://crm.zoho.eu/crm/viewInLineImage?fileContent=d5c3df887ccfb6574fdbc668f329714462770ba44ce679d9d3afd4d8895b5eb24ee2e10e071f14292eac9d1dc5778d427a20f275d6c0f99f03368aa35aa249fa7d55efa3829c327ca7351c92ba8da915abb74127e577f9cfdf577ee07be517e6" alt="Facebook" width="28" height="28" style="display:block;width:28px;height:28px;border:0;"></a></td>
+      <td style="padding:0 6px;"><a href="https://www.linkedin.com/company/groupenationalimmobilier/" target="_blank" style="text-decoration:none;"><img src="URL_ICONE_LINKEDIN" alt="LinkedIn" width="28" height="28" style="display:block;width:28px;height:28px;border:0;"></a></td>
+      <td style="padding:0 6px;"><a href="https://www.instagram.com/groupenationalimmobilier/" target="_blank" style="text-decoration:none;"><img src="URL_ICONE_INSTAGRAM" alt="Instagram" width="28" height="28" style="display:block;width:28px;height:28px;border:0;"></a></td>
+      <td style="padding:0 6px;"><a href="https://www.facebook.com/groupenationalimmobilier" target="_blank" style="text-decoration:none;"><img src="URL_ICONE_FACEBOOK" alt="Facebook" width="28" height="28" style="display:block;width:28px;height:28px;border:0;"></a></td>
     </tr></table>
     <p style="margin:22px 0 0;font-family:Montserrat,'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:10px;line-height:15px;color:#C9D2DC;">Pour ne plus recevoir nos communications, cliquez ici : <a href="${Unsubscribe.Désinscription GNI}" target="_blank" id="Unsubscribe" title="Désinscription GNI" style="color:#FFFFFF;text-decoration:underline;">[Se désabonner]</a></p>
   </td></tr>
