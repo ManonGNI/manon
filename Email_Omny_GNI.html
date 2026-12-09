@@ -8,6 +8,8 @@
   À REMPLACER avant envoi :
    1. URL_PLAQUETTE    → lien vers le PDF « Offre Omny - Groupe National Immobilier » (Drive / WorkDrive, accès en lecture)
    2. EMAIL_CONSEILLER → adresse de contact (ex. adresse commerciale générique)
+   3. URL_LOGO_OMNY    → URL publique du fichier logo-omny-email.png (bibliothèque d'images Zoho ou Drive public)
+   (Logo GNI : remplacer l'URL lh3.googleusercontent.com aux 2 endroits si vous utilisez logo-blanc-GNI-email.png)
   Variables Zoho conservées du modèle de référence : ${userSignature} et ${Unsubscribe.Désinscription GNI}
 -->
 <style>
@@ -38,9 +40,17 @@
   <tr><td class="card" bgcolor="#FFFFFF" style="background-color:#FFFFFF;border-radius:16px;padding:44px 40px 40px;">
     <table width="100%" border="0" cellspacing="0" cellpadding="0">
 
+      <!-- Co-branding partenaire -->
+      <tr><td style="padding:0 0 22px;border-bottom:1px solid #E5DFCC;">
+        <table border="0" cellspacing="0" cellpadding="0"><tr>
+          <td valign="middle" style="padding:0 14px 0 0;font-family:Montserrat,'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:10px;line-height:14px;font-weight:bold;letter-spacing:1.2px;text-transform:uppercase;color:#5F6B76;">En partenariat<br>avec</td>
+          <td valign="middle" style="padding:0 0 0 14px;border-left:2px solid #D9AE57;"><img src="URL_LOGO_OMNY" width="120" height="37" alt="Omny" style="display:block;width:120px;height:auto;border:0;"></td>
+        </tr></table>
+      </td></tr>
+
       <!-- Surtitre + titre -->
-      <tr><td style="padding:0 0 26px;">
-        <p style="margin:0;font-family:Montserrat,'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:11px;line-height:16px;font-weight:bold;letter-spacing:1.2px;text-transform:uppercase;color:#8C6A24;">Offre partenaire · Omny</p>
+      <tr><td style="padding:24px 0 26px;">
+        <p style="margin:0;font-family:Montserrat,'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:11px;line-height:16px;font-weight:bold;letter-spacing:1.2px;text-transform:uppercase;color:#8C6A24;">Offre exclusive adhérents</p>
         <h1 class="h1" style="margin:10px 0 0;padding-left:14px;border-left:3px solid #D9AE57;font-family:Montserrat,'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:24px;line-height:30px;font-weight:bold;color:#2F4A71;">Rendez votre agence visible dans les intelligences artificielles</h1>
       </td></tr>
 
