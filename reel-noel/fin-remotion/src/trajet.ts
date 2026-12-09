@@ -7,7 +7,7 @@ import type { Point } from "./Luciole";
 export const DUREE_PANNEAU = 45;
 export const FONDU = 15;
 export const DEBUT_ECRITURE_SCENE = DUREE_PANNEAU - FONDU; // la scène d'écriture commence ici (48)
-export const DUREE_ECRITURE = 236;
+export const DUREE_ECRITURE = 296; // + 2 s de neige sur la phrase et le logo
 
 export const ENVOL = 12; // la luciole, née au bas de la barre, s'envole
 const ARRIVEE = DEBUT_ECRITURE_SCENE + DEBUT; // elle commence à écrire (74)
