@@ -1,10 +1,10 @@
 import React from "react";
 import { AbsoluteFill, interpolate, OffthreadVideo, random, staticFile, useCurrentFrame } from "remotion";
-import { Neige } from "./Neige";
+import { NeigeSuivie } from "./NeigeSuivie";
 import { H, OR, W } from "./theme";
 
 // Proposition « effets de Noël » : le montage classique + touches discrètes
-// (neige fine, bokeh doré flottant, halos de lumière dorée aux transitions clés, vignettage chaud)
+// (neige fine qui suit les personnes, bokeh doré flottant, halos de lumière dorée aux transitions clés, vignettage chaud)
 export const FIN_RUSHS = 679; // début de la fin animée (22,63 s), qui garde ses propres effets
 const HALOS = [0, 288, FIN_RUSHS]; // ouverture, boule rattrapée → l'équipe, sapin terminé → fin
 
@@ -64,7 +64,7 @@ export const ReelEffets: React.FC = () => {
           />
           <Bokeh frame={frame} />
           <AbsoluteFill style={{ opacity: 0.9 }}>
-            <Neige nombre={60} />
+            <NeigeSuivie />
           </AbsoluteFill>
         </AbsoluteFill>
       )}
