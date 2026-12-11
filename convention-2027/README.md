@@ -41,7 +41,7 @@ assets/css/style.css    direction artistique
 assets/js/config.js     ← contenus et liens paramétrables
 assets/js/main.js       animations, boules à facettes, galerie, compte à rebours, carte
 assets/img/             logos, photos des éditions précédentes, image de partage
-assets/fonts/           polices hébergées localement (Anton, Instrument Serif, Montserrat)
+assets/fonts/           polices hébergées localement (Montserrat, Great Vibes, Instrument Serif)
 ```
 
 ## Prévisualiser en local
