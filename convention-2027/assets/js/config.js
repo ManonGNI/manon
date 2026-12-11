@@ -1,0 +1,124 @@
+/* =====================================================================
+   CONVENTION GNI 2027 — FICHIER DE PARAMÉTRAGE
+   ---------------------------------------------------------------------
+   C'est le SEUL fichier à modifier pour mettre à jour le site :
+   liens d'inscription, horaires, programme, intervenants, frise,
+   photos, informations pratiques, contacts et réseaux sociaux.
+
+   Règles simples :
+   - Gardez les guillemets "..." autour des textes.
+   - Une liste vide [] affiche automatiquement « Annonce à venir ».
+   - Un lien vide "" masque le bouton ou affiche « Bientôt disponible ».
+   ===================================================================== */
+
+window.GNI_CONFIG = {
+
+  /* ---------- 1. LIENS D'INSCRIPTION (boutons externes) ---------- */
+  liens: {
+    // Bouton « DÉCOUVRIR LE PACK FORMATION » (formulaire ou page dédiée)
+    packFormation: "",
+    // Bouton « ACCÉDER À LA BILLETTERIE » (plateforme de billetterie, ex. Billetweb)
+    billetterie: "",
+    // Ouvrir ces liens dans un nouvel onglet ?
+    nouvelOnglet: true
+  },
+
+  /* ---------- 2. DATE & COMPTE À REBOURS ---------- */
+  // Format : AAAA-MM-JJTHH:MM:SS+02:00 (heure de Paris en été)
+  // Remplacez 00:00 par l'heure d'accueil quand elle sera connue.
+  dateEvenement: "2027-06-28T00:00:00+02:00",
+
+  /* ---------- 3. ACTE 01 — CONFÉRENCE (Grotte Cosquer) ---------- */
+  conference: {
+    horaires: "",              // ex. "14h00 — 18h30"  (vide = « Horaires à venir »)
+    // Programme : { heure: "14h00", titre: "Accueil des participants", detail: "" }
+    programme: [],
+    // Intervenants : { nom: "Prénom Nom", role: "Fonction", photo: "assets/img/intervenants/nom.webp" }
+    intervenants: [],
+    // Thématiques : simples textes, ex. "Transmission d'agence"
+    thematiques: [],
+    // Photo du lieu (optionnelle) : "assets/img/lieux/cosquer.webp"
+    photo: ""
+  },
+
+  /* ---------- 4. ACTE 02 — SOIRÉE (R2 Rooftop) ---------- */
+  soiree: {
+    horaires: "",              // ex. "À partir de 19h30"
+    // Photo du lieu (optionnelle). Vide = photo d'ambiance d'une édition précédente.
+    photo: ""
+  },
+
+  /* ---------- 5. FRISE CHRONOLOGIQUE 2007 → 2027 ---------- */
+  // { annee: "2007", titre: "...", texte: "...", photo: "assets/img/..." }
+  // Les entrées « À COMPLÉTER » sont des emplacements réservés : remplacez-les.
+  frise: [
+    { annee: "2007", titre: "La naissance du Groupe", texte: "Des agences indépendantes, une même ambition.", photo: "" },
+    { annee: "20··", titre: "[Jalon à compléter]", texte: "Emplacement réservé : date clé, chiffre ou photo historique.", photo: "" },
+    { annee: "20··", titre: "[Jalon à compléter]", texte: "Emplacement réservé : date clé, chiffre ou photo historique.", photo: "" },
+    { annee: "20··", titre: "[Jalon à compléter]", texte: "Emplacement réservé : date clé, chiffre ou photo historique.", photo: "" },
+    { annee: "2026", titre: "Un nouveau chapitre", texte: "Le Groupe dévoile sa nouvelle identité.", photo: "" },
+    { annee: "2027", titre: "20 ans à Marseille", texte: "Toute la communauté réunie le 28 juin.", photo: "" }
+  ],
+
+  /* ---------- 6. CHIFFRES CLÉS (section 20 ans) ---------- */
+  // Le premier chiffre est mis en avant en très grand. À vérifier avant publication.
+  chiffres: [
+    { valeur: "450", prefixe: "Près de", libelle: "agences partenaires" },
+    { valeur: "20", prefixe: "", libelle: "ans d'histoire collective" },
+    { valeur: "1", prefixe: "", libelle: "réseau d'indépendants" }
+  ],
+
+  /* ---------- 7. GALERIE — ÉDITIONS PRÉCÉDENTES ---------- */
+  // Ajoutez / retirez des photos : { src: "grande image", mini: "miniature", legende: "..." }
+  galerie: [
+    { src: "assets/img/editions/edition-05.webp", mini: "assets/img/editions/edition-05-s.webp", legende: "Photo de groupe" },
+    { src: "assets/img/editions/edition-01.webp", mini: "assets/img/editions/edition-01-s.webp", legende: "Plénière" },
+    { src: "assets/img/editions/edition-03.webp", mini: "assets/img/editions/edition-03-s.webp", legende: "Soirée" },
+    { src: "assets/img/editions/edition-13.webp", mini: "assets/img/editions/edition-13-s.webp", legende: "Esprit d'équipe" },
+    { src: "assets/img/editions/edition-14.webp", mini: "assets/img/editions/edition-14-s.webp", legende: "Live music" },
+    { src: "assets/img/editions/edition-04.webp", mini: "assets/img/editions/edition-04-s.webp", legende: "Dancefloor" },
+    { src: "assets/img/editions/edition-19.webp", mini: "assets/img/editions/edition-19-s.webp", legende: "Golden hour" },
+    { src: "assets/img/editions/edition-15.webp", mini: "assets/img/editions/edition-15-s.webp", legende: "Réunis" },
+    { src: "assets/img/editions/edition-11.webp", mini: "assets/img/editions/edition-11-s.webp", legende: "Conférence" },
+    { src: "assets/img/editions/edition-20.webp", mini: "assets/img/editions/edition-20-s.webp", legende: "Apéritif en terrasse" },
+    { src: "assets/img/editions/edition-02.webp", mini: "assets/img/editions/edition-02-s.webp", legende: "Accueil" },
+    { src: "assets/img/editions/edition-16.webp", mini: "assets/img/editions/edition-16-s.webp", legende: "Rencontres" },
+    { src: "assets/img/editions/edition-22.webp", mini: "assets/img/editions/edition-22-s.webp", legende: "Sur scène" },
+    { src: "assets/img/editions/edition-10.webp", mini: "assets/img/editions/edition-10-s.webp", legende: "Village partenaires" }
+  ],
+
+  /* ---------- 8. INFORMATIONS PRATIQUES ---------- */
+  lieux: {
+    conference: {
+      nom: "Grotte Cosquer",
+      sousTitre: "Cosquer Méditerranée",
+      adresse: "Villa Méditerranée, Promenade Robert Laffont, 13002 Marseille", // À VÉRIFIER
+      lat: 43.2961, lng: 5.3613
+    },
+    soiree: {
+      nom: "R2 Rooftop",
+      sousTitre: "Les Terrasses du Port",
+      adresse: "9 Quai du Lazaret, 13002 Marseille", // À VÉRIFIER
+      lat: 43.3087, lng: 5.3656
+    }
+  },
+  // Texte libre (vide = « Informations à venir »)
+  acces: "",
+  transports: "",
+  hebergements: [],   // { nom: "Hôtel ...", detail: "à 5 min à pied", lien: "https://..." }
+
+  /* ---------- 9. CONTACT, RÉSEAUX, PAGES LÉGALES ---------- */
+  contact: {
+    email: "",        // ex. "convention@..."
+    telephone: ""
+  },
+  reseaux: [
+    { nom: "Instagram", url: "" },
+    { nom: "LinkedIn", url: "" },
+    { nom: "Facebook", url: "" }
+  ],
+  pages: {
+    mentionsLegales: "mentions-legales.html",
+    cgv: "cgv.html"
+  }
+};
