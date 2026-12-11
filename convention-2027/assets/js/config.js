@@ -48,7 +48,7 @@ window.GNI_CONFIG = {
     photo: "assets/img/lieux/r2-coucher-de-soleil.webp",
     // Bandeau photos du lieu : { src: "...", legende: "...", format: "large" | "haut" | "panorama" }
     galerie: [
-      { src: "assets/img/lieux/r2-terrasse.webp", legende: "Golden hour sur le rooftop", format: "large" },
+      { src: "assets/img/lieux/r2-terrasse.webp", legende: "Lumière dorée sur la terrasse", format: "large" },
       { src: "assets/img/lieux/r2-silhouettes.webp", legende: "Coucher de soleil", format: "haut" },
       { src: "assets/img/lieux/r2-vue-marseille.webp", legende: "Vue sur Marseille", format: "panorama" }
     ]
@@ -81,9 +81,9 @@ window.GNI_CONFIG = {
     { src: "assets/img/editions/edition-01.webp", mini: "assets/img/editions/edition-01-s.webp", legende: "Plénière" },
     { src: "assets/img/editions/edition-03.webp", mini: "assets/img/editions/edition-03-s.webp", legende: "Soirée" },
     { src: "assets/img/editions/edition-13.webp", mini: "assets/img/editions/edition-13-s.webp", legende: "Esprit d'équipe" },
-    { src: "assets/img/editions/edition-14.webp", mini: "assets/img/editions/edition-14-s.webp", legende: "Live music" },
-    { src: "assets/img/editions/edition-04.webp", mini: "assets/img/editions/edition-04-s.webp", legende: "Dancefloor" },
-    { src: "assets/img/editions/edition-19.webp", mini: "assets/img/editions/edition-19-s.webp", legende: "Golden hour" },
+    { src: "assets/img/editions/edition-14.webp", mini: "assets/img/editions/edition-14-s.webp", legende: "Concert" },
+    { src: "assets/img/editions/edition-04.webp", mini: "assets/img/editions/edition-04-s.webp", legende: "Piste de danse" },
+    { src: "assets/img/editions/edition-19.webp", mini: "assets/img/editions/edition-19-s.webp", legende: "Lumière dorée" },
     { src: "assets/img/editions/edition-15.webp", mini: "assets/img/editions/edition-15-s.webp", legende: "Réunis" },
     { src: "assets/img/editions/edition-11.webp", mini: "assets/img/editions/edition-11-s.webp", legende: "Conférence" },
     { src: "assets/img/editions/edition-20.webp", mini: "assets/img/editions/edition-20-s.webp", legende: "Apéritif en terrasse" },

@@ -1,6 +1,6 @@
 # Site événementiel — Convention GNI 2027 · 20 Years Together
 
-Site one-page de la Convention annuelle et des 20 ans du Groupe National Immobilier
+Site d’une page de la Convention annuelle et des 20 ans du Groupe National Immobilier
 (lundi 28 juin 2027, Marseille). Direction artistique « Summer Disco » : boule à facettes
 au soleil, ciel bleu délavé, crème, sable, terracotta, grain argentique.
 
