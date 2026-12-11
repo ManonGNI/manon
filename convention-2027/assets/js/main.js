@@ -81,7 +81,7 @@
     var sp = conf.intervenants || [];
     var spHtml = sp.length
       ? sp.map(function (s) { return '<article class="speaker reveal"><div class="speaker__img">' + (s.photo ? '<img src="' + esc(s.photo) + '" alt="' + esc(s.nom) + '" loading="lazy">' : '<span class="q">?</span>') + '</div><h4>' + esc(s.nom) + '</h4><p>' + esc(s.role) + '</p></article>'; }).join('')
-      : [1, 2, 3, 4].map(function () { return '<article class="speaker speaker--soon reveal"><div class="speaker__img"><span class="q">?</span></div><h4>Annonce à venir</h4><p>Intervenant · à dévoiler</p></article>'; }).join('');
+      : '<p class="soon speakers__soon">Intervenants dévoilés prochainement.</p>';
     fill('conf-intervenants', spHtml);
 
     fill('soiree-horaires', soir.horaires ? esc(soir.horaires) : '');
@@ -102,7 +102,7 @@
     if (track) track.innerHTML = fr.map(function (e, i) {
       var todo = /compléter/i.test(e.titre), last = i === fr.length - 1;
       return '<article class="tl' + (todo ? ' tl--todo' : '') + (last ? ' tl--last' : '') + '"><p class="tl__year">' + esc(e.annee) + '</p>' +
-        '<div class="tl__img' + (e.photo ? ' has-img' : '') + '">' + (e.photo ? '<img src="' + esc(e.photo) + '" alt="' + esc(e.titre) + '" loading="lazy">' : 'Photo historique') + '</div>' +
+        (e.photo ? '<div class="tl__img has-img"><img src="' + esc(e.photo) + '" alt="' + esc(e.titre) + '" loading="lazy"></div>' : '') +
         '<h3>' + esc(e.titre) + '</h3><p>' + esc(e.texte) + '</p></article>';
     }).join('');
 
@@ -143,7 +143,8 @@
   function gallery() {
     var items = C.galerie || [], grid = $('[data-gallery]');
     if (!grid) return;
-    grid.innerHTML = items.map(function (g, i) {
+    var VISIBLES = 7;
+    grid.innerHTML = items.slice(0, VISIBLES).map(function (g, i) {
       return '<button class="g reveal" type="button" data-i="' + i + '" data-cap="' + esc(g.legende) + '" aria-label="Agrandir : ' + esc(g.legende) + '">' +
         '<img src="' + esc(g.mini || g.src) + '" srcset="' + esc(g.mini || g.src) + ' 640w, ' + esc(g.src) + ' 1600w" sizes="(max-width: 900px) 50vw, 60vw" alt="' + esc(g.legende) + ' — convention GNI, édition précédente" loading="lazy" decoding="async"></button>';
     }).join('');
@@ -153,6 +154,8 @@
     function open(i) { last = doc.activeElement; show(i); lb.hidden = false; body.style.overflow = 'hidden'; $('[data-lb-close]').focus(); }
     function close() { lb.hidden = true; body.style.overflow = ''; if (last) last.focus(); }
     grid.addEventListener('click', function (e) { var b = e.target.closest('.g'); if (b) open(+b.getAttribute('data-i')); });
+    var all = $('[data-gallery-all]');
+    if (all) { if (items.length > VISIBLES) { all.textContent = 'Voir les ' + items.length + ' photos'; all.addEventListener('click', function () { open(0); }); } else all.parentNode.hidden = true; }
     $('[data-lb-close]').addEventListener('click', close);
     $('[data-lb-prev]').addEventListener('click', function () { show(cur - 1); });
     $('[data-lb-next]').addEventListener('click', function () { show(cur + 1); });

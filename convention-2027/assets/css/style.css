@@ -237,7 +237,7 @@ body.is-ready .hero__bar { opacity: 1; transform: none; }
 /* =====================================================================
    UNE JOURNÉE, DEUX TEMPS FORTS
    ===================================================================== */
-.day { background: var(--ecru); color: var(--nuit); padding: 0 0 clamp(80px, 10vw, 140px); }
+.day { background: var(--ecru); color: var(--nuit); padding: clamp(64px, 7vw, 110px) 0; }
 .day__title { font: 900 calc(clamp(56px, 9vw, 150px) * .8)/.95 var(--f-display); text-transform: uppercase; letter-spacing: -.005em; }
 .day__title em { display: block; text-transform: none; font-size: 1.13em; color: var(--terra-2); letter-spacing: 0; line-height: 1; }
 .day__bar { position: relative; margin-top: clamp(50px, 7vw, 100px); display: grid; grid-template-columns: 1fr 1fr; gap: 24px; padding-top: 34px; }
@@ -255,7 +255,7 @@ body.is-ready .hero__bar { opacity: 1; transform: none; }
 .act1 {
   --mx: 50%; --my: 40%;
   position: relative; overflow: hidden; background: linear-gradient(180deg, #3a4253 0%, #232a39 40%, var(--nuit-3) 100%); color: var(--ecru);
-  padding: clamp(100px, 12vw, 180px) 0 clamp(90px, 10vw, 150px);
+  padding: clamp(64px, 7vw, 110px) 0;
 }
 .act1::before { /* reflets d'eau (caustiques) */
   display: none;
@@ -342,7 +342,7 @@ body.is-ready .hero__bar { opacity: 1; transform: none; }
   --r: 0%;
   position: relative; overflow: hidden; color: var(--nuit);
   background: linear-gradient(180deg, #8e97a4 0%, #b8a59a 18%, #e3b183 36%, #e8954d 58%, var(--terra) 80%, #9c4a1b 100%);
-  padding: clamp(110px, 13vw, 200px) 0 clamp(90px, 10vw, 150px);
+  padding: clamp(70px, 8vw, 120px) 0 clamp(64px, 7vw, 110px);
   clip-path: circle(var(--r) at 50% 100%);
 }
 .no-js .act2, .reduced .act2 { clip-path: none; }
@@ -401,7 +401,7 @@ body.is-ready .hero__bar { opacity: 1; transform: none; }
 /* =====================================================================
    LES 20 ANS
    ===================================================================== */
-.twenty { background: var(--ecru); color: var(--nuit); padding: clamp(100px, 12vw, 180px) 0 clamp(90px, 10vw, 150px); }
+.twenty { background: var(--ecru); color: var(--nuit); padding: clamp(64px, 7vw, 110px) 0; }
 .twenty__hero { display: grid; grid-template-columns: 7fr 5fr; gap: clamp(30px, 5vw, 80px); align-items: center; }
 .twenty__big { position: relative; line-height: .76; }
 .twenty__big-txt {
@@ -470,7 +470,7 @@ body.is-ready .hero__bar { opacity: 1; transform: none; }
 /* =====================================================================
    INSCRIPTIONS — billets de festival
    ===================================================================== */
-.tickets { background: linear-gradient(180deg, #8f98a5 0%, #c4b5ab 55%, #ead0b2 100%); color: var(--nuit); padding: clamp(100px, 12vw, 180px) 0; position: relative; overflow: hidden; }
+.tickets { background: linear-gradient(180deg, #8f98a5 0%, #c4b5ab 55%, #ead0b2 100%); color: var(--nuit); padding: clamp(64px, 7vw, 110px) 0; position: relative; overflow: hidden; }
 .tickets::before {
   content: "20"; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
   font: 900 calc(70vw * .8)/1 var(--f-display); color: rgba(255,255,255,.22); pointer-events: none;
@@ -532,7 +532,7 @@ body.is-ready .hero__bar { opacity: 1; transform: none; }
 /* =====================================================================
    GALERIE
    ===================================================================== */
-.gallery { background: var(--ecru); color: var(--nuit); padding: clamp(100px, 12vw, 180px) 0; }
+.gallery { background: var(--ecru); color: var(--nuit); padding: clamp(64px, 7vw, 110px) 0; }
 .gallery__head { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: end; margin-bottom: clamp(40px, 5vw, 70px); }
 .gallery__title { font: 900 calc(clamp(56px, 8vw, 132px) * .8)/.95 var(--f-display); text-transform: uppercase; }
 .gallery__title em { display: block; text-transform: none; color: var(--terra-2); font-size: 0.72em; line-height: 1.1; }
@@ -579,7 +579,7 @@ body.is-ready .hero__bar { opacity: 1; transform: none; }
 /* =====================================================================
    INFOS PRATIQUES
    ===================================================================== */
-.infos { background: var(--sable); color: var(--nuit); padding: clamp(100px, 12vw, 180px) 0; }
+.infos { background: var(--sable); color: var(--nuit); padding: clamp(64px, 7vw, 110px) 0; }
 .infos__title { font: 900 calc(clamp(56px, 8vw, 132px) * .8)/.95 var(--f-display); text-transform: uppercase; margin-bottom: clamp(50px, 6vw, 90px); }
 .infos__title em { display: block; text-transform: none; color: var(--terra-2); font-size: 1.1em; line-height: 1.05; }
 .infos__layout { display: grid; grid-template-columns: 5fr 6fr; gap: clamp(30px, 6vw, 90px); align-items: start; }
@@ -800,3 +800,55 @@ h1 em, h2 em, h3 em { text-transform: none; line-height: 1.1; padding: 0 .08em; 
 .footer__badge .footer__script { font: 400 clamp(54px, 6vw, 80px)/1 var(--f-script); background: var(--or-grad); -webkit-background-clip: text; background-clip: text; color: transparent; padding: 0 .1em; }
 .tl::before { background: var(--or); }
 .tickets .eyebrow, .timeline .eyebrow { color: var(--nuit); }
+
+/* =====================================================================
+   PAGE RESSERRÉE
+   ===================================================================== */
+.act1__grid { margin-top: clamp(40px, 5vw, 70px); }
+.speakers { margin-top: clamp(36px, 4vw, 56px); display: flex; align-items: baseline; gap: 24px; flex-wrap: wrap; }
+.speakers__title { margin-bottom: 0; }
+.speakers__list:has(.speakers__soon) { display: block; }
+.act2__layout { margin-top: clamp(40px, 5vw, 70px); align-items: center; }
+.arch img { aspect-ratio: 1 / 1; }
+.moments { display: grid; grid-template-columns: 1fr 1fr; column-gap: 30px; margin-top: 30px; }
+.moments li { grid-template-columns: 44px 1fr; gap: 10px; padding: 16px 0; }
+.moments p { font-size: 14px; }
+.venue-gallery { margin-top: clamp(40px, 5vw, 70px); grid-template-columns: repeat(3, 1fr); }
+.vg--large, .vg--haut, .vg--panorama { grid-column: auto; aspect-ratio: 4 / 3; }
+.vg--panorama figcaption, .vg figcaption { font-size: 20px; padding: 30px 16px 12px; }
+.ball--act2 { --d: clamp(120px, 13vw, 190px); margin-bottom: 20px; }
+
+.timeline { height: auto; margin-top: clamp(50px, 6vw, 90px); }
+.timeline__sticky { position: relative; height: auto; padding: 50px 0 60px; }
+.timeline__label { position: static; padding: 0 var(--pad); margin-bottom: 26px; }
+.timeline__track { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 24px; transform: none !important; }
+.tl { padding-top: 22px; }
+.tl__year { font-size: clamp(34px, 3.4vw, 52px); }
+.tl__img { margin: 12px 0; }
+.tl h3 { margin-top: 10px; }
+.figures { margin-top: clamp(50px, 6vw, 90px); }
+.lineup { margin-top: clamp(50px, 6vw, 90px); }
+.lineup__xl { font-size: clamp(40px, 6.4vw, 104px); }
+.lineup__l { font-size: clamp(28px, 4vw, 64px); }
+.lineup__m { font-size: clamp(22px, 2.8vw, 44px); }
+.values { margin-top: clamp(50px, 6vw, 90px); }
+.value h3 { font-size: clamp(28px, 2.8vw, 44px); }
+.gallery__more { margin-top: 26px; text-align: center; }
+.infos__layout { margin-top: 0; }
+@media (max-width: 900px) {
+  .moments { grid-template-columns: 1fr; }
+  .venue-gallery { grid-template-columns: 1fr 1fr; }
+  .vg--large { grid-column: 1 / -1; }
+  .timeline__track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; }
+  .tl { flex: 0 0 62vw; }
+  .arch img { aspect-ratio: 4 / 3; }
+}
+@media (min-width: 901px) {
+  .gallery__grid { grid-auto-rows: clamp(60px, 5.4vw, 82px); }
+  .g:nth-child(1) { grid-column: span 6; grid-row: span 4; }
+  .g:nth-child(2), .g:nth-child(3), .g:nth-child(4), .g:nth-child(5) { grid-column: span 3; grid-row: span 2; }
+  .g:nth-child(6), .g:nth-child(7) { grid-column: span 6; grid-row: span 3; }
+}
+.footer { padding-top: clamp(60px, 7vw, 100px); }
+.footer__sign { font-size: calc(clamp(40px, 6vw, 100px) * .8); }
+.footer__grid { margin-top: 40px; }
