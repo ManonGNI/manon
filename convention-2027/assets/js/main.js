@@ -122,6 +122,43 @@
       $('[data-venue-adresse]', li).innerHTML = esc(l.adresse || 'Marseille') + ' · <a href="https://www.openstreetmap.org/search?query=' + q + '" target="_blank" rel="noopener">Itinéraire</a>';
     });
 
+    // Trajet A → B : durées renseignées, sinon calcul en direct sur Google Maps
+    var A = lieux.conference, B = lieux.soiree, tr = C.trajet || {};
+    if (A && B) {
+      var gm = function (mode) { return 'https://www.google.com/maps/dir/?api=1&origin=' + A.lat + ',' + A.lng + '&destination=' + B.lat + ',' + B.lng + '&travelmode=' + mode; };
+      $$('[data-trip]').forEach(function (el) { el.href = gm(el.getAttribute('data-trip')); el.setAttribute('aria-label', el.textContent.replace(/\s+/g, ' ').trim() + ' — itinéraire sur Google Maps (nouvel onglet)'); });
+      $$('[data-trip-val]').forEach(function (el) { var v = tr[el.getAttribute('data-trip-val')]; if (v) el.textContent = v; else el.innerHTML = 'Calculer <span aria-hidden="true">↗</span>'; });
+      // Distance à vol d'oiseau, calculée à partir des coordonnées
+      var R = 6371, toR = Math.PI / 180, dLat = (B.lat - A.lat) * toR, dLng = (B.lng - A.lng) * toR;
+      var k = 2 * R * Math.asin(Math.sqrt(Math.pow(Math.sin(dLat / 2), 2) + Math.cos(A.lat * toR) * Math.cos(B.lat * toR) * Math.pow(Math.sin(dLng / 2), 2)));
+      var dist = $('[data-trip-dist]');
+      if (dist) dist.textContent = tr.distance ? tr.distance : '≈ ' + k.toFixed(1).replace('.', ',') + ' km à vol d\'oiseau';
+    }
+
+    // Parkings
+    var pk = C.parkings || [];
+    fill('parkings', pk.length
+      ? '<ul class="pk">' + pk.map(function (x, i) {
+          var near = lieux[x.pres];
+          return '<li><span class="p-pin">P' + (pk.length > 1 ? (i + 1) : '') + '</span><div><strong>' + (x.lien ? '<a href="' + esc(x.lien) + '" target="_blank" rel="noopener">' + esc(x.nom) + '</a>' : esc(x.nom)) + '</strong>' +
+            '<small>' + [x.adresse, near ? 'près de ' + near.nom + (x.aPied ? ' · ' + x.aPied + ' à pied' : '') : (x.aPied ? x.aPied + ' à pied' : '')].filter(Boolean).map(esc).join(' · ') + '</small></div></li>';
+        }).join('') + '</ul>'
+      : '<p class="pk__soon">Sélection de parkings conseillés à venir. En attendant&nbsp;:</p><div class="pk__links">' +
+        ['conference', 'soiree'].filter(function (k) { return lieux[k]; }).map(function (k) {
+          var l = lieux[k];
+          return '<a class="pk__link" href="https://www.google.com/maps/search/parking/@' + l.lat + ',' + l.lng + ',16z" target="_blank" rel="noopener"><span class="p-pin">P</span>Près de ' + esc(l.nom) + ' <span aria-hidden="true">↗</span></a>';
+        }).join('') + '</div>');
+
+    // Repères « P » sur le plan schématique (projection simple à partir du point A)
+    var g = $('[data-map-parkings]');
+    if (g && A && pk.length) {
+      g.innerHTML = pk.filter(function (x) { return x.lat && x.lng; }).map(function (x, i) {
+        var px = 372 + (x.lng - A.lng) * 81 * 228, py = 470 - (x.lat - A.lat) * 111 * 228;
+        return '<g transform="translate(' + px.toFixed(0) + ' ' + py.toFixed(0) + ')"><rect x="-13" y="-13" width="26" height="26" rx="5" fill="#2F6FB5"/><text y="6" text-anchor="middle" fill="#fff" font-family="Montserrat" font-weight="800" font-size="15">P</text></g>';
+      }).join('');
+      $$('[data-legend-p]').forEach(function (e) { e.hidden = false; });
+    }
+
     fill('acces', C.acces ? '<p>' + esc(C.acces) + '</p>' : soon('Informations à venir', 'Accès et stationnement pour chacun des deux lieux.'));
     fill('transports', C.transports ? '<p>' + esc(C.transports) + '</p>' : soon('Informations à venir', 'Gare Saint-Charles, aéroport, transports en commun : les détails arrivent.'));
     var h = C.hebergements || [];
@@ -405,17 +442,39 @@
   /* ---------- Carte interactive (chargée sur demande) ---------- */
   function map() {
     var btn = $('[data-map-load]'); if (!btn) return;
+    function load(src, cb) { var t = src.slice(-3) === 'css' ? doc.createElement('link') : doc.createElement('script'); if (t.tagName === 'LINK') { t.rel = 'stylesheet'; t.href = src; t.onload = cb; } else { t.src = src; t.onload = cb; } t.onerror = cb; doc.head.appendChild(t); }
     btn.addEventListener('click', function () {
-      var L = C.lieux || {}, a = L.conference, b = L.soiree;
-      var pad = .006;
-      var minLat = Math.min(a.lat, b.lat) - pad, maxLat = Math.max(a.lat, b.lat) + pad;
-      var minLng = Math.min(a.lng, b.lng) - pad * 2, maxLng = Math.max(a.lng, b.lng) + pad * 2;
-      var live = $('[data-map-live]');
-      live.innerHTML = '<iframe title="Carte des lieux de la convention" loading="lazy" referrerpolicy="no-referrer" src="https://www.openstreetmap.org/export/embed.html?bbox=' +
-        [minLng, minLat, maxLng, maxLat].join('%2C') + '&layer=mapnik"></iframe>';
-      live.hidden = false;
-      $('.map__consent').hidden = true;
+      btn.disabled = true; btn.textContent = 'Chargement…';
+      load('assets/vendor/leaflet/leaflet.css', function () { load('assets/vendor/leaflet/leaflet.js', draw); });
     });
+    function draw() {
+      var L0 = C.lieux || {}, a = L0.conference, b = L0.soiree, live = $('[data-map-live]');
+      live.hidden = false; $('.map__consent').hidden = true;
+      if (!window.L) { // repli : carte OpenStreetMap intégrée
+        var pad = .006;
+        live.innerHTML = '<iframe title="Carte des lieux de la convention" loading="lazy" referrerpolicy="no-referrer" src="https://www.openstreetmap.org/export/embed.html?bbox=' +
+          [Math.min(a.lng, b.lng) - pad * 2, Math.min(a.lat, b.lat) - pad, Math.max(a.lng, b.lng) + pad * 2, Math.max(a.lat, b.lat) + pad].join('%2C') + '&layer=mapnik"></iframe>';
+        return;
+      }
+      live.innerHTML = '<div id="carte"></div>';
+      var m = L.map('carte', { scrollWheelZoom: false, attributionControl: true });
+      m.attributionControl.setPrefix('<a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a>');
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; contributeurs <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>' }).addTo(m);
+      function pin(cls, txt) { return L.divIcon({ className: '', html: '<span class="lf-pin ' + cls + '">' + txt + '</span>', iconSize: [34, 34], iconAnchor: [17, 17] }); }
+      var pts = [];
+      [['conference', 'a', 'A'], ['soiree', 'b', 'B']].forEach(function (v) {
+        var l = L0[v[0]]; if (!l) return;
+        L.marker([l.lat, l.lng], { icon: pin(v[1], v[2]), title: l.nom }).addTo(m).bindPopup('<strong>' + esc(l.nom) + '</strong><br>' + esc(l.adresse || ''));
+        pts.push([l.lat, l.lng]);
+      });
+      if (pts.length === 2) L.polyline(pts, { color: '#C99A45', weight: 3, dashArray: '2 9', lineCap: 'round' }).addTo(m);
+      (C.parkings || []).forEach(function (x) {
+        if (!x.lat || !x.lng) return;
+        L.marker([x.lat, x.lng], { icon: pin('p', 'P'), title: x.nom }).addTo(m).bindPopup('<strong>' + esc(x.nom) + '</strong>' + (x.adresse ? '<br>' + esc(x.adresse) : '') + (x.aPied ? '<br>' + esc(x.aPied) + ' à pied' : ''));
+        pts.push([x.lat, x.lng]);
+      });
+      m.fitBounds(pts, { padding: [50, 50] });
+    }
   }
 
   doc.documentElement.classList.remove('no-js');

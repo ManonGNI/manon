@@ -366,6 +366,25 @@
           </li>
         </ul>
 
+        <div class="trip reveal">
+          <p class="trip__title"><span class="trip__ab"><b>A</b><i></i><b class="b">B</b></span> Entre les deux lieux <small data-trip-dist></small></p>
+          <div class="trip__modes">
+            <a class="trip__mode" data-trip="walking" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="13" cy="4" r="2"/><path d="M10 22l2-7 3 3v6M7 12l3-4 3 1 2 3h3M10 8l-1 6"/></svg>
+              <span><small>À pied</small><strong data-trip-val="aPied">Calculer</strong></span>
+            </a>
+            <a class="trip__mode" data-trip="driving" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16v-4l2-5h12l2 5v4M4 16h16v3h-3v-3M7 16v3H4"/><circle cx="7.5" cy="13" r="1"/><circle cx="16.5" cy="13" r="1"/></svg>
+              <span><small>En voiture</small><strong data-trip-val="enVoiture">Calculer</strong></span>
+            </a>
+          </div>
+        </div>
+
+        <div class="parkings reveal">
+          <p class="parkings__title"><span class="p-pin">P</span> Parkings à proximité</p>
+          <div data-slot="parkings"></div>
+        </div>
+
         <div class="accordion">
           <details class="reveal"><summary>Accès &amp; stationnement</summary><div data-slot="acces"></div></details>
           <details class="reveal"><summary>Transports</summary><div data-slot="transports"></div></details>
@@ -376,20 +395,21 @@
       <div class="map reveal" data-map>
         <svg class="map__art" viewBox="0 0 600 640" aria-hidden="true">
           <defs><pattern id="sea" width="14" height="14" patternUnits="userSpaceOnUse"><path d="M0 7 Q3.5 4 7 7 T14 7" fill="none" stroke="rgba(233,217,191,.12)" stroke-width="1"/></pattern></defs>
-          <rect width="600" height="640" fill="#0F2340"/>
+          <rect width="600" height="640" fill="#1D2433"/>
           <rect width="600" height="640" fill="url(#sea)"/>
-          <path d="M600 0 L600 640 L330 640 L360 560 L345 500 L380 440 L370 380 L395 330 L380 250 L405 180 L398 110 L420 40 L430 0 Z" fill="#E9D9BF"/>
-          <path d="M380 250 L330 262 L326 276 L384 272" fill="#E9D9BF"/>
-          <path d="M345 500 L300 512 L296 528 L352 522" fill="#E9D9BF"/>
-          <path d="M395 330 L355 338 L350 352 L392 350" fill="#E9D9BF"/>
+          <path d="M600 0 L600 640 L330 640 L360 560 L345 500 L380 440 L370 380 L395 330 L380 250 L405 180 L398 110 L420 40 L430 0 Z" fill="#EED2B6"/>
+          <path d="M380 250 L330 262 L326 276 L384 272" fill="#EED2B6"/>
+          <path d="M345 500 L300 512 L296 528 L352 522" fill="#EED2B6"/>
+          <path d="M395 330 L355 338 L350 352 L392 350" fill="#EED2B6"/>
           <path d="M398 110 L470 120 M405 180 L520 170 M380 440 L560 420 M370 380 L470 400" stroke="#D8C3A0" stroke-width="3" fill="none"/>
-          <g class="map__route"><path d="M372 470 C 420 380, 420 250, 402 150" fill="none" stroke="#E2603A" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/></g>
-          <g transform="translate(372 470)"><circle r="20" fill="#0B1A2E"/><text y="7" text-anchor="middle" fill="#F6F1E7" font-family="Anton" font-size="20">A</text></g>
-          <g transform="translate(402 150)"><circle r="20" fill="#E2603A"/><text y="7" text-anchor="middle" fill="#F6F1E7" font-family="Anton" font-size="20">B</text></g>
+          <g data-map-parkings></g>
+          <g class="map__route"><path d="M372 470 C 420 380, 420 250, 402 150" fill="none" stroke="#D4A44F" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/></g>
+          <g transform="translate(372 470)"><circle r="20" fill="#12161F" stroke="#F8F0E4" stroke-width="3"/><text y="7" text-anchor="middle" fill="#F6F1E7" font-family="Montserrat" font-weight="800" font-size="18">A</text></g>
+          <g transform="translate(402 150)"><circle r="20" fill="#D4A44F" stroke="#F8F0E4" stroke-width="3"/><text y="7" text-anchor="middle" fill="#1D2433" font-family="Montserrat" font-weight="800" font-size="18">B</text></g>
           <text x="40" y="590" fill="rgba(233,217,191,.6)" font-family="Instrument Serif" font-style="italic" font-size="30">Mer Méditerranée</text>
-          <text x="440" y="610" fill="#0B1A2E" font-family="Montserrat" font-weight="700" font-size="12" letter-spacing="3">MARSEILLE</text>
+          <text x="440" y="610" fill="#1D2433" font-family="Montserrat" font-weight="700" font-size="12" letter-spacing="3">MARSEILLE</text>
         </svg>
-        <p class="map__legend"><span>A</span> Grotte Cosquer <span class="b">B</span> R2 Rooftop <em>Plan schématique</em></p>
+        <p class="map__legend"><span>A</span> Grotte Cosquer <span class="b">B</span> R2 Rooftop <span class="p" data-legend-p hidden>P</span><b data-legend-p hidden>Parkings</b> <em>Plan schématique</em></p>
         <div class="map__consent">
           <p>La carte interactive est fournie par OpenStreetMap. Elle n'est chargée qu'à votre demande.</p>
           <button class="btn btn--sun btn--sm" type="button" data-map-load>Afficher la carte interactive</button>

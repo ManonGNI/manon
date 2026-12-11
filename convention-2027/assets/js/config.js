@@ -108,6 +108,13 @@ window.GNI_CONFIG = {
       lat: 43.3087, lng: 5.3656
     }
   },
+  // Trajet entre les deux lieux (A → B). Vide = bouton « Calculer » vers Google Maps.
+  // Renseignez des durées vérifiées, ex. aPied: "25 min", enVoiture: "10 min", distance: "2 km".
+  trajet: { aPied: "", enVoiture: "", distance: "" },
+  // Parkings conseillés, affichés sur la carte (repères « P ») et dans la liste.
+  // { nom: "Parking ...", adresse: "...", lat: 43.30, lng: 5.36, pres: "conference" | "soiree", aPied: "3 min", lien: "https://..." }
+  // Vide = liens « Voir les parkings » vers Google Maps autour de chaque lieu.
+  parkings: [],
   // Texte libre (vide = « Informations à venir »)
   acces: "",
   transports: "",
