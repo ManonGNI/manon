@@ -44,8 +44,14 @@ window.GNI_CONFIG = {
   /* ---------- 4. ACTE 02 — SOIRÉE (R2 Rooftop) ---------- */
   soiree: {
     horaires: "",              // ex. "À partir de 19h30"
-    // Photo du lieu (optionnelle). Vide = photo d'ambiance d'une édition précédente.
-    photo: ""
+    // Photo principale (en arche). Vide = photo d'ambiance d'une édition précédente.
+    photo: "assets/img/lieux/r2-coucher-de-soleil.webp",
+    // Bandeau photos du lieu : { src: "...", legende: "...", format: "large" | "haut" | "panorama" }
+    galerie: [
+      { src: "assets/img/lieux/r2-terrasse.webp", legende: "Golden hour sur le rooftop", format: "large" },
+      { src: "assets/img/lieux/r2-silhouettes.webp", legende: "Coucher de soleil", format: "haut" },
+      { src: "assets/img/lieux/r2-vue-marseille.webp", legende: "Vue sur Marseille", format: "panorama" }
+    ]
   },
 
   /* ---------- 5. FRISE CHRONOLOGIQUE 2007 → 2027 ---------- */

@@ -448,6 +448,29 @@ body.is-ready .hero__bottom { transition-delay: 1.5s; }
 .moments h3 { font: 400 26px/1.1 var(--f-display); text-transform: uppercase; letter-spacing: .02em; margin-bottom: 6px; }
 .moments p { font-size: 15px; color: rgba(11,26,46,.85); }
 
+/* Bandeau photos du lieu (R2 Rooftop) */
+.venue-gallery { margin-top: clamp(70px, 9vw, 130px); display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 14px; }
+.vg { position: relative; overflow: hidden; margin: 0; }
+.vg img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: saturate(.92) sepia(.08) contrast(1.04); transition: transform 1.4s var(--ease); }
+.vg:hover img { transform: scale(1.04); }
+.vg::before {
+  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: .28; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+.vg figcaption {
+  position: absolute; left: 0; bottom: 0; z-index: 2; padding: 30px 20px 16px; width: 100%;
+  font: italic 22px/1.1 var(--f-serif); color: var(--creme); background: linear-gradient(transparent, rgba(40,20,10,.55));
+}
+.vg--large { grid-column: span 8; aspect-ratio: 16 / 10; }
+.vg--haut { grid-column: span 4; aspect-ratio: auto; }
+.vg--panorama { grid-column: 1 / -1; aspect-ratio: 21 / 9; }
+.vg--panorama figcaption { font-size: clamp(26px, 3vw, 44px); padding: 60px 30px 26px; }
+@media (max-width: 900px) {
+  .venue-gallery { gap: 8px; }
+  .vg--large, .vg--panorama { grid-column: 1 / -1; aspect-ratio: 4 / 3; }
+  .vg--haut { grid-column: 1 / -1; aspect-ratio: 4 / 5; }
+}
+
 /* =====================================================================
    LES 20 ANS
    ===================================================================== */
