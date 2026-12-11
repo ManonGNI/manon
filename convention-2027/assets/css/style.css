@@ -15,10 +15,10 @@
   --terra: #C99A45;     /* or de la charte (remplace l'orange) */
   --terra-2: #8A6223;
   --soleil: #E9C77F;
-  --or: #D4A04A;        /* or de la boule */
+  --or: #C99A45;        /* or de la boule */
   --or-clair: #F3D08A;
   --or-fonce: #8E6424;
-  --or-grad: linear-gradient(180deg, #F6DC9E 0%, #E2B565 45%, #B8853A 100%);
+  --or-grad: linear-gradient(var(--or), var(--or)); /* doré uni (pas de dégradé) */
   --ciel: #9EA6B2;      /* ciel crépusculaire bleu-gris */
   --ciel-2: #D7CCC3;
   --ciel-3: #6C7687;
@@ -217,7 +217,7 @@ body.is-ready .hero__bar { opacity: 1; transform: none; }
 /* =====================================================================
    BANDEAU SIGNATURE
    ===================================================================== */
-.marquee { background: linear-gradient(90deg, #A87830, #E2B565 50%, #A87830); color: var(--nuit); overflow: hidden; padding: 20px 0; position: relative; z-index: 2; }
+.marquee { background: var(--or); color: var(--nuit); overflow: hidden; padding: 20px 0; position: relative; z-index: 2; }
 .marquee__track { display: flex; width: max-content; animation: marquee 32s linear infinite; }
 .marquee__track span { display: flex; align-items: center; font: 900 calc(clamp(28px, 3.4vw, 46px) * .8)/1 var(--f-display); text-transform: uppercase; white-space: nowrap; letter-spacing: .02em; }
 .marquee__track i { font-style: normal; font-size: .5em; color: var(--nuit); margin: 0 .9em; }
@@ -341,7 +341,7 @@ body.is-ready .hero__bar { opacity: 1; transform: none; }
 .act2 {
   --r: 0%;
   position: relative; overflow: hidden; color: var(--nuit);
-  background: linear-gradient(180deg, #8e97a4 0%, #b8a59a 18%, #e3b183 36%, #e2b565 58%, var(--terra) 80%, #7a5420 100%);
+  background: linear-gradient(180deg, #8e97a4 0%, #b8a59a 25%, #e3b183 60%, #eed2b6 100%);
   padding: clamp(70px, 8vw, 120px) 0 clamp(64px, 7vw, 110px);
   clip-path: circle(var(--r) at 50% 100%);
 }
@@ -437,7 +437,7 @@ body.is-ready .hero__bar { opacity: 1; transform: none; }
 .tl--todo h3 { font: italic 24px/1.1 var(--f-serif); text-transform: none; color: var(--nuit-2); }
 .tl p { margin-top: 6px; font-size: 14px; color: rgba(11,26,46,.72); max-width: 360px; }
 .timeline__progress { position: absolute; left: var(--pad); right: var(--pad); bottom: 50px; height: 2px; background: rgba(11,26,46,.15); }
-.timeline__progress span { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--soleil), var(--terra)); }
+.timeline__progress span { display: block; height: 100%; width: 0; background: var(--or); }
 
 /* Chiffres : un chiffre dominant, les autres subordonnés */
 .figures { margin-top: clamp(90px, 11vw, 160px); display: grid; grid-template-columns: 1.6fr 1fr; gap: 20px 60px; align-items: end; }
@@ -641,7 +641,7 @@ body.is-ready .hero__bar { opacity: 1; transform: none; }
 .footer__grid { margin-top: 60px; display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 40px; }
 .footer__brand img { width: 180px; }
 .footer__badge { margin-top: 28px; display: flex; align-items: center; gap: 12px; }
-.footer__badge b { font: 900 calc(64px * .8)/.95 var(--f-display); background: linear-gradient(180deg, var(--soleil), var(--terra)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.footer__badge b { font: 900 calc(64px * .8)/.95 var(--f-display); background: var(--or-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .footer__badge span { font: italic 20px/1 var(--f-serif); color: var(--sable); }
 .footer h3 { font: 700 11px/1 var(--f-sans); letter-spacing: .26em; text-transform: uppercase; color: var(--soleil); margin-bottom: 18px; }
 .footer li { margin-bottom: 10px; }
@@ -891,10 +891,10 @@ h1 em, h2 em, h3 em { text-transform: none; line-height: 1.1; padding: 0 .08em; 
 @media (max-width: 900px) { .trip__modes { grid-template-columns: 1fr; } }
 
 /* ---------- Doré à la place de l'orange ---------- */
-.btn--sun { --bg: #D4A44F; --fg: var(--nuit); background: var(--or-grad); }
+.btn--sun { --bg: var(--or); --fg: var(--nuit); background: var(--or-grad); }
 .btn--sun::before { background: var(--nuit); }
 .btn--sun:hover { color: var(--ecru); }
-.ticket--direct { --tk-bg: #D9AE5F; --tk-fg: var(--nuit); background: linear-gradient(160deg, #F2D594 0%, #D9AE5F 45%, #B8853A 100%); }
+.ticket--direct { --tk-bg: var(--or); --tk-fg: var(--nuit); background: var(--or); }
 .ticket--direct .ticket__stub { border-left-color: rgba(29,36,51,.35); }
 .ticket__price--big span { color: var(--nuit); }
 .ticket--direct .btn--light { --bg: var(--nuit); --fg: var(--ecru); }
@@ -905,6 +905,7 @@ h1 em, h2 em, h3 em { text-transform: none; line-height: 1.1; padding: 0 .08em; 
 }
 .venue__pin--b, .map__legend span.b, .trip__ab b.b, .lf-pin.b { color: var(--nuit); background: var(--or-grad); }
 .mobile-cta { color: var(--nuit) !important; background: var(--or-grad) !important; }
-.menu { background: linear-gradient(180deg, #F2D594 0%, #D9AE5F 55%, #B8853A 100%); }
+.menu { background: var(--or); }
 .menu a { color: var(--nuit); }
 .menu a small { color: var(--terra-2); }
+.act2__lead { color: var(--nuit); }
