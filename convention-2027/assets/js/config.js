@@ -71,7 +71,7 @@ window.GNI_CONFIG = {
   chiffres: [
     { valeur: "450", prefixe: "Près de", libelle: "agences partenaires" },
     { valeur: "20", prefixe: "", libelle: "ans d'histoire collective" },
-    { valeur: "1", prefixe: "", libelle: "réseau d'indépendants" }
+    { valeur: "1", prefixe: "", libelle: "groupe d'indépendants" }
   ],
 
   /* ---------- 7. GALERIE — ÉDITIONS PRÉCÉDENTES ---------- */
