@@ -144,64 +144,59 @@ body.no-intro .intro { display: none; }
 .menu__date { margin-top: auto; font: italic 26px/1 var(--f-serif); color: var(--nuit); }
 
 /* =====================================================================
-   HERO — 20 : le « 0 » est une boule à facettes au coucher du soleil
+   HERO — « 20 ans ensemble » : boule dorée sous la paillote, garrigue floue
    ===================================================================== */
 .hero {
-  --d: min(46vh, 34vw);                 /* diamètre de la boule */
-  --hz: 64%;                            /* ligne d'horizon depuis le haut */
+  --d: min(50vh, 32vw);                 /* diamètre de la boule */
   position: relative; min-height: 100vh; min-height: 100svh; overflow: hidden;
-  display: flex; isolation: isolate; background: var(--ciel); color: var(--nuit);
+  display: flex; isolation: isolate; background: #9fbcd0; color: var(--nuit);
 }
 .hero__sky {
   position: absolute; inset: 0; z-index: -4;
   background:
-    radial-gradient(38% 46% at 86% 4%, rgba(255,252,240,.95), rgba(255,240,205,.45) 35%, transparent 70%),
-    linear-gradient(180deg, #86aac0 0%, #a3c0d0 22%, #c4d7df calc(var(--hz) - 22%), #e9e3d4 calc(var(--hz) - 5%), #f6e6c8 var(--hz));
+    radial-gradient(45% 40% at 78% 18%, rgba(255,250,236,.55), transparent 70%),
+    linear-gradient(180deg, #6f93ae 0%, #8eacc2 28%, #b3c7d3 52%, #d6dcd8 66%, #e8dfcc 78%);
 }
-.hero__stars {
-  display: none;
-  position: absolute; inset: 0 0 60% 0; opacity: .7;
-  background-image:
-    radial-gradient(1px 1px at 12% 18%, #fff 50%, transparent 51%),
-    radial-gradient(1px 1px at 28% 8%, #fff 50%, transparent 51%),
-    radial-gradient(1.4px 1.4px at 44% 22%, #fff 50%, transparent 51%),
-    radial-gradient(1px 1px at 63% 12%, #fff 50%, transparent 51%),
-    radial-gradient(1px 1px at 78% 26%, #fff 50%, transparent 51%),
-    radial-gradient(1.4px 1.4px at 88% 9%, #fff 50%, transparent 51%),
-    radial-gradient(1px 1px at 6% 40%, #fff 50%, transparent 51%),
-    radial-gradient(1px 1px at 94% 38%, #fff 50%, transparent 51%);
-  animation: twinkle 6s ease-in-out infinite alternate;
+.hero__land { position: absolute; left: -3%; width: 106%; max-width: none; bottom: 0; height: 62%; object-fit: cover; object-position: center bottom; z-index: -3; transform: translateY(var(--py, 0)); }
+/* Brume chaude en bas à gauche pour la lecture du texte */
+.hero::before {
+  content: ""; position: absolute; inset: 0; z-index: -2; pointer-events: none;
+  background: radial-gradient(70% 55% at 18% 92%, rgba(246,236,214,.85), rgba(246,236,214,.35) 50%, transparent 75%);
 }
-@keyframes twinkle { to { opacity: .35; } }
-/* Mer : bande argentée qui capte la dernière lumière */
-.hero__sea {
-  position: absolute; left: 0; right: 0; top: var(--hz); height: 7%; z-index: -3;
-  background:
-    repeating-linear-gradient(180deg, rgba(255,255,255,0) 0 4px, rgba(255,255,255,.28) 4px 5px),
-    linear-gradient(180deg, #bcd0d6 0%, #8fb0c0 40%, #6f96ac 100%);
-}
-/* Sable du soir */
-.hero__sand {
-  position: absolute; left: 0; right: 0; top: calc(var(--hz) + 7%); bottom: 0; z-index: -3;
-  background:
-    radial-gradient(70% 90% at 50% 0%, rgba(255,250,235,.55), transparent 70%),
-    linear-gradient(180deg, #efe0c4 0%, #e5cfaa 35%, #d8bb90 75%, #cba97c 100%);
-}
-.hero__sand::before { /* texture de sable */
-  content: ""; position: absolute; inset: 0; opacity: .5; mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.4' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23s)'/%3E%3C/svg%3E");
-}
-/* Ruban lumineux or (clin d'œil au trait or du G) */
-.hero__ribbon { display: none; position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; }
-.hero__ribbon path {
-  fill: none; stroke: #ffd894; stroke-width: 3; stroke-linecap: round;
-  filter: drop-shadow(0 0 6px rgba(255,200,110,.95)) drop-shadow(0 0 22px rgba(242,165,65,.7));
-  stroke-dasharray: 2600; stroke-dashoffset: 2600;
-}
-body.is-ready .hero__ribbon path { animation: ribbon 3.2s var(--ease-out) 1.4s forwards; }
-@keyframes ribbon { to { stroke-dashoffset: 0; } }
 
-/* Reflets lumineux de la boule (points qui balaient la scène) */
+/* Paillote + boule suspendue */
+.hero__hang { position: absolute; inset: 0; z-index: -1; pointer-events: none; transform: translateY(var(--py, 0)); }
+.hero__thatch {
+  position: absolute; top: -4vh; left: 14vw; width: min(64vw, 1100px); height: auto;
+  max-width: none; filter: blur(1.6px) drop-shadow(0 18px 24px rgba(60,40,20,.2));
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%);
+  transform-origin: 50% 0; animation: breeze 9s ease-in-out infinite;
+}
+@keyframes breeze { 0%, 100% { transform: skewX(0deg); } 50% { transform: skewX(-1.2deg); } }
+.hero__hang .ball--hero {
+  position: absolute; width: var(--d); height: var(--d);
+  left: calc(72% - var(--d) / 2); top: clamp(150px, 22vh, 230px);
+  transform-origin: 50% calc(-1 * clamp(150px, 22vh, 230px)); animation: swing 7s ease-in-out infinite;
+}
+.ball { position: relative; }
+.ball__canvas { position: relative; width: 100%; height: 100%; display: block; z-index: 1; filter: drop-shadow(0 30px 40px rgba(70,50,20,.28)); }
+.ball__chain {
+  position: absolute; left: 50%; bottom: calc(100% - 4px); width: 6px; height: 60vh; transform: translateX(-50%); z-index: 2;
+  background: repeating-linear-gradient(180deg, #b8b2a6 0 5px, #6e6a62 5px 6px, transparent 6px 8px, #d8d2c6 8px 12px, #6e6a62 12px 13px, transparent 13px 15px);
+  -webkit-mask: linear-gradient(90deg, transparent 0 1px, #000 1px 5px, transparent 5px); mask: linear-gradient(90deg, transparent 0 1px, #000 1px 5px, transparent 5px);
+}
+.ball__chain::after { /* anneau */
+  content: ""; position: absolute; left: 50%; bottom: -10px; width: 16px; height: 16px; transform: translateX(-50%);
+  border: 3px solid #a9a397; border-radius: 50%;
+}
+.ball__thread { position: absolute; left: 50%; bottom: 100%; width: 1px; height: 100vh; transform: translateX(-50%); background: linear-gradient(rgba(11,26,46,.12), rgba(11,26,46,.5)); }
+.ball__thread::after { content: ""; position: absolute; left: 50%; bottom: -2px; width: 12px; height: 12px; transform: translateX(-50%); border: 2px solid #8b8f95; border-radius: 50%; }
+.ball__glow { position: absolute; inset: -30%; border-radius: 50%; z-index: 0; background: radial-gradient(circle, rgba(255,246,222,.5), rgba(255,236,200,.16) 40%, transparent 65%); }
+@keyframes swing { 0%, 100% { transform: rotate(.7deg); } 50% { transform: rotate(-.7deg); } }
+body.is-loading .ball--hero { opacity: 0; }
+body.is-ready .ball--hero { opacity: 1; transition: opacity 1.4s var(--ease-out) .6s; }
+
+/* Reflets de soleil */
 .spots { position: absolute; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
 .spot {
   position: absolute; border-radius: 50%;
@@ -211,76 +206,59 @@ body.is-ready .hero__ribbon path { animation: ribbon 3.2s var(--ease-out) 1.4s f
 }
 @keyframes sweep { from { transform: translateX(-12vw); opacity: 0; } 15%, 85% { opacity: var(--o, .8); } to { transform: translateX(12vw); opacity: 0; } }
 
-/* Le « 2 » + la boule */
-.hero__mark {
-  position: absolute; left: 50%; top: calc(var(--hz) - var(--d) * 1.18); z-index: -2;
-  display: flex; align-items: flex-end; gap: calc(var(--d) * .04);
-  transform: translate(-50%, var(--rise, 0)); will-change: transform;
-}
-.hero__two {
-  font: 400 calc(var(--d) * 1.37)/.73 var(--f-display); letter-spacing: -.02em; padding-bottom: .09em; margin-bottom: -.09em;
-  background: linear-gradient(180deg, #ea7048 0%, var(--terra) 45%, var(--terra-2) 100%);
-  -webkit-background-clip: text; background-clip: text; color: transparent;
-  filter: drop-shadow(0 26px 40px rgba(120,60,30,.22));
-}
-.ball { position: relative; width: var(--d); height: var(--d); }
-.ball__canvas { position: relative; width: 100%; height: 100%; display: block; z-index: 1; }
-.ball__thread {
-  position: absolute; left: 50%; bottom: 100%; width: 1px; height: 100vh; transform: translateX(-50%);
-  background: linear-gradient(rgba(11,26,46,.12), rgba(11,26,46,.55));
-}
-.ball__thread::after { /* anneau d'attache */
-  content: ""; position: absolute; left: 50%; bottom: -2px; width: 12px; height: 12px; transform: translateX(-50%);
-  border: 2px solid #8b8f95; border-radius: 50%;
-}
-.ball__glow {
-  position: absolute; inset: -30%; border-radius: 50%; z-index: 0;
-  background: radial-gradient(circle, rgba(255,255,255,.55), rgba(255,240,210,.18) 40%, transparent 65%);
-}
-/* Balancement doux de la boule suspendue */
-.ball { transform-origin: 50% -60vh; animation: swing 7s ease-in-out infinite; }
-@keyframes swing { 0%, 100% { transform: rotate(.5deg); } 50% { transform: rotate(-.5deg); } }
-body.is-loading .hero__mark { --rise: -30vh; }
-body.is-ready .hero__mark { transition: transform 2.4s var(--ease-out) .5s; }
-
 .hero__content {
   position: relative; z-index: 2; width: 100%; max-width: var(--max); margin: 0 auto;
-  padding: 104px var(--pad) 36px; display: flex; flex-direction: column;
+  padding: 110px var(--pad) 36px; display: flex; flex-direction: column;
 }
 .hero__top { display: flex; justify-content: space-between; align-items: flex-start; }
-.hero__presents { font: 600 12px/1 var(--f-sans); letter-spacing: .42em; text-transform: uppercase; color: var(--nuit); }
-.hero__presents span { color: var(--terra-2); }
-.hero__edition { text-align: right; font: 600 12px/1.5 var(--f-sans); letter-spacing: .32em; text-transform: uppercase; color: var(--nuit); }
-.hero__edition strong { display: block; font: 400 44px/1 var(--f-display); letter-spacing: .02em; color: var(--nuit); }
+.hero__presents { font: 600 13px/1 var(--f-sans); letter-spacing: .42em; text-transform: uppercase; color: var(--ecru); text-shadow: 0 1px 12px rgba(40,60,80,.3); }
+.hero__presents span { color: var(--terra); }
+.hero__edition { text-align: right; font: 700 13px/1.5 var(--f-sans); letter-spacing: .32em; text-transform: uppercase; color: var(--nuit); }
+.hero__edition strong { display: block; font: 400 clamp(40px, 4vw, 64px)/1 var(--f-display); letter-spacing: .01em; color: var(--nuit); }
 
-/* « Years Together » vient croiser le pied du 20, façon affiche */
+/* Titre rétro : 20 + « ans ensemble » */
 .hero__title {
-  margin-top: auto; text-align: center; pointer-events: none;
-  transform: translateY(calc(var(--d) * -.02));
+  --ret: 'Fraunces', 'Cooper Black', Georgia, serif;
+  margin-top: clamp(-30px, -2vh, 0px); display: flex; flex-direction: column; align-items: flex-start; width: max-content; max-width: 100%;
+  color: var(--creme); pointer-events: none;
+  filter: drop-shadow(0 8px 30px rgba(60,70,80,.18));
 }
-.hero__title-serif { display: inline; font: italic 400 clamp(44px, 6.6vw, 112px)/.9 var(--f-serif); color: var(--nuit); text-shadow: 0 2px 30px rgba(255,250,240,.7); }
-.hero__title-serif--b { color: var(--nuit); }
-.hero__title-20 { display: none; }
+.hero__twenty {
+  font-family: var(--ret); font-weight: 900; font-size: clamp(150px, min(33vh, 21vw), 330px); line-height: .8; letter-spacing: -.03em;
+  font-variation-settings: "SOFT" 100, "WONK" 0, "opsz" 144;
+  margin-left: .55em;
+}
+.hero__ensemble {
+  font-family: var(--ret); font-weight: 800; font-size: clamp(56px, min(12vh, 7.6vw), 124px); line-height: .9; letter-spacing: -.015em;
+  font-variation-settings: "SOFT" 100, "WONK" 1, "opsz" 144;
+  margin-top: -.32em; white-space: nowrap;
+}
 
-.hero__bottom { margin-top: clamp(18px, 3vh, 40px); display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; }
-.hero__info { max-width: 560px; }
-.hero__place { font: 400 clamp(30px, 3.2vw, 50px)/1 var(--f-display); text-transform: uppercase; letter-spacing: .01em; }
+.hero__bottom { margin-top: clamp(20px, 4vh, 48px); display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; }
+.hero__info { max-width: 600px; }
+.hero__place { font: 400 clamp(34px, 3.6vw, 58px)/1 var(--f-display); text-transform: uppercase; letter-spacing: .005em; color: var(--nuit); }
 .hero__place span { color: var(--terra); }
-.hero__sub { margin-top: 10px; font: 700 12px/1.4 var(--f-sans); letter-spacing: .26em; text-transform: uppercase; color: var(--terra-2); }
-.hero__pitch { margin-top: 14px; font-size: 14.5px; line-height: 1.65; color: rgba(11,26,46,.8); max-width: 520px; }
-.hero__ctas { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 12px; }
+.hero__sub { margin-top: 12px; font: 700 13px/1.4 var(--f-sans); letter-spacing: .26em; text-transform: uppercase; color: var(--terra-2); }
+.hero__pitch { margin-top: 16px; font-size: 15.5px; line-height: 1.6; color: var(--nuit); max-width: 560px; }
+.hero__pitch strong { font-weight: 700; }
+.hero__ctas { margin-top: 24px; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
 
-.countdown { text-align: right; flex-shrink: 0; }
-.countdown__label { font: italic 22px/1 var(--f-serif); color: var(--nuit); margin-bottom: 10px; }
-.countdown__grid { display: flex; gap: 22px; }
-.countdown__grid div { display: flex; flex-direction: column; align-items: flex-end; }
-.countdown__grid span { font: 400 clamp(36px, 3.6vw, 58px)/1 var(--f-display); font-variant-numeric: tabular-nums; color: var(--nuit); }
-.countdown__grid small { font: 600 10px/1 var(--f-sans); letter-spacing: .24em; text-transform: uppercase; color: rgba(11,26,46,.6); margin-top: 8px; }
+.countdown { text-align: right; flex-shrink: 0; padding-left: 26px; border-left: 1px solid rgba(11,26,46,.35); }
+.countdown__label { font: italic 26px/1 var(--f-serif); color: var(--nuit); margin-bottom: 12px; }
+.countdown__grid { display: flex; gap: 24px; }
+.countdown__grid div { display: flex; flex-direction: column; align-items: center; }
+.countdown__grid span { font: 400 clamp(40px, 4vw, 66px)/1 var(--f-display); font-variant-numeric: tabular-nums; color: var(--nuit); }
+.countdown__grid small { font: 600 11px/1 var(--f-sans); letter-spacing: .24em; text-transform: uppercase; color: var(--nuit); margin-top: 10px; }
 .countdown__grid div:first-child span { color: var(--terra); }
 
-.hero__scroll { position: absolute; left: 50%; bottom: 18px; z-index: 3; width: 1px; height: 46px; background: rgba(11,26,46,.2); overflow: hidden; }
-.hero__scroll span { position: absolute; left: 0; top: -50%; width: 1px; height: 50%; background: var(--terra); animation: drip 2s var(--ease) infinite; }
-@keyframes drip { to { top: 100%; } }
+.hero__scroll { display: none; }
+
+/* Nav sur la photo : textes clairs, puis barre crème au défilement */
+.nav__logo .logo-b { display: none; }
+.nav:not(.is-solid) .nav__links a { color: var(--ecru); text-shadow: 0 1px 10px rgba(40,60,80,.35); }
+.nav:not(.is-solid) .nav__burger span:not(.sr) { background: var(--ecru); }
+.nav.is-solid .logo-w { display: none; }
+.nav.is-solid .logo-b { display: block; }
 
 /* Apparition du contenu du hero après l'intro */
 .hero__content > * { opacity: 0; transform: translateY(24px); transition: opacity 1s var(--ease-out), transform 1s var(--ease-out); }
@@ -760,25 +738,24 @@ body.is-ready .hero__bottom { transition-delay: 1.5s; }
   .nav__burger[aria-expanded="true"] span:nth-child(1) { top: 23px; transform: rotate(45deg); }
   .nav__burger[aria-expanded="true"] span:nth-child(2) { top: 23px; transform: rotate(-45deg); }
 
-  /* Hero mobile : la boule en haut, le texte sur le sable */
-  .hero { --d: 54vw; --hz: calc(178px + var(--d)); }
-  .hero__mark { top: calc(var(--hz) - var(--d) * 1.18); }
-  .hero__ribbon { display: none; }
-  .hero__sky { background: radial-gradient(60% 30% at 90% 0%, rgba(255,252,240,.9), transparent 70%), linear-gradient(180deg, #86aac0 0, #a3c0d0 120px, #c4d7df calc(var(--hz) - 110px), #e9e3d4 calc(var(--hz) - 20px), #f6e6c8 var(--hz)); }
-  .hero__sea { height: 34px; }
-  .hero__sand { top: calc(var(--hz) + 34px); }
-  .hero__content { padding-top: 84px; padding-bottom: 96px; }
-  .hero__edition strong { font-size: 30px; }
-  .hero__title { margin-top: calc(var(--hz) - 84px - 48px - 46px); transform: none; }
-  .hero__title-serif { font-size: 12.5vw; }
-  .hero__bottom { flex-direction: column; align-items: stretch; gap: 26px; margin-top: 54px; }
-  .hero__place { font-size: 34px; }
-  .hero__pitch { font-size: 14px; }
-  .hero__ctas .btn { flex: 1 1 100%; justify-content: space-between; }
-  .countdown { text-align: left; }
+  /* Hero mobile : la boule en haut à droite, le 20 à gauche */
+  .hero { --d: 46vw; }
+  .hero__content { padding-top: 84px; padding-bottom: 100px; }
+  .hero__thatch { left: -10vw; width: 120vw; top: -6vh; }
+  .hero__hang .ball--hero { left: auto; right: 4vw; top: 150px; transform-origin: 50% -150px; }
+  .hero__land { height: 55%; }
+  .hero__edition strong { font-size: 32px; }
+  .hero__title { margin-top: calc(var(--d) * .62); }
+  .hero__twenty { font-size: 42vw; margin-left: 0; }
+  .hero__ensemble { font-size: 13.4vw; }
+  .hero__bottom { flex-direction: column; align-items: stretch; gap: 26px; margin-top: 28px; }
+  .hero__place { font-size: 36px; }
+  .hero__pitch { font-size: 14.5px; }
+  .hero__ctas { align-items: stretch; }
+  .hero__ctas .btn { justify-content: space-between; }
+  .countdown { text-align: left; border-left: 0; padding-left: 0; border-top: 1px solid rgba(11,26,46,.3); padding-top: 16px; }
   .countdown__grid { justify-content: space-between; gap: 10px; }
-  .countdown__grid div { align-items: flex-start; }
-  .countdown__label { font-size: 18px; }
+  .countdown__label { font-size: 20px; }
   .hero__scroll { display: none; }
 
   .day__bar { grid-template-columns: 1fr; gap: 30px; }

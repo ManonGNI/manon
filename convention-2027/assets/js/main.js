@@ -216,7 +216,7 @@
 
   /* ---------- DÉFILEMENT : parallaxe, frise, soleil, nav ---------- */
   function scrollFx() {
-    var nav = $('[data-nav]'), hero = $('.hero'), twenty = $('.hero__mark');
+    var nav = $('[data-nav]'), hero = $('.hero'), layers = $$('[data-depth]');
     var act2 = $('[data-sunrise]'), tl = $('[data-timeline]'), track = $('[data-timeline-track]'), prog = $('[data-timeline-progress]');
     var words = $$('.reveal-words .w'), manifeste = $('.manifeste');
     var mcta = $('[data-mobile-cta]'), tickets = $('#inscriptions'), footer = $('.footer');
@@ -232,10 +232,7 @@
       lastY = y;
 
       // Le 20 descend lentement dans la mer (parallaxe)
-      if (!reduced && body.classList.contains('is-ready') && y < vh * 1.2) {
-        twenty.style.transition = 'none';
-        twenty.style.setProperty('--rise', (y * .35) + 'px');
-      }
+      if (!reduced && y < vh * 1.2) layers.forEach(function (l) { l.style.setProperty('--py', (y * parseFloat(l.getAttribute('data-depth'))) + 'px'); });
 
       // Manifeste : les mots s'allument au fil de la lecture
       if (words.length && !reduced) {
@@ -285,6 +282,7 @@
      data-ball="day"    : reflète un ciel bleu délavé et le sable
      data-ball="sunset" : reflète un ciel de coucher de soleil */
   var PALETTES = {
+    gold:   { skyLow: [244, 242, 234], skyHigh: [138, 168, 192], hz1: [255, 246, 220], hz2: [255, 255, 250], gLow: [246, 204, 128], gHigh: [176, 120, 50], gap: 'rgba(50,36,20,.55)', base: '#2e2114', dark: 1.1 },
     day:    { skyLow: [246, 236, 214], skyHigh: [120, 160, 190], hz1: [255, 250, 236], hz2: [255, 255, 250], gLow: [232, 206, 162], gHigh: [176, 142, 100], gap: 'rgba(60,64,70,.45)', base: '#5d646b' },
     sunset: { skyLow: [252, 236, 212], skyHigh: [214, 196, 186], hz1: [255, 222, 170], hz2: [255, 246, 226], gLow: [236, 170, 110], gHigh: [150, 104, 84],  gap: 'rgba(80,60,50,.45)', base: '#6b625c' }
   };
@@ -300,7 +298,9 @@
     function env(ry, j) {
       if (ry > .06) return mix(P.skyLow, P.skyHigh, Math.pow(Math.min(1, (ry - .06) / .7), .7));
       if (ry > -.06) return mix(P.hz1, P.hz2, (ry + .06) / .12);
-      return mix(mix(P.gLow, P.gHigh, Math.min(1, (-ry - .06) / .6)), P.gHigh, j * .4);
+      var gc = mix(mix(P.gLow, P.gHigh, Math.min(1, (-ry - .06) / .6)), P.gHigh, j * (P.dark || .4));
+      if (P.dark > 1) { if (j < .22) gc = mix(gc, [40, 28, 16], .75); else if (j > .88) gc = mix(gc, [255, 236, 190], .7); }
+      return gc;
     }
     var L = [.45, .55, .7], ll = Math.hypot(L[0], L[1], L[2]); L = [L[0] / ll, L[1] / ll, L[2] / ll];
     var rot = Math.random() * 6, last = 0, running = true;
