@@ -87,7 +87,7 @@
     fill('soiree-horaires', soir.horaires ? esc(soir.horaires) : '');
 
     // Photos optionnelles des lieux
-    if (conf.photo) { var v = $('[data-config-photo="conference"]'); v.innerHTML = '<img src="' + esc(conf.photo) + '" alt="Grotte Cosquer, Marseille" loading="lazy">'; }
+    if (conf.photo) { var v = $('[data-config-photo="conference"]'); v.innerHTML = '<img src="' + esc(conf.photo) + '" alt="Auditorium de la conférence, Grotte Cosquer, Marseille" loading="lazy"><figcaption>L\'auditorium — Grotte Cosquer, Marseille</figcaption>'; }
     if (soir.photo) { var a = $('[data-config-photo="soiree"]'); a.innerHTML = '<img src="' + esc(soir.photo) + '" alt="Soirée au coucher du soleil sur le R2 Rooftop, Marseille" loading="lazy"><figcaption>R2 Rooftop — Marseille</figcaption>'; }
     fill('soiree-galerie', (soir.galerie || []).map(function (g) {
       return '<figure class="vg vg--' + esc(g.format || 'large') + ' reveal"><img src="' + esc(g.src) + '" alt="' + esc(g.legende) + ' — R2 Rooftop, Marseille" loading="lazy" decoding="async"><figcaption>' + esc(g.legende) + '</figcaption></figure>';

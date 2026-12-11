@@ -37,8 +37,8 @@ window.GNI_CONFIG = {
     intervenants: [],
     // Thématiques : simples textes, ex. "Transmission d'agence"
     thematiques: [],
-    // Photo du lieu (optionnelle) : "assets/img/lieux/cosquer.webp"
-    photo: ""
+    // Photo du lieu (optionnelle)
+    photo: "assets/img/lieux/cosquer-auditorium.webp"
   },
 
   /* ---------- 4. ACTE 02 — SOIRÉE (R2 Rooftop) ---------- */
