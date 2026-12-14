@@ -126,13 +126,17 @@
     var ta = C.teteAffiche || {}, hm = $('[data-hl-moment]');
     if (ta.afficher && ta.nom) {
       if (hm) {
-        hm.classList.add('moment--hl');
-        hm.innerHTML = '<b>04</b><div><h3>En tête d\'affiche</h3>' +
-          '<p class="moment__name">' + esc(ta.nom) + '</p>' +
-          (ta.role ? '<p class="moment__role">' + esc(ta.role) + '</p>' : '') +
-          (ta.accroche ? '<p>' + esc(ta.accroche) + '</p>' : '') +
-          (ta.confirme ? '' : '<p class="moment__tbc">Sous réserve de confirmation</p>') + '</div>' +
-          (ta.photo ? '<img class="moment__img" src="' + esc(ta.photo) + '" alt="' + esc(ta.nom) + ', tête d\'affiche de la soirée des 20 ans" loading="lazy" decoding="async">' : '');
+        // 04 : mis en avant sur toute la largeur, sous les trois premiers temps forts
+        var lay = $('.act2__layout'), ft = doc.createElement('div');
+        ft.className = 'hl-feature reveal';
+        ft.innerHTML = (ta.photo ? '<div class="hl-feature__photo"><span class="hl-feature__glow" aria-hidden="true"></span><img src="' + esc(ta.photo) + '" alt="' + esc(ta.nom) + ', tête d\'affiche de la soirée des 20 ans" width="586" height="661" loading="lazy" decoding="async">' + (ta.credit ? '<small>' + esc(ta.credit) + '</small>' : '') + '</div>' : '') +
+          '<div class="hl-feature__text"><p class="hl-feature__label"><b>04</b>En tête d\'affiche</p>' +
+          '<h3 class="hl-feature__name">' + esc(ta.nom) + '</h3>' +
+          (ta.role ? '<p class="hl-feature__role">' + esc(ta.role) + '</p>' : '') +
+          (ta.accroche ? '<p class="hl-feature__pitch">' + esc(ta.accroche) + '</p>' : '') +
+          '<p class="hl-feature__meta">Le soir · R2 Rooftop · 28.06.27</p>' +
+          (ta.confirme ? '' : '<p class="hl-feature__tbc">Sous réserve de confirmation</p>') + '</div>';
+        if (lay) { lay.parentNode.insertBefore(ft, lay.nextSibling); hm.remove(); }
       }
       var hh = $('[data-hl-hero]'); if (hh) { $('[data-hl-hero-nom]', hh).textContent = ta.nom; if (!ta.confirme) hh.insertAdjacentHTML('beforeend', ' <small>(sous réserve de confirmation)</small>'); hh.hidden = false; }
     }

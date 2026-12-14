@@ -910,24 +910,32 @@ h1 em, h2 em, h3 em { text-transform: none; line-height: 1.1; padding: 0 .08em; 
 .menu a small { color: var(--terra-2); }
 .act2__lead { color: var(--nuit); }
 
-/* ---------- Tête d'affiche : 4e temps fort de la soirée ---------- */
+/* ---------- Tête d'affiche : 4e temps fort, mis en avant ---------- */
 .moments b { color: var(--terra-2); }
-.moments li.moment--hl {
-  grid-column: 1 / -1; position: relative; overflow: visible;
-  grid-template-columns: 44px minmax(0, 1fr) 150px; align-items: center; column-gap: 10px; padding: 18px 0 0;
+.hl-feature {
+  position: relative; margin-top: clamp(40px, 5vw, 70px); padding-top: 0;
+  display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: end; gap: clamp(20px, 4vw, 60px);
+  border-bottom: 2px solid var(--nuit);
 }
-.moment--hl > b { align-self: start; padding-top: 4px; }
-.moment--hl h3 { font-size: 12px !important; letter-spacing: .26em !important; color: var(--terra-2); margin-bottom: 8px !important; }
-.moment__name { margin: 0 0 8px; font: 900 clamp(30px, 3vw, 42px)/.95 var(--f-display) !important; text-transform: uppercase; color: var(--nuit) !important; }
-.moment__role { font: 400 28px/1 var(--f-script) !important; color: var(--terra-2) !important; margin-bottom: 6px; }
-.moment__tbc { margin-top: 4px; font: italic 13.5px/1.2 var(--f-serif) !important; color: rgba(29,36,51,.6) !important; }
-.moment__img {
-  align-self: end; justify-self: end; width: 150px; height: auto; margin-top: -40px;
-  -webkit-mask-image: linear-gradient(180deg, #000 80%, transparent 100%); mask-image: linear-gradient(180deg, #000 80%, transparent 100%);
+.hl-feature__photo { position: relative; display: flex; justify-content: center; }
+.hl-feature__photo img {
+  position: relative; z-index: 1; width: min(100%, 360px); height: auto;
+  -webkit-mask-image: linear-gradient(180deg, #000 82%, transparent 100%); mask-image: linear-gradient(180deg, #000 82%, transparent 100%);
 }
+.hl-feature__glow { position: absolute; left: 50%; top: 4%; width: min(110%, 440px); aspect-ratio: 1; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(circle, rgba(255,240,205,.8), rgba(255,226,170,.25) 45%, transparent 70%); }
+.hl-feature__photo small { position: absolute; right: 0; bottom: 6px; z-index: 2; font: 500 10.5px/1 var(--f-sans); color: rgba(29,36,51,.6); }
+.hl-feature__text { padding-bottom: clamp(28px, 4vw, 56px); }
+.hl-feature__label { display: flex; align-items: baseline; gap: 16px; font: 700 12.5px/1 var(--f-sans); letter-spacing: .3em; text-transform: uppercase; color: var(--terra-2); }
+.hl-feature__label b { font: 900 calc(34px * .8)/1 var(--f-display); letter-spacing: 0; color: var(--terra-2); }
+.hl-feature__name { margin-top: 16px; font: 900 clamp(48px, 6.4vw, 104px)/.9 var(--f-display); text-transform: uppercase; letter-spacing: -.01em; color: var(--nuit); }
+.hl-feature__role { margin-top: 8px; font: 400 clamp(32px, 3.4vw, 48px)/1.1 var(--f-script); color: var(--ecru); text-shadow: 0 2px 18px rgba(120,60,20,.3); }
+.hl-feature__pitch { margin-top: 16px; font: italic 400 clamp(21px, 1.9vw, 28px)/1.25 var(--f-serif); color: var(--nuit); max-width: 520px; }
+.hl-feature__meta { margin-top: 20px; font: 600 11.5px/1.4 var(--f-sans); letter-spacing: .22em; text-transform: uppercase; color: rgba(29,36,51,.75); }
+.hl-feature__tbc { margin-top: 8px; font: italic 15px/1.3 var(--f-serif); color: rgba(29,36,51,.62); }
 @media (max-width: 900px) {
-  .moments li.moment--hl { grid-template-columns: 44px minmax(0, 1fr) 110px; }
-  .moment__img { width: 110px; margin-top: -20px; }
+  .hl-feature { grid-template-columns: 1fr; gap: 0; }
+  .hl-feature__photo img { width: 70%; }
+  .hl-feature__text { margin-top: -10px; position: relative; z-index: 2; }
 }
 .hero__headliner { margin-top: 12px; font: 600 13px/1.4 var(--f-sans); letter-spacing: .08em; color: rgba(248,240,228,.9); }
 .hero__headliner a { color: var(--or); font-weight: 800; letter-spacing: .14em; text-transform: uppercase; text-decoration: none; border-bottom: 1px solid currentColor; }
@@ -935,6 +943,6 @@ h1 em, h2 em, h3 em { text-transform: none; line-height: 1.1; padding: 0 .08em; 
 /* Moments : 01-02-03 sur une ligne, 04 (tête d'affiche) en conclusion */
 @media (min-width: 901px) {
   .moments { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 26px; }
-  .moments li:not(.moment--hl) { grid-template-columns: 1fr; gap: 8px; align-content: start; }
-  .moments li:not(.moment--hl) h3 { font-size: 15px; }
+  .moments li { grid-template-columns: 1fr; gap: 8px; align-content: start; }
+  .moments li h3 { font-size: 15px; }
 }
