@@ -959,7 +959,7 @@ h1 em, h2 em, h3 em { text-transform: none; line-height: 1.1; padding: 0 .08em; 
 /* Boule à facettes de la photo : balancement, reflets, scintillements */
 .ball--photo .ball__swing { position: relative; width: 100%; height: 100%; transform-origin: 50% -60vh; animation: ballSwing 7s ease-in-out infinite alternate; }
 .ball--photo .ball__body { position: relative; z-index: 1; width: 100%; aspect-ratio: 560 / 543; border-radius: 50%; overflow: hidden;
-  filter: drop-shadow(0 26px 34px rgba(70,40,10,.28)); animation: ballTurn 9s ease-in-out infinite; }
+  filter: drop-shadow(0 26px 34px rgba(70,40,10,.28)); }
 .ball--photo .ball__img { display: block; width: 100%; height: auto; }
 .ball--photo .ball__sheen { position: absolute; inset: 0; border-radius: 50%; mix-blend-mode: screen; pointer-events: none;
   background: linear-gradient(105deg, transparent 30%, rgba(255,248,225,.55) 45%, rgba(255,255,255,.75) 50%, rgba(255,248,225,.55) 55%, transparent 70%) no-repeat;
@@ -976,3 +976,7 @@ h1 em, h2 em, h3 em { text-transform: none; line-height: 1.1; padding: 0 .08em; 
 @media (prefers-reduced-motion: reduce) {
   .ball--photo .ball__swing, .ball--photo .ball__body, .ball--photo .ball__sheen, .ball--photo .ball__glint { animation: none; }
 }
+.ball--photo .ball__spin { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .6s; }
+.ball--photo .ball__spin.is-on { opacity: 1; }
+.ball--photo .ball__spin.is-on ~ .ball__glint { z-index: 1; }
+.ball--photo .ball__sheen { z-index: 1; }

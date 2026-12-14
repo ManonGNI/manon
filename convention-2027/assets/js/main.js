@@ -503,7 +503,57 @@
   reveals();
   photo20();
   countdown();
+
+  /* ---------- BOULE DE LA PHOTO QUI TOURNE (Acte 02) ----------
+     La texture (surface de la boule déroulée) défile ; chaque pixel du disque
+     est projeté sur la sphère, ce qui donne une vraie rotation. */
+  function spinBall() {
+    var cv = document.querySelector('[data-ball-spin]');
+    if (!cv || !cv.getContext) return;
+    var ctx = cv.getContext('2d', { willReadFrequently: true });
+    var tex = new Image();
+    tex.onload = function () {
+      var tw = tex.naturalWidth, th = tex.naturalHeight;
+      var tc = document.createElement('canvas'); tc.width = tw; tc.height = th;
+      var tctx = tc.getContext('2d'); tctx.drawImage(tex, 0, 0);
+      var td = tctx.getImageData(0, 0, tw, th).data;
+      var W = cv.width, H = cv.height, cx = W / 2, cy = H / 2, rx = W / 2 - 1, ry = H / 2 - 1;
+      var n = W * H, idx = new Int32Array(n), lonA = new Float32Array(n), row = new Int32Array(n), al = new Uint8ClampedArray(n), sh = new Float32Array(n), cnt = 0;
+      for (var y = 0; y < H; y++) for (var x = 0; x < W; x++) {
+        var u = (x + .5 - cx) / rx, v = (y + .5 - cy) / ry, d = u * u + v * v;
+        if (d >= 1.004) continue;
+        var z = Math.sqrt(Math.max(0, 1 - d)), lat = Math.asin(Math.max(-1, Math.min(1, -v))), lon = Math.atan2(u, z);
+        idx[cnt] = y * W + x;
+        lonA[cnt] = (lon * 180 / Math.PI + 62) / 360 * tw;
+        row[cnt] = Math.min(th - 1, Math.max(0, Math.floor((90 - lat * 180 / Math.PI) / 180 * th))) * tw;
+        al[cnt] = d > .985 ? Math.round(255 * (1.004 - d) / .019) : 255;
+        sh[cnt] = .78 + .22 * z; cnt++;
+      }
+      var out = ctx.createImageData(W, H), od = out.data, phase = 0, last = 0, running = false, visible = true;
+      function draw() {
+        for (var i = 0; i < cnt; i++) {
+          var tx = Math.floor(lonA[i] + phase) % tw; if (tx < 0) tx += tw;
+          var s = (row[i] + tx) * 4, o = idx[i] * 4, k = sh[i];
+          od[o] = td[s] * k; od[o + 1] = td[s + 1] * k; od[o + 2] = td[s + 2] * k; od[o + 3] = al[i];
+        }
+        ctx.putImageData(out, 0, 0);
+      }
+      draw(); cv.classList.add('is-on');
+      if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      function loop(t) {
+        if (!visible) { running = false; return; }
+        if (t - last > 33) { phase -= tw / 360 * 0.6 * Math.min(3, (t - last) / 33 || 1); last = t; draw(); }
+        requestAnimationFrame(loop);
+      }
+      function start() { if (!running) { running = true; last = performance.now(); requestAnimationFrame(loop); } }
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (e) { visible = e[0].isIntersecting; if (visible) start(); }).observe(cv);
+      } else start();
+    };
+    tex.src = cv.getAttribute('data-ball-spin');
+  }
   discoBall();
+  spinBall();
   spots();
   torch();
   menu();
