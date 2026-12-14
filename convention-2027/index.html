@@ -67,6 +67,7 @@
     <a href="#inscriptions">Inscriptions</a>
     <a href="#galerie">Galerie</a>
     <a href="#infos">Infos pratiques</a>
+    <a href="#infos-utiles">Infos utiles</a>
   </nav>
   <a class="nav__cta btn btn--sun btn--sm" href="#inscriptions">Réserver ma place</a>
   <button class="nav__burger" type="button" aria-expanded="false" aria-controls="menu" data-burger>
@@ -81,6 +82,7 @@
     <a href="#inscriptions"><small>03</small>Inscriptions</a>
     <a href="#galerie"><small>04</small>Galerie</a>
     <a href="#infos"><small>05</small>Infos pratiques</a>
+    <a href="#infos-utiles"><small>06</small>Infos utiles</a>
   </nav>
   <p class="menu__date">Marseille — 28.06.27</p>
 </div>
@@ -390,8 +392,6 @@
 
         <div class="accordion">
           <details class="reveal"><summary>Accès &amp; stationnement</summary><div data-slot="acces"></div></details>
-          <details class="reveal"><summary>Transports</summary><div data-slot="transports"></div></details>
-          <details class="reveal"><summary>Hébergements recommandés</summary><div data-slot="hebergements"></div></details>
         </div>
       </div>
 
@@ -422,6 +422,66 @@
     </div>
   </div>
 </section>
+
+<!-- ============ INFOS UTILES ============ -->
+<section class="utiles" id="infos-utiles" aria-labelledby="utiles-title">
+  <div class="wrap">
+    <header class="utiles__head">
+      <p class="eyebrow reveal">Préparer sa venue</p>
+      <h2 class="utiles__title reveal" id="utiles-title">Infos<br><em>utiles</em></h2>
+    </header>
+
+    <div class="utiles__grid">
+      <article class="u-card reveal">
+        <p class="u-card__tag"><span class="venue__pin venue__pin--a">A</span> L'après-midi · Conférence</p>
+        <h3>Grotte Cosquer <span class="u-tbc">Salle à confirmer</span></h3>
+        <p class="u-card__addr">Villa Méditerranée<br>Esplanade du J4, promenade Robert Laffont<br>13002 Marseille</p>
+        <p class="u-card__note">Adresse à confirmer.</p>
+        <a class="u-link" href="https://www.google.com/maps/search/?api=1&amp;query=Cosquer+Méditerranée+Marseille" target="_blank" rel="noopener">Voir sur Google Maps ↗</a>
+      </article>
+
+      <article class="u-card reveal">
+        <p class="u-card__tag"><span class="venue__pin venue__pin--b">B</span> Le soir · Soirée des 20 ans</p>
+        <h3>R2 Rooftop</h3>
+        <p class="u-card__addr">Sur le toit des Terrasses du Port<br>9 quai du Lazaret<br>13002 Marseille</p>
+        <p class="u-card__note">Métro 2 Joliette · Tramways 2 et 3.</p>
+        <a class="u-link" href="https://www.google.com/maps/search/?api=1&amp;query=R2+Rooftop+9+quai+du+Lazaret+Marseille" target="_blank" rel="noopener">Voir sur Google Maps ↗</a>
+      </article>
+
+      <article class="u-card reveal">
+        <p class="u-card__tag"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3" width="12" height="14" rx="3"/><path d="M6 11h12M9 21l-2-4M15 21l2-4"/><circle cx="9" cy="14" r=".8"/><circle cx="15" cy="14" r=".8"/></svg> En train</p>
+        <h3>Gare Marseille Saint-Charles</h3>
+        <p class="u-card__addr">Gare TGV du centre-ville<br>13001 Marseille</p>
+        <p class="u-card__note">Métro 2 direct jusqu'à Joliette, à proximité des deux lieux.</p>
+        <a class="u-link" href="https://www.google.com/maps/search/?api=1&amp;query=Gare+Marseille+Saint-Charles" target="_blank" rel="noopener">Voir sur Google Maps ↗</a>
+      </article>
+
+      <article class="u-card reveal">
+        <p class="u-card__tag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 16l20-6-2-2-7 2-6-5-2 1 4 5-4 1-2-2-1 1 2 4z"/></svg> En avion</p>
+        <h3>Aéroport Marseille Provence</h3>
+        <p class="u-card__addr">Marignane<br>Code aéroport&nbsp;: MRS</p>
+        <p class="u-card__note">Navette directe vers la gare Saint-Charles, environ 25&nbsp;min selon l'aéroport, puis métro 2.</p>
+        <a class="u-link" href="https://www.marseille.aeroport.fr/parkings-et-acces/acces/bus/marseille-centre" target="_blank" rel="noopener">Horaires de la navette ↗</a>
+      </article>
+    </div>
+
+    <div class="hotels reveal">
+      <div class="hotels__head">
+        <h3>Hôtels à proximité</h3>
+        <p>Une sélection d'hôtels proches du R2 Rooftop et du quartier de la Joliette, à titre indicatif.</p>
+      </div>
+      <ul class="hotels__list">
+          <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Novotel+Suites+Marseille+Centre+Euromed+Marseille" target="_blank" rel="noopener"><strong>Novotel Suites Marseille Centre Euromed</strong><small>Quartier Euroméditerranée · à quelques minutes à pied</small><span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Best+Western+Plus+Hôtel+La+Joliette+Marseille" target="_blank" rel="noopener"><strong>Best Western Plus Hôtel La Joliette</strong><small>Quartier de la Joliette · à quelques minutes à pied</small><span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://www.google.com/maps/search/?api=1&amp;query=ibis+Marseille+Centre+Euromed+Marseille" target="_blank" rel="noopener"><strong>ibis Marseille Centre Euromed</strong><small>Quartier Euroméditerranée · à quelques minutes à pied</small><span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://www.google.com/maps/search/?api=1&amp;query=MEININGER+Marseille+Centre+La+Joliette+Marseille" target="_blank" rel="noopener"><strong>MEININGER Marseille Centre La Joliette</strong><small>Quartier de la Joliette · environ 450 m</small><span aria-hidden="true">↗</span></a></li>
+          <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Maisons+du+Monde+Hôtel+et+Suites+Marseille+Vieux-Port+Marseille" target="_blank" rel="noopener"><strong>Maisons du Monde Hôtel &amp; Suites Marseille Vieux-Port</strong><small>Quai des Belges · face au Vieux-Port</small><span aria-hidden="true">↗</span></a></li>
+      </ul>
+      <p class="hotels__note">Liste donnée à titre indicatif, sans partenariat ni tarif négocié. Réservation à effectuer directement auprès des établissements.</p>
+    </div>
+  </div>
+</section>
+
 
 </main>
 
