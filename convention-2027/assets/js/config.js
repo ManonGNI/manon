@@ -113,13 +113,15 @@ window.GNI_CONFIG = {
       nom: "Grotte Cosquer",
       sousTitre: "Cosquer Méditerranée",
       adresse: "Villa Méditerranée, Promenade Robert Laffont, 13002 Marseille", // À VÉRIFIER
-      lat: 43.2961, lng: 5.3613
+      itineraire: "Cosquer Méditerranée, Promenade Robert Laffont, 13002 Marseille", // texte envoyé à Google Maps
+      lat: 43.2972, lng: 5.3611
     },
     soiree: {
       nom: "R2 Rooftop",
       sousTitre: "Les Terrasses du Port",
       adresse: "9 Quai du Lazaret, 13002 Marseille", // À VÉRIFIER
-      lat: 43.3087, lng: 5.3656
+      itineraire: "Les Terrasses du Port, 9 Quai du Lazaret, 13002 Marseille", // texte envoyé à Google Maps
+      lat: 43.3061, lng: 5.3653
     }
   },
   // Trajet entre les deux lieux (A → B). Vide = bouton « Calculer » vers Google Maps.

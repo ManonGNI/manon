@@ -148,7 +148,8 @@
     // Trajet A → B : durées renseignées, sinon calcul en direct sur Google Maps
     var A = lieux.conference, B = lieux.soiree, tr = C.trajet || {};
     if (A && B) {
-      var gm = function (mode) { return 'https://www.google.com/maps/dir/?api=1&origin=' + A.lat + ',' + A.lng + '&destination=' + B.lat + ',' + B.lng + '&travelmode=' + mode; };
+      var pt = function (l) { return encodeURIComponent(l.itineraire || (l.lat + ',' + l.lng)); };
+      var gm = function (mode) { return 'https://www.google.com/maps/dir/?api=1&origin=' + pt(A) + '&destination=' + pt(B) + '&travelmode=' + mode; };
       $$('[data-trip]').forEach(function (el) { el.href = gm(el.getAttribute('data-trip')); el.setAttribute('aria-label', el.textContent.replace(/\s+/g, ' ').trim() + ' — itinéraire sur Google Maps (nouvel onglet)'); });
       $$('[data-trip-val]').forEach(function (el) { var v = tr[el.getAttribute('data-trip-val')]; if (v) el.textContent = v; else el.innerHTML = 'Calculer <span aria-hidden="true">↗</span>'; });
       // Distance à vol d'oiseau, calculée à partir des coordonnées
