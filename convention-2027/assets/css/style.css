@@ -816,7 +816,7 @@ h1 em, h2 em, h3 em { text-transform: none; line-height: 1.1; padding: 0 .08em; 
 .venue-gallery { margin-top: clamp(40px, 5vw, 70px); grid-template-columns: repeat(3, 1fr); }
 .vg--large, .vg--haut, .vg--panorama { grid-column: auto; aspect-ratio: 4 / 3; }
 .vg--panorama figcaption, .vg figcaption { font-size: 20px; padding: 30px 16px 12px; }
-.ball--act2 { --d: clamp(120px, 13vw, 190px); margin-bottom: 20px; }
+.ball--act2 { --d: clamp(140px, 16vw, 230px); margin-bottom: 20px; }
 
 .timeline { height: auto; margin-top: clamp(50px, 6vw, 90px); }
 .timeline__sticky { position: relative; height: auto; padding: 50px 0 60px; }
@@ -951,4 +951,28 @@ h1 em, h2 em, h3 em { text-transform: none; line-height: 1.1; padding: 0 .08em; 
   .hl-feature { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
   .hl-feature__photo { order: 2; }
   .hl-feature__text { order: 1; }
+}
+
+/* Acte 02 : titre « La soirée » + « Les 20 ans » en Allison */
+.act2 .act2__title em { font-family: 'Allison', var(--f-script); font-weight: 400; font-size: 1.12em; line-height: 1; margin-top: .04em; color: #7d4926; text-shadow: none; letter-spacing: 0; }
+
+/* Boule à facettes de la photo : balancement, reflets, scintillements */
+.ball--photo .ball__swing { position: relative; width: 100%; height: 100%; transform-origin: 50% -60vh; animation: ballSwing 7s ease-in-out infinite alternate; }
+.ball--photo .ball__body { position: relative; z-index: 1; width: 100%; aspect-ratio: 560 / 543; border-radius: 50%; overflow: hidden;
+  filter: drop-shadow(0 26px 34px rgba(70,40,10,.28)); animation: ballTurn 9s ease-in-out infinite; }
+.ball--photo .ball__img { display: block; width: 100%; height: auto; }
+.ball--photo .ball__sheen { position: absolute; inset: 0; border-radius: 50%; mix-blend-mode: screen; pointer-events: none;
+  background: linear-gradient(105deg, transparent 30%, rgba(255,248,225,.55) 45%, rgba(255,255,255,.75) 50%, rgba(255,248,225,.55) 55%, transparent 70%) no-repeat;
+  background-size: 260% 100%; animation: ballSheen 5.5s ease-in-out infinite; }
+.ball--photo .ball__glint { position: absolute; left: var(--x); top: var(--y); width: 26px; height: 26px; margin: -13px 0 0 -13px; pointer-events: none; opacity: 0;
+  background: radial-gradient(circle, #fff 0 8%, rgba(255,245,215,.8) 14%, transparent 42%),
+              linear-gradient(90deg, transparent 46%, rgba(255,255,255,.95) 50%, transparent 54%),
+              linear-gradient(0deg, transparent 46%, rgba(255,255,255,.95) 50%, transparent 54%);
+  animation: ballGlint 4.2s ease-in-out infinite; animation-delay: var(--dl); }
+@keyframes ballSwing { from { transform: rotate(-1.6deg); } to { transform: rotate(1.6deg); } }
+@keyframes ballTurn { 0%, 100% { transform: scaleX(1); } 50% { transform: scaleX(.985); } }
+@keyframes ballSheen { 0% { background-position: 130% 0; } 60%, 100% { background-position: -40% 0; } }
+@keyframes ballGlint { 0%, 70%, 100% { opacity: 0; transform: scale(.3) rotate(0deg); } 80% { opacity: 1; transform: scale(1) rotate(45deg); } 90% { opacity: .2; transform: scale(.6) rotate(90deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .ball--photo .ball__swing, .ball--photo .ball__body, .ball--photo .ball__sheen, .ball--photo .ball__glint { animation: none; }
 }
