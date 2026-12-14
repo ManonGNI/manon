@@ -100,6 +100,7 @@
       <div class="hero__info">
         <p class="hero__place">Marseille <span>—</span> 28.06.27</p>
         <p class="hero__sub">20 ans du Groupe National Immobilier</p>
+        <p class="hero__headliner" data-hl-hero hidden>En tête d'affiche de la soirée&nbsp;: <a href="#acte-02" data-hl-hero-nom></a></p>
         <p class="hero__pitch">Vingt ans d'histoire collective, d'indépendance partagée et d'avenir à écrire ensemble.</p>
         <div class="hero__ctas">
           <a class="btn btn--light" href="#evenement">Découvrir l'événement</a>
@@ -207,6 +208,19 @@
       <p class="act2__venue reveal"><span>Lieu</span> R2 Rooftop, Marseille</p>
       <p class="act2__hours reveal" data-slot="soiree-horaires"></p>
     </header>
+
+    <!-- Tête d'affiche (pilotée par config.js > teteAffiche) -->
+    <article class="headliner reveal" data-headliner hidden aria-labelledby="headliner-name">
+      <figure class="headliner__photo"><img data-hl-photo src="" alt="" loading="lazy" decoding="async"><figcaption data-hl-credit></figcaption></figure>
+      <div class="headliner__text">
+        <p class="headliner__label">En tête d'affiche</p>
+        <h3 class="headliner__name" id="headliner-name" data-hl-nom></h3>
+        <p class="headliner__role" data-hl-role></p>
+        <p class="headliner__pitch" data-hl-accroche></p>
+        <p class="headliner__meta">Le soir · R2 Rooftop · 28.06.27</p>
+        <p class="headliner__tbc" data-hl-tbc>Sous réserve de confirmation</p>
+      </div>
+    </article>
 
     <div class="act2__layout">
       <figure class="arch reveal" data-config-photo="soiree">

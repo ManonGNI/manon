@@ -54,6 +54,20 @@ window.GNI_CONFIG = {
     ]
   },
 
+  /* ---------- 4 bis. TÊTE D'AFFICHE DE LA SOIRÉE ---------- */
+  // afficher: false = le bloc disparaît du site.
+  // confirme: false = mention « Sous réserve de confirmation » affichée.
+  // role : ex. « DJ set » — laissé vide tant que la prestation n'est pas définie.
+  teteAffiche: {
+    afficher: true,
+    confirme: false,
+    nom: "Yann Muller",
+    role: "",
+    accroche: "Pour faire vibrer le toit-terrasse le soir des 20 ans.",
+    photo: "assets/img/tete-affiche.webp",
+    credit: ""        // ex. « Photo : Nom du photographe »
+  },
+
   /* ---------- 5. FRISE CHRONOLOGIQUE 2007 → 2027 ---------- */
   // { annee: "2007", titre: "...", texte: "...", photo: "assets/img/..." }
   // Les entrées « À COMPLÉTER » sont des emplacements réservés : remplacez-les.
