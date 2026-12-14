@@ -122,17 +122,18 @@
       $('[data-venue-adresse]', li).innerHTML = esc(l.adresse || 'Marseille') + ' · <a href="https://www.openstreetmap.org/search?query=' + q + '" target="_blank" rel="noopener">Itinéraire</a>';
     });
 
-    // Tête d'affiche de la soirée
-    var ta = C.teteAffiche || {}, hl = $('[data-headliner]');
-    if (hl && ta.afficher && ta.nom) {
-      $('[data-hl-nom]', hl).textContent = ta.nom;
-      $('[data-hl-role]', hl).textContent = ta.role || ''; if (!ta.role) $('[data-hl-role]', hl).remove();
-      $('[data-hl-accroche]', hl).textContent = ta.accroche || ''; if (!ta.accroche) $('[data-hl-accroche]', hl).remove();
-      if (ta.confirme) $('[data-hl-tbc]', hl).remove();
-      var im = $('[data-hl-photo]', hl);
-      if (ta.photo) { im.src = ta.photo; im.alt = ta.nom + (ta.role ? ', ' + ta.role : '') + ' — tête d\'affiche de la soirée des 20 ans'; } else $('.headliner__photo', hl).remove();
-      if (ta.credit) $('[data-hl-credit]', hl).textContent = ta.credit; else $('[data-hl-credit]', hl).remove();
-      hl.hidden = false;
+    // Tête d'affiche de la soirée : 4e temps fort + rappel dans l'en-tête
+    var ta = C.teteAffiche || {}, hm = $('[data-hl-moment]');
+    if (ta.afficher && ta.nom) {
+      if (hm) {
+        hm.classList.add('moment--hl');
+        hm.innerHTML = '<b>04</b><div><h3>En tête d\'affiche</h3>' +
+          '<p class="moment__name">' + esc(ta.nom) + '</p>' +
+          (ta.role ? '<p class="moment__role">' + esc(ta.role) + '</p>' : '') +
+          (ta.accroche ? '<p>' + esc(ta.accroche) + '</p>' : '') +
+          (ta.confirme ? '' : '<p class="moment__tbc">Sous réserve de confirmation</p>') + '</div>' +
+          (ta.photo ? '<img class="moment__img" src="' + esc(ta.photo) + '" alt="' + esc(ta.nom) + ', tête d\'affiche de la soirée des 20 ans" loading="lazy" decoding="async">' : '');
+      }
       var hh = $('[data-hl-hero]'); if (hh) { $('[data-hl-hero-nom]', hh).textContent = ta.nom; if (!ta.confirme) hh.insertAdjacentHTML('beforeend', ' <small>(sous réserve de confirmation)</small>'); hh.hidden = false; }
     }
 
