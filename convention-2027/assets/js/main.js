@@ -41,7 +41,11 @@
         a.classList.add('is-soon');
         a.setAttribute('aria-disabled', 'true');
         a.removeAttribute('href');
-        a.textContent = a.textContent.trim() + ' · bientôt disponible';
+        if (a.parentNode && a.parentNode.classList.contains('ticket__action')) {
+          a.insertAdjacentHTML('afterend', '<p class="ticket__soon">Ouverture des inscriptions prochainement</p>');
+        } else {
+          a.textContent = a.textContent.trim() + ' · bientôt disponible';
+        }
       }
     });
     var P = C.pages || {};

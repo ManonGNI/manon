@@ -270,9 +270,11 @@
 <section class="tickets" id="inscriptions" aria-labelledby="tickets-title">
   <div class="wrap">
     <header class="tickets__head">
-      <p class="eyebrow reveal">Inscriptions</p>
-      <h2 class="tickets__title reveal" id="tickets-title">Deux façons<br><em>de vivre l'événement.</em></h2>
-      <p class="tickets__intro reveal">Choisissez le parcours qui vous correspond&nbsp;: le Pack Formation, en partenariat avec Le Campus by immo2 et avec une possibilité de prise en charge, ou la billetterie directe.</p>
+      <div>
+        <p class="eyebrow reveal">Inscriptions</p>
+        <h2 class="tickets__title reveal" id="tickets-title">Deux façons<br><em>de vivre l'événement.</em></h2>
+      </div>
+      <p class="tickets__intro reveal">Deux formules pour participer à la Convention 2027&nbsp;: le <strong>Pack Formation</strong>, en partenariat avec Le Campus by immo2, ou la <strong>billetterie directe</strong>.</p>
     </header>
 
     <div class="tickets__grid">
@@ -284,14 +286,15 @@
           <p class="ticket__price"><small>Prise en charge</small><span>jusqu'à 100&nbsp;%<sup>*</sup></span></p>
           <ul class="ticket__perks">
             <li>Incluant Pack Formation + participation à la Convention</li>
-            <li>Possibilité de prise en charge financière</li>
             <li>Accompagnement dans les démarches administratives</li>
           </ul>
           <div class="ticket__partner">
             <img src="assets/img/logo-campus-immo2.webp" width="240" height="236" alt="Le Campus by immo2" loading="lazy">
             <p><small>En partenariat avec</small><strong>Le Campus by immo2</strong></p>
           </div>
-          <a class="btn btn--night" data-link="packFormation" href="#">Découvrir le Pack Formation</a>
+          <div class="ticket__action">
+            <a class="btn btn--night" data-link="packFormation" href="#">Découvrir le Pack Formation</a>
+          </div>
           <p class="ticket__legal"><sup>*</sup> Prise en charge financière pouvant aller jusqu'à 100&nbsp;%, sous réserve des conditions d'éligibilité et de la validation du dossier par l'organisme financeur.</p>
         </div>
         <div class="ticket__stub" aria-hidden="true">
@@ -305,8 +308,13 @@
           <p class="ticket__opt">Option 2 <span>— Billetterie directe</span></p>
           <h3 class="ticket__name">Je réserve ma place</h3>
           <p class="ticket__price ticket__price--big"><small>À partir de</small><span>169&nbsp;€<em>HT</em></span></p>
-          <p class="ticket__desc">Pour les participants qui souhaitent s'inscrire directement, sans passer par le dispositif de formation. Le détail des formules est présenté sur la plateforme de billetterie.</p>
-          <a class="btn btn--light" data-link="billetterie" href="#">Accéder à la billetterie</a>
+          <ul class="ticket__perks">
+            <li>Inscription directe, sans passer par le dispositif de formation</li>
+            <li>Détail des formules sur la plateforme de billetterie</li>
+          </ul>
+          <div class="ticket__action">
+            <a class="btn btn--light" data-link="billetterie" href="#">Accéder à la billetterie</a>
+          </div>
           <p class="ticket__legal">Tarif hors taxes. Réservation soumise aux conditions générales de vente.</p>
         </div>
         <div class="ticket__stub" aria-hidden="true">
