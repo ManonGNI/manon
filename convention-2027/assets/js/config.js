@@ -63,7 +63,7 @@ window.GNI_CONFIG = {
     confirme: false,
     nom: "Yann Muller",
     role: "",
-    accroche: "Pour faire vibrer le toit-terrasse le soir des 20 ans.",
+    accroche: "Pour faire vibrer le toit-terrasse le soir des 20\u00a0ans.",
     photo: "assets/img/tete-affiche.webp",
     credit: ""        // ex. « Photo : Nom du photographe »
   },
