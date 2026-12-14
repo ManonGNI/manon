@@ -1064,3 +1064,6 @@ h1 em, h2 em, h3 em { text-transform: none; line-height: 1.1; padding: 0 .08em; 
 .u-card--plain h3 { margin-top: 12px; }
 @media (max-width: 900px) { .transport { grid-template-columns: 1fr; } }
 @media (max-width: 560px) { .utiles__grid--lieux, .transport__grid { grid-template-columns: 1fr; } }
+/* Lieux : adresse au-dessus du nom */
+.utiles__grid--lieux .u-card__addr { margin-top: 16px; padding-bottom: 12px; border-bottom: 1px solid rgba(29,36,51,.15); font: 600 15px/1.5 var(--f-sans); width: 100%; }
+.utiles__grid--lieux .u-card h3 { margin-top: 12px; }
