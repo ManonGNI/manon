@@ -690,7 +690,7 @@ body.is-ready .hero__bar { opacity: 1; transform: none; }
   /* Hero mobile : la boule en haut à droite, le 20 à gauche */
   .hero { min-height: 0; display: block; padding-top: 64px; background: var(--nuit-3); }
   .hero::before { display: none; }
-  .hero__img { position: relative; inset: auto; height: auto; aspect-ratio: 2000 / 1129; animation: none; }
+  .hero__img { position: relative; inset: auto; height: auto; aspect-ratio: 2000 / 1131; animation: none; }
   .hero__bar { padding: 26px 0 96px; background: linear-gradient(180deg, #2a2420 0%, var(--nuit-3) 60%); }
   .hero__inner { flex-direction: column; align-items: stretch; gap: 26px; }
   .hero__ctas { flex-direction: column; }
