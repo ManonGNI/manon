@@ -67,7 +67,6 @@
     <a href="#inscriptions">Inscriptions</a>
     <a href="#galerie">Galerie</a>
     <a href="#infos">Infos pratiques</a>
-    <a href="#infos-utiles">Infos utiles</a>
   </nav>
   <a class="nav__cta btn btn--sun btn--sm" href="#inscriptions">Réserver ma place</a>
   <button class="nav__burger" type="button" aria-expanded="false" aria-controls="menu" data-burger>
@@ -82,7 +81,6 @@
     <a href="#inscriptions"><small>03</small>Inscriptions</a>
     <a href="#galerie"><small>04</small>Galerie</a>
     <a href="#infos"><small>05</small>Infos pratiques</a>
-    <a href="#infos-utiles"><small>06</small>Infos utiles</a>
   </nav>
   <p class="menu__date">Marseille — 28.06.27</p>
 </div>
@@ -360,16 +358,23 @@
           <p class="infos__hours" data-slot="horaires-detail">Horaires détaillés à venir</p>
         </div>
 
-        <ul class="venues">
-          <li class="venue reveal" data-venue="conference">
-            <span class="venue__pin venue__pin--a">A</span>
-            <div><p class="venue__when">L'après-midi · Conférence</p><h3 data-venue-nom></h3><p data-venue-adresse></p></div>
-          </li>
-          <li class="venue reveal" data-venue="soiree">
-            <span class="venue__pin venue__pin--b">B</span>
-            <div><p class="venue__when">Le soir · Soirée des 20 ans</p><h3 data-venue-nom></h3><p data-venue-adresse></p></div>
-          </li>
-        </ul>
+        <div class="utiles__grid utiles__grid--lieux infos__lieux">
+          <article class="u-card reveal">
+            <p class="u-card__tag"><span class="venue__pin venue__pin--a">A</span> L'après-midi · Conférence</p>
+            <p class="u-card__addr">Villa Méditerranée<br>Esplanade du J4, promenade Robert Laffont<br>13002 Marseille</p>
+            <h3>Grotte Cosquer <span class="u-tbc">Salle à confirmer</span></h3>
+            <p class="u-card__note">Adresse à confirmer.</p>
+            <a class="u-link" href="https://www.google.com/maps/search/?api=1&amp;query=Cosquer+Méditerranée+Marseille" target="_blank" rel="noopener">Voir sur Google Maps ↗</a>
+          </article>
+
+          <article class="u-card reveal">
+            <p class="u-card__tag"><span class="venue__pin venue__pin--b">B</span> Le soir · Soirée des 20 ans</p>
+            <p class="u-card__addr">Sur le toit des Terrasses du Port<br>9 quai du Lazaret<br>13002 Marseille</p>
+            <h3>R2 Rooftop</h3>
+            <p class="u-card__note">Métro 2 Joliette · Tramways 2 et 3.</p>
+            <a class="u-link" href="https://www.google.com/maps/search/?api=1&amp;query=R2+Rooftop+9+quai+du+Lazaret+Marseille" target="_blank" rel="noopener">Voir sur Google Maps ↗</a>
+          </article>
+        </div>
 
         <div class="trip reveal">
           <p class="trip__title"><span class="trip__ab"><b>A</b><i></i><b class="b">B</b></span> Entre les deux lieux <small data-trip-dist></small></p>
@@ -420,34 +425,6 @@
         <div class="map__live" data-map-live hidden></div>
       </div>
     </div>
-  </div>
-</section>
-
-<!-- ============ INFOS UTILES ============ -->
-<section class="utiles" id="infos-utiles" aria-labelledby="utiles-title">
-  <div class="wrap">
-    <header class="utiles__head">
-      <p class="eyebrow reveal">Préparer sa venue</p>
-      <h2 class="utiles__title reveal" id="utiles-title">Infos<br><em>utiles</em></h2>
-    </header>
-
-    <div class="utiles__grid utiles__grid--lieux">
-      <article class="u-card reveal">
-        <p class="u-card__tag"><span class="venue__pin venue__pin--a">A</span> L'après-midi · Conférence</p>
-        <p class="u-card__addr">Villa Méditerranée<br>Esplanade du J4, promenade Robert Laffont<br>13002 Marseille</p>
-        <h3>Grotte Cosquer <span class="u-tbc">Salle à confirmer</span></h3>
-        <p class="u-card__note">Adresse à confirmer.</p>
-        <a class="u-link" href="https://www.google.com/maps/search/?api=1&amp;query=Cosquer+Méditerranée+Marseille" target="_blank" rel="noopener">Voir sur Google Maps ↗</a>
-      </article>
-
-      <article class="u-card reveal">
-        <p class="u-card__tag"><span class="venue__pin venue__pin--b">B</span> Le soir · Soirée des 20 ans</p>
-        <p class="u-card__addr">Sur le toit des Terrasses du Port<br>9 quai du Lazaret<br>13002 Marseille</p>
-        <h3>R2 Rooftop</h3>
-        <p class="u-card__note">Métro 2 Joliette · Tramways 2 et 3.</p>
-        <a class="u-link" href="https://www.google.com/maps/search/?api=1&amp;query=R2+Rooftop+9+quai+du+Lazaret+Marseille" target="_blank" rel="noopener">Voir sur Google Maps ↗</a>
-      </article>
-    </div>
 
     <div class="transport reveal">
       <div class="transport__head">
@@ -489,6 +466,7 @@
     </div>
   </div>
 </section>
+
 
 
 </main>

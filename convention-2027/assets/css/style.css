@@ -1067,3 +1067,8 @@ h1 em, h2 em, h3 em { text-transform: none; line-height: 1.1; padding: 0 .08em; 
 /* Lieux : adresse au-dessus du nom */
 .utiles__grid--lieux .u-card__addr { margin-top: 16px; padding-bottom: 12px; border-bottom: 1px solid rgba(29,36,51,.15); font: 600 15px/1.5 var(--f-sans); width: 100%; }
 .utiles__grid--lieux .u-card h3 { margin-top: 12px; }
+/* Infos pratiques + utiles regroupées */
+.infos__lieux { margin-top: 40px; grid-template-columns: 1fr !important; }
+.infos__lieux .u-card { background: var(--ecru); }
+.infos .transport, .infos .hotels { margin-top: clamp(36px, 4vw, 60px); }
+@media (min-width: 901px) { .infos .map { position: sticky; top: 100px; align-self: start; } }
