@@ -946,3 +946,9 @@ h1 em, h2 em, h3 em { text-transform: none; line-height: 1.1; padding: 0 .08em; 
   .moments li { grid-template-columns: 1fr; gap: 8px; align-content: start; }
   .moments li h3 { font-size: 15px; }
 }
+/* Tête d'affiche : texte à gauche, photo à droite (ordinateur) */
+@media (min-width: 901px) {
+  .hl-feature { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
+  .hl-feature__photo { order: 2; }
+  .hl-feature__text { order: 1; }
+}
