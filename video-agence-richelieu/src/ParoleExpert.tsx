@@ -13,7 +13,8 @@ import VOLUME_MUSIQUE from "./volumeMusique.json";
 const D = {
   ouverture: 126,
   question: 84,
-  primo: 247,
+  passion: 172,
+  reves: 171,
   chateau: 147,
   phase2: 289,
   pieces: 76,
@@ -23,7 +24,7 @@ const D = {
   fidelite: 510,
   fin: 140,
 };
-const ORDRE = ["primo", "chateau", "phase2", "pieces", "inverse", "commercants", "mouvement", "fidelite"] as const;
+const ORDRE = ["passion", "reves", "chateau", "phase2", "pieces", "inverse", "commercants", "mouvement", "fidelite"] as const;
 const DEBUT_INTERVIEW = D.ouverture + D.question;
 const debut = (k: (typeof ORDRE)[number]) => DEBUT_INTERVIEW + ORDRE.slice(0, ORDRE.indexOf(k)).reduce((a, x) => a + D[x], 0);
 const FIN_START = debut("fidelite") + D.fidelite;
@@ -79,13 +80,10 @@ export const ParoleExpert: React.FC = () => {
       </Series>
 
       {/* ===== Habillage ===== */}
-      <Sequence name="Bandeau David" from={debut("primo") + 6} durationInFrames={150}>
+      <Sequence name="Bandeau David" from={debut("passion") + 6} durationInFrames={150}>
         <BandeauRubrique {...BANDEAUX.david} duration={150} />
       </Sequence>
 
-      <Sequence name="Profil 1" from={debut("primo") + 58} durationInFrames={D.primo - 58}>
-        <FicheProfil surtitre="Profil 1" titre="Primo-accédants" precision="Jeunes couples avec enfants" duration={D.primo - 58} />
-      </Sequence>
       <Sequence name="Atouts : château" from={debut("chateau") + 20} durationInFrames={D.chateau - 20}>
         <FicheEtiquettes titre="Atouts de Versailles" items={[["Le château", 4]]} duration={D.chateau - 20} />
       </Sequence>

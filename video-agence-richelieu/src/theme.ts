@@ -4,11 +4,12 @@ import { staticFile } from "remotion";
 export const C = { marine: "#2B4258", or: "#D9AE57", blanc: "#FFFFFF" };
 export const FONT = "Montserrat, 'Helvetica Neue', Arial, sans-serif";
 
-// Passages découpés dans IMG_0361.MOV (interview de David, agence Richelieu Immobilier, Versailles),
+// Passages découpés dans IMG_0360.MOV et IMG_0361.MOV (interview de David, agence Richelieu Immobilier, Versailles),
 // remis à la verticale 1080 × 1920, voix débruitée et normalisée. Début de chaque clip = temps source indiqué (s).
 export const MEDIA = {
   ecoute: staticFile("clips/ecoute.mp4"), // 6,00 : David écoute la question (fond de l'ouverture, sans son)
-  primo: staticFile("clips/primo.mp4"), // 22,25
+  passion: staticFile("clips/passion.mp4"), // IMG_0360 à 22,45 : « Nous faisons ce métier par passion »
+  reves: staticFile("clips/reves.mp4"), // IMG_0360 à 33,50 : « … accomplir leurs rêves »
   chateau: staticFile("clips/chateau.mp4"), // 30,55
   phase2: staticFile("clips/phase2.mp4"), // 47,98
   pieces: staticFile("clips/pieces.mp4"), // 60,65
@@ -23,7 +24,7 @@ export const MEDIA = {
 };
 
 export const OFFSETS: Record<string, number> = {
-  primo: 22.25, chateau: 30.55, phase2: 47.98, pieces: 60.65, inverse: 63.4, commercants: 81.55, mouvement: 90.15, fidelite: 102.1,
+  passion: 22.45, reves: 33.5, chateau: 30.55, phase2: 47.98, pieces: 60.65, inverse: 63.4, commercants: 81.55, mouvement: 90.15, fidelite: 102.1,
 };
 
 export const BANDEAUX = {
@@ -32,16 +33,22 @@ export const BANDEAUX = {
 
 export type Mot = [string, number, number];
 
-// Sous-titres mot à mot (temps du fichier source IMG_0361)
+// Sous-titres mot à mot (temps du fichier source : IMG_0360 pour passion et rêves, IMG_0361 pour le reste)
 export const SOUS_TITRES: Record<string, Mot[][]> = {
-  primo: [
-    [["Aujourd’hui,", 22.30, 22.98]],
-    [["la", 23.06, 23.30], ["typologie", 23.30, 23.78], ["est", 23.78, 24.00], ["plutôt", 24.00, 24.26]],
-    [["primo-accédants.", 24.26, 25.06]],
-    [["On", 25.06, 25.54], ["a", 25.54, 25.74], ["plutôt", 25.74, 26.08], ["des", 26.08, 26.42], ["personnes,", 26.42, 26.92]],
-    [["des", 27.44, 27.64], ["jeunes", 27.64, 27.84], ["couples", 27.84, 28.18], ["qui", 28.18, 28.42], ["arrivent", 28.42, 28.60]],
-    [["avec", 28.60, 28.76], ["enfants", 28.76, 29.02], ["pour", 29.02, 29.24], ["la", 29.24, 29.40], ["qualité", 29.40, 29.66]],
-    [["de", 29.66, 29.86], ["Versailles.", 29.86, 30.44]],
+  passion: [
+    [["Nous", 22.52, 22.66], ["faisons", 22.66, 22.90], ["ce", 22.90, 23.04], ["métier", 23.04, 23.74]],
+    [["par", 23.74, 24.60], ["passion.", 24.60, 24.94]],
+    [["C’est", 25.34, 25.42], ["la", 25.42, 25.56], ["première", 25.56, 25.78], ["chose", 25.78, 26.06]],
+    [["avec", 26.06, 26.22], ["Florian,", 26.22, 26.68]],
+    [["ça", 26.76, 26.82], ["a", 26.82, 27.02], ["été", 27.02, 27.16], ["notre", 27.16, 27.40], ["passion.", 27.40, 28.15]],
+  ],
+  reves: [
+    [["D’aider", 33.56, 33.88], ["nos", 33.88, 34.14], ["clients,", 34.14, 34.50]],
+    [["de", 34.90, 35.00], ["les", 35.00, 35.08], ["faire", 35.08, 35.26], ["rêver", 35.26, 35.68]],
+    [["et", 35.68, 35.84], ["de", 35.84, 36.06], ["surtout", 36.06, 36.38], ["accomplir", 36.38, 36.88]],
+    [["leurs", 36.88, 37.06], ["rêves.", 37.06, 37.58]],
+    [["C’est", 37.80, 37.98], ["pour", 37.98, 38.20], ["nous", 38.20, 38.34]],
+    [["le", 38.34, 38.48], ["plus", 38.48, 38.66], ["important.", 38.66, 39.10]],
   ],
   chateau: [
     [["Je", 30.64, 30.68], ["vous", 30.68, 30.80], ["rappelle", 30.80, 30.94], ["qu’on", 30.94, 31.12], ["a", 31.12, 31.24]],
