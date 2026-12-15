@@ -44,11 +44,11 @@ export const Anecdote: React.FC = () => (
               <Video src={MEDIA.ecoute} muted style={cover} />
             </ZoomLent>
           }
-          titre="Il l’a connu|en poussette…"
-          sousTitre={["Anecdote d’agent · 30 ans de métier"]}
+          titre="La plus belle|récompense|d’un agent"
+          sousTitre={["Anecdote · 30 ans de métier"]}
           lieu="Versailles"
           duration={D.accroche}
-          decalage={420}
+          decalage={340}
           voileCentre
         />
       </TransitionSeries.Sequence>
