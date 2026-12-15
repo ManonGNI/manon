@@ -234,3 +234,153 @@ export const ZoomLent: React.FC<{ duration: number; de?: number; a?: number; chi
   const z = interpolate(frame, [0, duration], [de, a], clamp);
   return <AbsoluteFill style={{ transformOrigin: "50% 40%", transform: `scale(${z})` }}>{children}</AbsoluteFill>;
 };
+
+// ======================= ANECDOTE D'AGENT =======================
+
+// Accroche typographique : surtitre or, phrase qui crée la curiosité, vidéo floutée en fond
+export const AccrocheAnecdote: React.FC<{ video: React.ReactNode; surtitre: string; lignes: string[]; chute: string; duration: number }> = ({
+  video,
+  surtitre,
+  lignes,
+  chute,
+  duration,
+}) => {
+  const frame = useCurrentFrame();
+  const t = useApparition();
+  const sortie = interpolate(frame, [duration - 10, duration], [1, 0], clamp);
+  const trait = interpolate(frame, [4, 20], [0, 1], { ...clamp, easing: ease });
+  return (
+    <AbsoluteFill style={{ background: MARINE_FONCE }}>
+      <AbsoluteFill style={{ filter: "blur(12px)", transform: "scale(1.08)", opacity: 0.5 }}>{video}</AbsoluteFill>
+      <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(27,44,66,0.5) 0%, rgba(27,44,66,0.85) 100%)" }} />
+      <div style={{ position: "absolute", top: 600, left: 90, right: 90, fontFamily: FONT, color: C.blanc, opacity: sortie }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 18, ...t(0) }}>
+          <Sigle taille={52} couleurG={C.blanc} />
+          <div style={{ fontWeight: 800, fontSize: 32, letterSpacing: 8, color: C.or, textTransform: "uppercase" }}>{surtitre}</div>
+        </div>
+        <div style={{ width: 160 * trait, height: 6, background: C.or, margin: "34px 0 46px" }} />
+        {lignes.map((l, i) => (
+          <div key={i} style={{ fontWeight: 800, fontSize: 96, lineHeight: 1.08, letterSpacing: -2, ...t(8 + i * 6, 30) }}>
+            {l}
+          </div>
+        ))}
+        <div style={{ fontFamily: "Allison, cursive", fontSize: 140, lineHeight: 1, color: C.or, marginTop: 20, ...t(30, 20) }}>{chute}</div>
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+// Effet « souvenir » : sépia, vignettage et grain léger pendant le retour en arrière
+export const Souvenir: React.FC<{ fin: number; children: React.ReactNode }> = ({ fin, children }) => {
+  const frame = useCurrentFrame();
+  const k = interpolate(frame, [0, 8, fin - 6, fin], [0, 1, 1, 0], clamp);
+  const flash = interpolate(frame, [fin - 4, fin, fin + 6], [0, 0.55, 0], clamp);
+  const grain = (frame * 7919) % 97;
+  return (
+    <AbsoluteFill>
+      <AbsoluteFill style={{ filter: `sepia(${0.75 * k}) saturate(${1 - 0.35 * k}) contrast(${1 + 0.06 * k})` }}>{children}</AbsoluteFill>
+      <AbsoluteFill
+        style={{
+          pointerEvents: "none",
+          opacity: k,
+          background: "radial-gradient(ellipse 75% 60% at 50% 45%, rgba(0,0,0,0) 55%, rgba(40,25,10,0.55) 100%)",
+        }}
+      />
+      <AbsoluteFill
+        style={{
+          pointerEvents: "none",
+          opacity: 0.1 * k,
+          backgroundImage: `repeating-radial-gradient(circle at ${grain}% ${(grain * 3) % 100}%, rgba(255,255,255,0.5) 0 1px, rgba(0,0,0,0) 1px 3px)`,
+        }}
+      />
+      <AbsoluteFill style={{ pointerEvents: "none", background: C.blanc, opacity: flash }} />
+    </AbsoluteFill>
+  );
+};
+
+// Repère temporel façon tampon : « Il y a 30 ans… » / « Aujourd'hui »
+export const ReperTemps: React.FC<{ texte: string; duration: number; clair?: boolean }> = ({ texte, duration, clair = false }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const p = spring({ frame, fps, config: { damping: 11, stiffness: 160, mass: 0.7 } });
+  const sortie = interpolate(frame, [duration - 8, duration], [1, 0], clamp);
+  return (
+    <AbsoluteFill style={{ pointerEvents: "none", opacity: sortie }}>
+      <div style={{ position: "absolute", top: 160, left: 0, right: 0, display: "flex", justifyContent: "center" }}>
+        <div
+          style={{
+            transform: `rotate(-3deg) scale(${1.6 - 0.6 * Math.min(p, 1)})`,
+            opacity: Math.min(1, p * 1.6),
+            border: `5px solid ${clair ? C.or : IVOIRE}`,
+            background: clair ? C.marine : "rgba(80,55,25,0.55)",
+            color: clair ? C.or : IVOIRE,
+            borderRadius: 14,
+            padding: "10px 34px 14px",
+            fontFamily: FONT,
+            fontWeight: 800,
+            fontSize: 58,
+            letterSpacing: 3,
+            textTransform: "uppercase",
+            boxShadow: "0 10px 30px rgba(0,0,0,0.3)",
+          }}
+        >
+          {texte}
+        </div>
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+// La chute : la phrase rapportée en grand, encadrée de guillemets or
+export const Chute: React.FC<{ lignes: string[]; source: string; duration: number; top?: number }> = ({ lignes, source, duration, top = 150 }) => {
+  const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
+  const p = spring({ frame, fps, config: { damping: 12, stiffness: 170, mass: 0.6 } });
+  const sortie = interpolate(frame, [duration - 8, duration], [1, 0], clamp);
+  return (
+    <AbsoluteFill style={{ pointerEvents: "none", opacity: sortie }}>
+      <div
+        style={{
+          position: "absolute",
+          top,
+          left: 70,
+          right: 70,
+          background: IVOIRE,
+          borderRadius: 28,
+          padding: "40px 50px 44px",
+          boxShadow: "0 14px 40px rgba(0,0,0,0.3)",
+          transform: `scale(${0.85 + 0.15 * Math.min(p, 1.03)})`,
+          opacity: Math.min(1, p * 1.5),
+          fontFamily: FONT,
+          color: C.marine,
+        }}
+      >
+        <div style={{ fontFamily: "Allison, cursive", fontSize: 200, lineHeight: 0.5, color: C.or, height: 60 }}>“</div>
+        {lignes.map((l, i) => (
+          <div key={i} style={{ fontWeight: 800, fontSize: 70, lineHeight: 1.12, letterSpacing: -1 }}>
+            {l}
+          </div>
+        ))}
+        <div style={{ fontWeight: 600, fontSize: 30, marginTop: 22, color: C.or }}>{source}</div>
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+// Carte de transition « La morale de l'histoire »
+export const CarteMorale: React.FC<{ texte: string; duration: number }> = ({ texte, duration }) => {
+  const frame = useCurrentFrame();
+  const t = useApparition();
+  const entree = interpolate(frame, [0, 8], [0, 1], { ...clamp, easing: ease });
+  const sortie = interpolate(frame, [duration - 8, duration], [1, 0], clamp);
+  const trait = interpolate(frame, [6, 22], [0, 1], { ...clamp, easing: ease });
+  return (
+    <AbsoluteFill style={{ background: IVOIRE, opacity: Math.min(entree, sortie), alignItems: "center", justifyContent: "center" }}>
+      <div style={{ textAlign: "center", fontFamily: FONT, color: C.marine }}>
+        <Sigle taille={70} style={{ ...t(0) }} />
+        <div style={{ fontFamily: "Allison, cursive", fontSize: 170, lineHeight: 1, color: C.or, marginTop: 30, ...t(4) }}>{texte}</div>
+        <div style={{ width: 200 * trait, height: 5, background: C.marine, margin: "20px auto 0" }} />
+      </div>
+    </AbsoluteFill>
+  );
+};

@@ -17,6 +17,7 @@ export const MEDIA = {
   commercants: staticFile("clips/commercants.mp4"), // 81,55
   mouvement: staticFile("clips/mouvement.mp4"), // 90,15
   fidelite: staticFile("clips/fidelite.mp4"), // 102,10
+  reaction: staticFile("clips/reaction.mp4"), // IMG_0361 à 119,45 : réaction de Gil « Un beau chemin de vie » (David à l'image)
   fondDavid: staticFile("medias/fond-david.jpg"),
   logoBlanc: staticFile("medias/logo-gni-blanc.png"),
   logoBleu: staticFile("medias/logo-gni-bleu.png"),
@@ -24,7 +25,7 @@ export const MEDIA = {
 };
 
 export const OFFSETS: Record<string, number> = {
-  passion: 22.45, reves: 33.5, chateau: 30.55, phase2: 47.98, pieces: 60.65, inverse: 63.4, commercants: 81.55, mouvement: 90.15, fidelite: 102.1,
+  passion: 22.45, reves: 33.5, chateau: 30.55, phase2: 47.98, pieces: 60.65, inverse: 63.4, commercants: 81.55, mouvement: 90.15, fidelite: 102.1, reaction: 119.45,
 };
 
 export const BANDEAUX = {
@@ -35,6 +36,10 @@ export type Mot = [string, number, number];
 
 // Sous-titres mot à mot (temps du fichier source : IMG_0360 pour passion et rêves, IMG_0361 pour le reste)
 export const SOUS_TITRES: Record<string, Mot[][]> = {
+  reaction: [
+    [["C’est", 119.58, 119.80], ["génial.", 119.80, 120.14]],
+    [["Un", 120.34, 120.54], ["beau", 120.54, 120.70], ["chemin", 120.70, 120.96], ["de", 120.96, 121.70], ["vie.", 121.70, 122.16]],
+  ],
   passion: [
     [["Nous", 22.52, 22.66], ["faisons", 22.66, 22.90], ["ce", 22.90, 23.04], ["métier", 23.04, 23.74]],
     [["par", 23.74, 24.60], ["passion.", 24.60, 24.94]],
