@@ -5,14 +5,15 @@ import { linearTiming, TransitionSeries } from "@remotion/transitions";
 import { fade } from "@remotion/transitions/fade";
 import { Captions } from "./Overlays";
 import { FinPartenaire } from "./Expert";
-import { AccrocheAnecdote, CarteMorale, Chute, ReperTemps, SignatureNom, ZoomLent } from "./Formats";
+import { OuvertureTemoignage } from "./Rubrique";
+import { CarteMorale, Chute, ReperTemps, SignatureNom, ZoomLent } from "./Formats";
 import { C, FONT, MEDIA, OFFSETS, SOUS_TITRES } from "./theme";
 import { cover } from "./montage";
 import VOLUME_MUSIQUE from "./volumeMusiqueAnecdote.json";
 
 // « Anecdote d'agent » : accroche → « Il y a 30 ans… » → « Aujourd'hui »
 // → la chute (« Mes parents ont acheté avec vous ») → réaction de Gil → la morale (David : accomplir leurs rêves)
-const D = { accroche: 105, histoire: 510, reaction: 88, morale: 66, reves: 171, fin: 150 };
+const D = { accroche: 120, histoire: 510, reaction: 88, morale: 66, reves: 171, fin: 150 };
 const TR = { a: 10, b: 8, c: 10, d: 10, e: 12 }; // fondus enchaînés
 const T_HISTOIRE = D.accroche - TR.a;
 const T_REACTION = T_HISTOIRE + D.histoire - TR.b;
@@ -37,12 +38,18 @@ export const Anecdote: React.FC = () => (
   <AbsoluteFill style={{ background: "#000" }}>
     <TransitionSeries>
       <TransitionSeries.Sequence durationInFrames={D.accroche}>
-        <AccrocheAnecdote
-          video={<Video src={MEDIA.ecoute} muted style={cover} />}
-          surtitre="Anecdote d’agent"
-          lignes={["30 ans de métier", "à Versailles…"]}
-          chute="et une jolie surprise"
+        <OuvertureTemoignage
+          video={
+            <ZoomLent duration={D.accroche} de={1.0} a={1.06}>
+              <Video src={MEDIA.ecoute} muted style={cover} />
+            </ZoomLent>
+          }
+          titre="Il l’a connu|en poussette…"
+          sousTitre={["Anecdote d’agent · 30 ans de métier"]}
+          lieu="Versailles"
           duration={D.accroche}
+          decalage={420}
+          voileCentre
         />
       </TransitionSeries.Sequence>
       <TransitionSeries.Transition presentation={fade()} timing={linearTiming({ durationInFrames: TR.a })} />
