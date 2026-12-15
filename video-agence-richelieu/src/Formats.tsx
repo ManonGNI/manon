@@ -311,9 +311,9 @@ export const ReperTemps: React.FC<{ texte: string; duration: number; clair?: boo
           style={{
             transform: `rotate(-3deg) scale(${1.6 - 0.6 * Math.min(p, 1)})`,
             opacity: Math.min(1, p * 1.6),
-            border: `5px solid ${clair ? C.or : IVOIRE}`,
-            background: clair ? C.marine : "rgba(80,55,25,0.55)",
-            color: clair ? C.or : IVOIRE,
+            border: `5px solid ${C.or}`,
+            background: clair ? C.marine : IVOIRE,
+            color: clair ? C.or : C.marine,
             borderRadius: 14,
             padding: "10px 34px 14px",
             fontFamily: FONT,

@@ -5,12 +5,12 @@ import { linearTiming, TransitionSeries } from "@remotion/transitions";
 import { fade } from "@remotion/transitions/fade";
 import { Captions } from "./Overlays";
 import { FinPartenaire } from "./Expert";
-import { AccrocheAnecdote, CarteMorale, Chute, ReperTemps, SignatureNom, Souvenir, ZoomLent } from "./Formats";
+import { AccrocheAnecdote, CarteMorale, Chute, ReperTemps, SignatureNom, ZoomLent } from "./Formats";
 import { C, FONT, MEDIA, OFFSETS, SOUS_TITRES } from "./theme";
 import { cover } from "./montage";
 import VOLUME_MUSIQUE from "./volumeMusiqueAnecdote.json";
 
-// « Anecdote d'agent » : accroche → retour en arrière (« Il y a 30 ans… », image sépia) → « Aujourd'hui »
+// « Anecdote d'agent » : accroche → « Il y a 30 ans… » → « Aujourd'hui »
 // → la chute (« Mes parents ont acheté avec vous ») → réaction de Gil → la morale (David : accomplir leurs rêves)
 const D = { accroche: 105, histoire: 510, reaction: 88, morale: 66, reves: 171, fin: 150 };
 const TR = { a: 10, b: 8, c: 10, d: 10, e: 12 }; // fondus enchaînés
@@ -48,11 +48,9 @@ export const Anecdote: React.FC = () => (
       <TransitionSeries.Transition presentation={fade()} timing={linearTiming({ durationInFrames: TR.a })} />
 
       <TransitionSeries.Sequence durationInFrames={D.histoire}>
-        <Souvenir fin={AUJOURDHUI}>
           <ZoomLent duration={D.histoire} de={1.0} a={1.07}>
             <Video src={MEDIA.fidelite} style={cover} volume={enveloppe(D.histoire, TR.a, TR.b)} />
           </ZoomLent>
-        </Souvenir>
         <Sequence from={6} durationInFrames={AUJOURDHUI - 10}>
           <ReperTemps texte="Il y a 30 ans…" duration={AUJOURDHUI - 10} />
         </Sequence>
