@@ -19,7 +19,7 @@ while i < nf:
 # anticipe la reprise de la voix de 5 images
 v = voix.copy()
 for k in range(1, 6): v[:-k] |= voix[k:]
-BAS, HAUT, FINV = 0.06, 0.30, 0.42
+BAS, HAUT, FINV = (float(x) for x in sys.argv[4:7]) if len(sys.argv) > 6 else (0.06, 0.30, 0.42)
 cible = np.where(v, BAS, HAUT); cible[FIN:] = FINV
 g = np.zeros(nf); g[0] = cible[0]
 for k in range(1, nf):
