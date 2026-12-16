@@ -17,6 +17,8 @@ export const MEDIA = {
   commercants: staticFile("clips/commercants.mp4"), // 81,55
   mouvement: staticFile("clips/mouvement.mp4"), // 90,15
   fidelite: staticFile("clips/fidelite.mp4"), // 102,10
+  rire: staticFile("clips/rire.mp4"),
+  sourire: staticFile("clips/sourire.mp4"),
   reaction: staticFile("clips/reaction.mp4"), // IMG_0361 à 119,45 : réaction de Gil « Un beau chemin de vie » (David à l'image)
   fondDavid: staticFile("medias/fond-david.jpg"),
   logoBlanc: staticFile("medias/logo-gni-blanc.png"),

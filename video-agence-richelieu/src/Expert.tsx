@@ -150,8 +150,9 @@ export const FicheProfil: React.FC<{
 };
 
 // ---------- Écran de fin « Agence partenaire » : logo GNI blanc, nom de l'agence en capitales, ville, signature manuscrite ----------
-export const FinPartenaire: React.FC<{ photo: string; agence: string[]; ville: string; signature: string; fondu?: number }> = ({
+export const FinPartenaire: React.FC<{ photo: string; video?: React.ReactNode; agence: string[]; ville: string; signature: string; fondu?: number }> = ({
   photo,
+  video,
   agence,
   ville,
   signature,
@@ -166,7 +167,11 @@ export const FinPartenaire: React.FC<{ photo: string; agence: string[]; ville: s
   const filet = interpolate(frame, [24, 42], [0, 1], { ...clamp, easing: ease });
   return (
     <AbsoluteFill style={{ opacity: fond, background: C.marine }}>
+      {video ? (
+        <AbsoluteFill style={{ opacity: 0.32 }}>{video}</AbsoluteFill>
+      ) : (
       <Img src={photo} style={{ width: "100%", height: "100%", objectFit: "cover", opacity: 0.2, filter: "grayscale(0.3)", transform: `scale(${1.05 + 0.03 * fond})` }} />
+      )}
       <AbsoluteFill style={{ background: "rgba(43,66,88,0.55)" }} />
       <Img src={MEDIA.logoBlanc} style={{ position: "absolute", top: 230, left: 340, width: 400, ...t(4) }} />
       <div style={{ position: "absolute", top: 680, left: 80, right: 80, textAlign: "center", fontFamily: FONT, color: C.blanc }}>

@@ -6,16 +6,16 @@ import { fade } from "@remotion/transitions/fade";
 import { Captions } from "./Overlays";
 import { FinPartenaire } from "./Expert";
 import { BandeauRubrique, OuvertureTemoignage } from "./Rubrique";
-import { ReperTemps, ZoomLent } from "./Formats";
-import { BANDEAUX, C, FONT, MEDIA, OFFSETS, SOUS_TITRES } from "./theme";
+import { ReperTemps } from "./Formats";
+import { BANDEAUX, MEDIA, OFFSETS, SOUS_TITRES } from "./theme";
 import { cover } from "./montage";
 import VOLUME_MUSIQUE from "./volumeMusiqueAnecdote.json";
 
-// « Anecdote d'agent » : accroche → « Il y a 30 ans… » → « Aujourd'hui » → réaction de Gil → écran de fin
-const D = { accroche: 120, histoire: 510, reaction: 88, fin: 150 };
-const TR = { a: 10, b: 8, e: 14 }; // fondus enchaînés
+// « Anecdote d'une agence partenaire » : accroche (David rit) → « Il y a 30 ans… » → « Aujourd'hui » → écran de fin (David sourit)
+// Plans stabilisés (vidstab, mode trépied) : cadre fixe, sans zoom.
+const D = { accroche: 120, histoire: 510, fin: 150 };
+const TR = { a: 10, e: 14 }; // fondus enchaînés
 const T_HISTOIRE = D.accroche - TR.a;
-const T_REACTION = T_HISTOIRE + D.histoire - TR.b;
 export const DUREE_ANECDOTE = Object.values(D).reduce((x, y) => x + y, 0) - Object.values(TR).reduce((x, y) => x + y, 0);
 
 // repères dans le récit (images, depuis le début du plan « histoire » ; source IMG_0361 à 102,10 s)
@@ -31,12 +31,10 @@ export const Anecdote: React.FC = () => (
       <TransitionSeries.Sequence durationInFrames={D.accroche}>
         <OuvertureTemoignage
           video={
-            <ZoomLent duration={D.accroche} de={1.0} a={1.06}>
-              <Video src={MEDIA.ecoute} muted style={cover} />
-            </ZoomLent>
+            <Video src={MEDIA.rire} muted playbackRate={0.6} style={cover} />
           }
-          titre="La plus belle|récompense|d’un agent"
-          sousTitre={["Anecdote · 30 ans de métier"]}
+          titre="Anecdote|d’une agence|partenaire"
+          sousTitre={["Richelieu Immobilier · 30 ans de métier"]}
           lieu="Versailles"
           duration={D.accroche}
           decalage={340}
@@ -46,9 +44,7 @@ export const Anecdote: React.FC = () => (
       <TransitionSeries.Transition presentation={fade()} timing={linearTiming({ durationInFrames: TR.a })} />
 
       <TransitionSeries.Sequence durationInFrames={D.histoire}>
-          <ZoomLent duration={D.histoire} de={1.0} a={1.07}>
-            <Video src={MEDIA.fidelite} style={cover} volume={enveloppe(D.histoire, TR.a, TR.b)} />
-          </ZoomLent>
+        <Video src={MEDIA.fidelite} style={cover} volume={enveloppe(D.histoire, TR.a, TR.e)} />
         <Sequence from={6} durationInFrames={AUJOURDHUI - 10}>
           <ReperTemps texte="Il y a 30 ans…" duration={AUJOURDHUI - 10} />
         </Sequence>
@@ -57,23 +53,10 @@ export const Anecdote: React.FC = () => (
         </Sequence>
         <Captions items={SOUS_TITRES.fidelite} offset={OFFSETS.fidelite} />
       </TransitionSeries.Sequence>
-      <TransitionSeries.Transition presentation={fade()} timing={linearTiming({ durationInFrames: TR.b })} />
-
-      <TransitionSeries.Sequence durationInFrames={D.reaction}>
-        <ZoomLent duration={D.reaction} de={1.12} a={1.18}>
-          <Video src={MEDIA.reaction} style={cover} volume={enveloppe(D.reaction, TR.b, TR.e)} />
-        </ZoomLent>
-        <AbsoluteFill style={{ justifyContent: "flex-end", alignItems: "center", paddingBottom: 590 }}>
-          <div style={{ fontFamily: FONT, fontWeight: 800, fontSize: 28, color: C.or, background: C.marine, borderRadius: 999, padding: "8px 24px 10px", letterSpacing: 3, textTransform: "uppercase", boxShadow: "0 6px 16px rgba(0,0,0,0.25)" }}>
-            La réaction de Gil
-          </div>
-        </AbsoluteFill>
-        <Captions items={SOUS_TITRES.reaction} offset={OFFSETS.reaction} />
-      </TransitionSeries.Sequence>
       <TransitionSeries.Transition presentation={fade()} timing={linearTiming({ durationInFrames: TR.e })} />
 
       <TransitionSeries.Sequence durationInFrames={D.fin}>
-        <FinPartenaire photo={MEDIA.fondDavid} agence={["Richelieu", "Immobilier"]} ville="Versailles" signature="Une histoire de confiance" />
+        <FinPartenaire photo={MEDIA.fondDavid} video={<Video src={MEDIA.sourire} muted style={cover} />} agence={["Richelieu", "Immobilier"]} ville="Versailles" signature="Une histoire de confiance" />
       </TransitionSeries.Sequence>
     </TransitionSeries>
 
