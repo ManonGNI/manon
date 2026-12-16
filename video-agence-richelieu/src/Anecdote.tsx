@@ -5,9 +5,9 @@ import { linearTiming, TransitionSeries } from "@remotion/transitions";
 import { fade } from "@remotion/transitions/fade";
 import { Captions } from "./Overlays";
 import { FinPartenaire } from "./Expert";
-import { OuvertureTemoignage } from "./Rubrique";
-import { CarteMorale, ReperTemps, SignatureNom, ZoomLent } from "./Formats";
-import { C, FONT, MEDIA, OFFSETS, SOUS_TITRES } from "./theme";
+import { BandeauRubrique, OuvertureTemoignage } from "./Rubrique";
+import { CarteMorale, ReperTemps, ZoomLent } from "./Formats";
+import { BANDEAUX, C, FONT, MEDIA, OFFSETS, SOUS_TITRES } from "./theme";
 import { cover } from "./montage";
 import VOLUME_MUSIQUE from "./volumeMusiqueAnecdote.json";
 
@@ -92,7 +92,7 @@ export const Anecdote: React.FC = () => (
     </TransitionSeries>
 
     <Sequence name="Signature David" from={T_HISTOIRE + 20} durationInFrames={130}>
-      <SignatureNom prenom="David" nom="Bouet" fonction="Directeur · Richelieu Immobilier" duration={130} />
+      <BandeauRubrique {...BANDEAUX.david} duration={130} />
     </Sequence>
 
     <Audio
