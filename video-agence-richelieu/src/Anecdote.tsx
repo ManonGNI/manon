@@ -1,12 +1,12 @@
 import React from "react";
-import { AbsoluteFill, interpolate, Sequence, useCurrentFrame } from "remotion";
+import { AbsoluteFill, interpolate, Sequence } from "remotion";
 import { Audio, Video } from "@remotion/media";
 import { linearTiming, TransitionSeries } from "@remotion/transitions";
 import { fade } from "@remotion/transitions/fade";
 import { Captions } from "./Overlays";
 import { FinPartenaire } from "./Expert";
 import { OuvertureTemoignage } from "./Rubrique";
-import { CarteMorale, Chute, ReperTemps, SignatureNom, ZoomLent } from "./Formats";
+import { CarteMorale, ReperTemps, SignatureNom, ZoomLent } from "./Formats";
 import { C, FONT, MEDIA, OFFSETS, SOUS_TITRES } from "./theme";
 import { cover } from "./montage";
 import VOLUME_MUSIQUE from "./volumeMusiqueAnecdote.json";
@@ -22,14 +22,6 @@ export const DUREE_ANECDOTE = Object.values(D).reduce((x, y) => x + y, 0) - Obje
 // repères dans le récit (images, depuis le début du plan « histoire » ; source IMG_0361 à 102,10 s)
 const AUJOURDHUI = 241; // « qui sont aujourd'hui des hommes et des femmes »
 const CHUTE = 357; // « Mes parents ont acheté avec vous »
-const FIN_CHUTE = 446; // « … on revient vous voir » ; ensuite « Ça s'est bien passé »
-
-// sous-titres masqués pendant que la chute est affichée en grand (même texte)
-const SousTitresHistoire: React.FC = () => {
-  const frame = useCurrentFrame();
-  if (frame >= CHUTE - 2 && frame < FIN_CHUTE) return null;
-  return <Captions items={SOUS_TITRES.fidelite} offset={OFFSETS.fidelite} />;
-};
 
 const enveloppe = (duree: number, f0: number, f1: number) => (f: number) =>
   interpolate(f, [0, f0, duree - f1, duree], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
@@ -64,10 +56,7 @@ export const Anecdote: React.FC = () => (
         <Sequence from={AUJOURDHUI + 2} durationInFrames={CHUTE - AUJOURDHUI - 6}>
           <ReperTemps texte="Aujourd’hui" clair duration={CHUTE - AUJOURDHUI - 6} />
         </Sequence>
-        <Sequence from={CHUTE - 4} durationInFrames={FIN_CHUTE - CHUTE + 10}>
-          <Chute lignes={["Mes parents ont", "acheté avec vous.", "On revient", "vous voir !"]} source="— Des enfants devenus clients" duration={FIN_CHUTE - CHUTE + 10} top={980} />
-        </Sequence>
-        <SousTitresHistoire />
+        <Captions items={SOUS_TITRES.fidelite} offset={OFFSETS.fidelite} />
       </TransitionSeries.Sequence>
       <TransitionSeries.Transition presentation={fade()} timing={linearTiming({ durationInFrames: TR.b })} />
 
