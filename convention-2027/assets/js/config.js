@@ -30,9 +30,13 @@ window.GNI_CONFIG = {
 
   /* ---------- 3. ACTE 01 — CONFÉRENCE (Grotte Cosquer) ---------- */
   conference: {
-    horaires: "",              // ex. "14h00 — 18h30"  (vide = « Horaires à venir »)
+    horaires: "Accueil dès 13h30 · Conférence 14h30 — 17h30",
     // Programme : { heure: "14h00", titre: "Accueil des participants", detail: "" }
-    programme: [],
+    programme: [
+      { heure: "13h30", titre: "Accueil des participants", detail: "" },
+      { heure: "14h30", titre: "Conférence", detail: "" },
+      { heure: "17h30", titre: "Moment libre pour se préparer", detail: "" }
+    ],
     // Intervenants : { nom: "Prénom Nom", role: "Fonction", photo: "assets/img/intervenants/nom.webp" }
     intervenants: [
       { nom: "Dorian Delchambre", role: "Dirigeant, Groupe National Immobilier", photo: "assets/img/intervenants/dorian-delchambre.webp" } // fonction à confirmer
@@ -47,7 +51,7 @@ window.GNI_CONFIG = {
 
   /* ---------- 4. ACTE 02 — SOIRÉE (R2 Rooftop) ---------- */
   soiree: {
-    horaires: "",              // ex. "À partir de 19h30"
+    horaires: "À partir de 19h00",
     // Photo principale (en arche). Vide = photo d'ambiance d'une édition précédente.
     photo: "assets/img/lieux/r2-coucher-de-soleil.webp",
     // Bandeau photos du lieu : { src: "...", legende: "...", format: "large" | "haut" | "panorama" }
