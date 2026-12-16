@@ -133,7 +133,7 @@
         // 04 : mis en avant sur toute la largeur, sous les trois premiers temps forts
         var lay = $('.act2__layout'), ft = doc.createElement('div');
         ft.className = 'hl-feature reveal';
-        ft.innerHTML = (ta.photo ? '<div class="hl-feature__photo"><span class="hl-feature__ghost" aria-hidden="true">' + ta.nom.split(' ').map(esc).join('<br>') + '</span><span class="hl-feature__glow" aria-hidden="true"></span><img src="' + esc(ta.photo) + '" alt="' + esc(ta.nom) + ', tête d\'affiche de la soirée des 20 ans" width="586" height="661" loading="lazy" decoding="async">' + (ta.credit ? '<small>' + esc(ta.credit) + '</small>' : '') + '</div>' : '') +
+        ft.innerHTML = (ta.photo ? '<div class="hl-feature__photo"><span class="hl-feature__beam" aria-hidden="true"></span><span class="hl-feature__ghost" aria-hidden="true">' + ta.nom.split(' ').map(esc).join('<br>') + '</span><span class="hl-feature__glow" aria-hidden="true"></span><img src="' + esc(ta.photo) + '" alt="' + esc(ta.nom) + ', tête d\'affiche de la soirée des 20 ans" width="586" height="661" loading="lazy" decoding="async">' + (ta.credit ? '<small>' + esc(ta.credit) + '</small>' : '') + '</div>' : '') +
           '<div class="hl-feature__text"><p class="hl-feature__label"><b>04</b>En tête d\'affiche</p>' +
           '<h3 class="hl-feature__name">' + esc(ta.nom) + '</h3>' +
           (ta.role ? '<p class="hl-feature__role">' + esc(ta.role) + '</p>' : '') +
