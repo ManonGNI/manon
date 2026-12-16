@@ -1190,3 +1190,4 @@ h1 em, h2 em, h3 em { text-transform: none; line-height: 1.1; padding: 0 .08em; 
 .map__labels .ml--sea { font: italic 400 30px var(--f-serif); letter-spacing: 0; text-transform: none; fill: rgba(233,217,191,.75); stroke: none; }
 .map__labels .ml--big { font: italic 400 26px var(--f-serif); letter-spacing: 0; text-transform: none; fill: rgba(233,217,191,.6); stroke: none; }
 .map__osm { position: absolute; right: 10px; top: 8px; z-index: 2; margin: 0; font: 500 10px/1 var(--f-sans); color: rgba(29,36,51,.55); }
+.map__legend { left: 16px; top: 14px; padding: 10px 14px; background: rgba(18,22,31,.88); border-radius: 30px; }
