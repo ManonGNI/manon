@@ -33,7 +33,7 @@ window.GNI_CONFIG = {
     horaires: "Accueil dès 13h30 · Conférence 14h30 — 17h30",
     // Programme : { heure: "14h00", titre: "Accueil des participants", detail: "" }
     programme: [
-      { heure: "13h30", titre: "Accueil des participants", detail: "" },
+      { heure: "13h30", titre: "Accueil des participants et visite du village partenaires", detail: "" },
       { heure: "14h30", titre: "Conférence", detail: "" },
       { heure: "17h30", titre: "Moment libre pour se préparer", detail: "" }
     ],
