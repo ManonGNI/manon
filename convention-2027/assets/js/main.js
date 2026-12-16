@@ -133,7 +133,7 @@
         // 04 : mis en avant sur toute la largeur, sous les trois premiers temps forts
         var lay = $('.act2__layout'), ft = doc.createElement('div');
         ft.className = 'hl-feature reveal';
-        ft.innerHTML = (ta.photo ? '<div class="hl-feature__photo"><span class="hl-disco" aria-hidden="true"><span class="hl-disco__wheel"></span></span><span class="hl-feature__glow" aria-hidden="true"></span><img src="' + esc(ta.photo) + '" alt="' + esc(ta.nom) + ', tête d\'affiche de la soirée des 20 ans" width="586" height="661" loading="lazy" decoding="async">' + (ta.credit ? '<small>' + esc(ta.credit) + '</small>' : '') + '</div>' : '') +
+        ft.innerHTML = (ta.photo ? '<div class="hl-feature__photo"><span class="hl-feature__ghost" aria-hidden="true">' + ta.nom.split(' ').map(esc).join('<br>') + '</span><span class="hl-feature__glow" aria-hidden="true"></span><img src="' + esc(ta.photo) + '" alt="' + esc(ta.nom) + ', tête d\'affiche de la soirée des 20 ans" width="586" height="661" loading="lazy" decoding="async">' + (ta.credit ? '<small>' + esc(ta.credit) + '</small>' : '') + '</div>' : '') +
           '<div class="hl-feature__text"><p class="hl-feature__label"><b>04</b>En tête d\'affiche</p>' +
           '<h3 class="hl-feature__name">' + esc(ta.nom) + '</h3>' +
           (ta.role ? '<p class="hl-feature__role">' + esc(ta.role) + '</p>' : '') +
@@ -141,16 +141,6 @@
           '<p class="hl-feature__meta">Le soir · R2 Rooftop · 28.06.27</p>' +
           (ta.confirme ? '' : '<p class="hl-feature__tbc">Sous réserve de confirmation</p>') + '</div>';
         if (lay) { lay.parentNode.insertBefore(ft, lay.nextSibling); hm.remove(); }
-        // Reflets de boule à facettes : petites taches de lumière qui tournent autour de Yann
-        var wh = $('.hl-disco__wheel', ft);
-        if (wh) {
-          var seed = 7, rnd = function () { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }, html = '';
-          for (var d = 0; d < 60; d++) {
-            var ang = rnd() * 360, rad = 18 + rnd() * 32, sz = 7 + rnd() * 11;
-            html += '<i style="left:' + (50 + rad * Math.cos(ang * Math.PI / 180)).toFixed(1) + '%;top:' + (50 + rad * Math.sin(ang * Math.PI / 180)).toFixed(1) + '%;width:' + sz.toFixed(1) + 'px;height:' + (sz * .7).toFixed(1) + 'px;--dl:' + (rnd() * 4).toFixed(2) + 's;--o:' + (.45 + rnd() * .5).toFixed(2) + '"></i>';
-          }
-          wh.innerHTML = html;
-        }
       }
       var hh = $('[data-hl-hero]'); if (hh) { $('[data-hl-hero-nom]', hh).textContent = ta.nom; if (!ta.confirme) hh.insertAdjacentHTML('beforeend', ' <small>(sous réserve de confirmation)</small>'); hh.hidden = false; }
     }
