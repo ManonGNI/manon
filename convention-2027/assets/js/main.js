@@ -133,14 +133,23 @@
         // 04 : mis en avant sur toute la largeur, sous les trois premiers temps forts
         var lay = $('.act2__layout'), ft = doc.createElement('div');
         ft.className = 'hl-feature reveal';
-        ft.innerHTML = (ta.photo ? '<div class="hl-feature__photo"><span class="hl-feature__glow" aria-hidden="true"></span><img src="' + esc(ta.photo) + '" alt="' + esc(ta.nom) + ', tête d\'affiche de la soirée des 20 ans" width="586" height="661" loading="lazy" decoding="async">' + (ta.credit ? '<small>' + esc(ta.credit) + '</small>' : '') + '</div>' : '') +
+        ft.innerHTML = (ta.photo ? '<div class="hl-feature__photo"><span class="hl-feature__rays" aria-hidden="true"></span><span class="hl-feature__glow" aria-hidden="true"></span>' +
+          '<i class="hl-spark" style="--x:12%;--y:22%;--dl:.2s"></i><i class="hl-spark" style="--x:86%;--y:14%;--dl:1.4s"></i><i class="hl-spark" style="--x:92%;--y:58%;--dl:2.6s"></i><i class="hl-spark" style="--x:6%;--y:64%;--dl:3.4s"></i><i class="hl-spark" style="--x:50%;--y:4%;--dl:.9s"></i>' +
+          '<img src="' + esc(ta.photo) + '" alt="' + esc(ta.nom) + ', tête d\'affiche de la soirée des 20 ans" width="586" height="661" loading="lazy" decoding="async">' + (ta.credit ? '<small>' + esc(ta.credit) + '</small>' : '') + '</div>' : '') +
           '<div class="hl-feature__text"><p class="hl-feature__label"><b>04</b>En tête d\'affiche</p>' +
-          '<h3 class="hl-feature__name">' + esc(ta.nom) + '</h3>' +
+          '<h3 class="hl-feature__name" aria-label="' + esc(ta.nom) + '">' + ta.nom.split(' ').map(function (w) { return '<span class="hl-w" aria-hidden="true">' + w.split('').map(function (c) { return '<span class="hl-l">' + esc(c) + '</span>'; }).join('') + '</span>'; }).join(' ') + '</h3>' +
           (ta.role ? '<p class="hl-feature__role">' + esc(ta.role) + '</p>' : '') +
           (ta.accroche ? '<p class="hl-feature__pitch">' + esc(ta.accroche) + '</p>' : '') +
           '<p class="hl-feature__meta">Le soir · R2 Rooftop · 28.06.27</p>' +
           (ta.confirme ? '' : '<p class="hl-feature__tbc">Sous réserve de confirmation</p>') + '</div>';
         if (lay) { lay.parentNode.insertBefore(ft, lay.nextSibling); hm.remove(); }
+        // Lettres du nom : apparition en cascade ; photo : léger relief au survol
+        $$('.hl-l', ft).forEach(function (l, i) { l.style.setProperty('--i', i); });
+        var ph = $('.hl-feature__photo', ft);
+        if (ph && window.matchMedia && matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) {
+          ft.addEventListener('mousemove', function (e) { var r = ft.getBoundingClientRect(); ph.style.setProperty('--mx', ((e.clientX - r.left) / r.width - .5).toFixed(3)); ph.style.setProperty('--my', ((e.clientY - r.top) / r.height - .5).toFixed(3)); });
+          ft.addEventListener('mouseleave', function () { ph.style.setProperty('--mx', 0); ph.style.setProperty('--my', 0); });
+        }
       }
       var hh = $('[data-hl-hero]'); if (hh) { $('[data-hl-hero-nom]', hh).textContent = ta.nom; if (!ta.confirme) hh.insertAdjacentHTML('beforeend', ' <small>(sous réserve de confirmation)</small>'); hh.hidden = false; }
     }
