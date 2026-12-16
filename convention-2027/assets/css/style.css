@@ -1185,3 +1185,7 @@ h1 em, h2 em, h3 em { text-transform: none; line-height: 1.1; padding: 0 .08em; 
 .hero__headliner { margin-top: 14px; font: 500 13px/1.4 var(--f-sans); letter-spacing: .2em; text-transform: uppercase; }
 .hero__headliner small { margin-left: 6px; font-size: 13px; text-transform: none; }
 .day__bar { padding-top: 0; }
+/* Plan vectoriel */
+.map__labels .ml { font: 600 15px var(--f-sans); letter-spacing: .18em; text-transform: uppercase; fill: rgba(29,36,51,.62); paint-order: stroke; stroke: #EAD7BC; stroke-width: 5px; stroke-linejoin: round; }
+.map__labels .ml--sea { font: italic 400 30px var(--f-serif); letter-spacing: 0; text-transform: none; fill: rgba(233,217,191,.75); stroke: none; }
+.map__labels .ml--big { font: italic 400 26px var(--f-serif); letter-spacing: 0; text-transform: none; fill: rgba(233,217,191,.6); stroke: none; }
