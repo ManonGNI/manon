@@ -1154,3 +1154,12 @@ h1 em, h2 em, h3 em { text-transform: none; line-height: 1.1; padding: 0 .08em; 
   .fil__step:last-child { padding-bottom: 0; }
   .fil::before { bottom: 24px; }
 }
+
+/* Intervenants : cartes réduites, 5 par ligne */
+.speakers__list { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; max-width: 1080px; }
+.speaker h4 { margin-top: 10px; font-size: 14px; }
+.speaker p { font-size: 12px; line-height: 1.35; }
+.speaker--soon h4 { font-size: 18px; }
+.speaker__q { top: 10px; right: 12px; font-size: 18px; }
+@media (max-width: 900px) { .speakers__list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .speakers__list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; } .speaker h4 { font-size: 11px; } .speaker--soon h4 { font-size: 14px; } .speaker p { font-size: 10.5px; } }

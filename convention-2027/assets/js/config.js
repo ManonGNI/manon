@@ -42,7 +42,7 @@ window.GNI_CONFIG = {
       { nom: "Dorian Delchambre", role: "Dirigeant, Groupe National Immobilier", photo: "assets/img/intervenants/dorian-delchambre.webp" } // fonction à confirmer
     ],
     // Nombre de silhouettes « à venir » affichées après les intervenants annoncés (0 = aucune)
-    intervenantsAVenir: 3,
+    intervenantsAVenir: 4,
     // Thématiques : simples textes, ex. "Transmission d'agence"
     thematiques: [],
     // Photo du lieu (optionnelle)
