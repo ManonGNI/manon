@@ -11,11 +11,11 @@ import { BANDEAUX, MEDIA, OFFSETS, SOUS_TITRES } from "./theme";
 import { cover } from "./montage";
 import VOLUME_MUSIQUE from "./volumeMusiqueAnecdote.json";
 
-// « Anecdote d'une agence partenaire » : accroche (David rit) → « Il y a 30 ans… » → « Aujourd'hui » → écran de fin (David sourit)
-// Plans stabilisés (vidstab, mode trépied) : cadre fixe, sans zoom.
-const D = { accroche: 120, histoire: 510, fin: 150 };
-const TR = { a: 10, e: 14 }; // fondus enchaînés
-const T_HISTOIRE = D.accroche - TR.a;
+// « Anecdote d'une agence partenaire » : accroche (David rit) → « réaliser les rêves » → « Il y a 30 ans… » → « Aujourd'hui » → écran de fin (David sourit)
+// Plans stabilisés sur le décor (cadre verrouillé), sans zoom.
+const D = { accroche: 120, reves: 171, histoire: 510, fin: 150 };
+const TR = { a: 10, b: 8, e: 14 }; // fondus enchaînés
+const T_REVES = D.accroche - TR.a;
 export const DUREE_ANECDOTE = Object.values(D).reduce((x, y) => x + y, 0) - Object.values(TR).reduce((x, y) => x + y, 0);
 
 // repères dans le récit (images, depuis le début du plan « histoire » ; source IMG_0361 à 102,10 s)
@@ -43,8 +43,14 @@ export const Anecdote: React.FC = () => (
       </TransitionSeries.Sequence>
       <TransitionSeries.Transition presentation={fade()} timing={linearTiming({ durationInFrames: TR.a })} />
 
+      <TransitionSeries.Sequence durationInFrames={D.reves}>
+        <Video src={MEDIA.reves} style={cover} volume={enveloppe(D.reves, TR.a, TR.b)} />
+        <Captions items={SOUS_TITRES.reves} offset={OFFSETS.reves} />
+      </TransitionSeries.Sequence>
+      <TransitionSeries.Transition presentation={fade()} timing={linearTiming({ durationInFrames: TR.b })} />
+
       <TransitionSeries.Sequence durationInFrames={D.histoire}>
-        <Video src={MEDIA.fidelite} style={cover} volume={enveloppe(D.histoire, TR.a, TR.e)} />
+        <Video src={MEDIA.fidelite} style={cover} volume={enveloppe(D.histoire, TR.b, TR.e)} />
         <Sequence from={6} durationInFrames={AUJOURDHUI - 10}>
           <ReperTemps texte="Il y a 30 ans…" duration={AUJOURDHUI - 10} />
         </Sequence>
@@ -60,7 +66,7 @@ export const Anecdote: React.FC = () => (
       </TransitionSeries.Sequence>
     </TransitionSeries>
 
-    <Sequence name="Signature David" from={T_HISTOIRE + 20} durationInFrames={130}>
+    <Sequence name="Signature David" from={T_REVES + 15} durationInFrames={130}>
       <BandeauRubrique {...BANDEAUX.david} duration={130} />
     </Sequence>
 
