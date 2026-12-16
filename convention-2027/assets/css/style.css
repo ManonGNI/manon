@@ -1072,3 +1072,29 @@ h1 em, h2 em, h3 em { text-transform: none; line-height: 1.1; padding: 0 .08em; 
 .infos__lieux .u-card { background: var(--ecru); }
 .infos .transport, .infos .hotels { margin-top: clamp(36px, 4vw, 60px); }
 @media (min-width: 901px) { .infos .map { position: sticky; top: 100px; align-self: start; } }
+
+/* Bandeau défilant : partenaires de la Convention (logos monochromes) */
+.partners { display: flex; align-items: center; padding: 0; }
+.partners__label { flex-shrink: 0; position: relative; z-index: 2; padding: 22px clamp(18px, 2.6vw, 40px) 22px var(--pad); background: var(--or); font: 800 12px/1.3 var(--f-sans); letter-spacing: .2em; text-transform: uppercase; color: var(--nuit); white-space: nowrap; box-shadow: 18px 0 22px -6px var(--or); }
+.partners__label em { font: 400 1.9em/1 var(--f-script); letter-spacing: 0; text-transform: none; margin: 0 .1em; }
+.partners__viewport { flex: 1; min-width: 0; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+.partners__track { display: flex; width: max-content; animation: partners 40s linear infinite; }
+.partners:hover .partners__track { animation-play-state: paused; }
+.partners__group { display: flex; align-items: center; gap: clamp(40px, 5vw, 80px); padding-right: clamp(40px, 5vw, 80px); margin: 0; list-style: none; }
+.partners__group img { display: block; height: 34px; width: auto; max-width: none; opacity: .92; }
+@keyframes partners { to { transform: translateX(-50%); } }
+@media (max-width: 700px) {
+  .partners { flex-direction: column; align-items: stretch; }
+  .partners__label { padding: 14px var(--pad) 4px; box-shadow: none; text-align: center; }
+  .partners__viewport { padding: 10px 0 16px; }
+  .partners__group img { height: 26px; }
+}
+@media (prefers-reduced-motion: reduce) { .partners__track { animation: none; } .partners__viewport { overflow-x: auto; } }
+/* équilibrage optique des logos */
+.partners__group img[src*="seloger"] { height: 28px; }
+.partners__group img[src*="apimo"] { height: 28px; }
+.partners__group img[src*="locagestion"], .partners__group img[src*="orisha"] { height: 40px; }
+@media (max-width: 700px) {
+  .partners__group img[src*="seloger"], .partners__group img[src*="apimo"] { height: 22px; }
+  .partners__group img[src*="locagestion"], .partners__group img[src*="orisha"] { height: 30px; }
+}
