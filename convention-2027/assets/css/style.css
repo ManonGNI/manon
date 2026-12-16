@@ -1163,3 +1163,24 @@ h1 em, h2 em, h3 em { text-transform: none; line-height: 1.1; padding: 0 .08em; 
 .speaker__q { top: 10px; right: 12px; font-size: 18px; }
 @media (max-width: 900px) { .speakers__list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .speakers__list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; } .speaker h4 { font-size: 11px; } .speaker--soon h4 { font-size: 14px; } .speaker p { font-size: 10.5px; } }
+
+/* Fil horaire : progression au défilement */
+.fil-wrap { position: relative; margin-top: clamp(44px, 5vw, 70px); --fx: 7.5px; --fy: 7.5px; }
+.fil-wrap .fil { margin-top: 0; }
+.fil__prog { position: absolute; left: 0; top: 7px; height: 1px; width: var(--fx); background: var(--or); z-index: 1; }
+.fil__dot { position: absolute; left: 0; top: 0; width: 15px; height: 15px; margin: -7.5px 0 0 -7.5px; border-radius: 50%; background: var(--or); box-shadow: 0 0 0 6px rgba(201,154,69,.18); transform: translate(var(--fx), var(--fy)); z-index: 3; pointer-events: none; }
+.fil__step::before { z-index: 2; transition: background .3s, border-color .3s; }
+.fil__step.is-on::before { background: var(--nuit); }
+.fil__step--soir.is-on::before { background: var(--or); border-color: var(--or); }
+.fil__step time, .fil__step strong { transition: color .3s; }
+.fil__step:not(.is-on) time { color: rgba(29,36,51,.45); }
+.fil__step--soir:not(.is-on) time { color: rgba(138,98,35,.5); }
+@media (max-width: 900px) {
+  .fil__prog { left: 7px; top: 8px; width: 1px; height: calc(var(--fy) - 8px); }
+}
+.fil__prog { height: 2px; top: 6.5px; }
+.fil__step--soir:not(.is-on)::before { background: var(--ecru); border-color: var(--or); }
+@media (max-width: 900px) { .fil__prog { width: 2px; left: 6.5px; height: calc(var(--fy) - 8px); } }
+/* En-tête allégé */
+.hero__headliner { margin-top: 14px; font: 500 13px/1.4 var(--f-sans); letter-spacing: .2em; text-transform: uppercase; }
+.hero__headliner small { margin-left: 6px; font-size: 13px; text-transform: none; }

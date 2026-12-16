@@ -160,7 +160,7 @@
           upd();
         }
       }
-      var hh = $('[data-hl-hero]'); if (hh) { $('[data-hl-hero-nom]', hh).textContent = ta.nom; if (!ta.confirme) hh.insertAdjacentHTML('beforeend', ' <small>(sous réserve de confirmation)</small>'); hh.hidden = false; }
+      var hh = $('[data-hl-hero]'); if (hh) { $('[data-hl-hero-nom]', hh).textContent = ta.nom; if (!ta.confirme) hh.insertAdjacentHTML('beforeend', ' <small>sous réserve</small>'); hh.hidden = false; }
     }
 
     // Trajet A → B : durées renseignées, sinon calcul en direct sur Google Maps
@@ -522,8 +522,32 @@
   doc.documentElement.classList.remove('no-js');
   bindLinks();
   renderContent();
+
+  /* Fil horaire : le point avance au défilement */
+  function filProgress() {
+    var wrap = $('.fil-wrap'); if (!wrap) return;
+    var steps = $$('.fil__step', wrap), ticking = false;
+    function upd() {
+      ticking = false;
+      var vh = window.innerHeight, r = wrap.getBoundingClientRect();
+      var pts = steps.map(function (li) { var b = li.getBoundingClientRect(); return { x: b.left - r.left + 7.5, y: b.top - r.top + 7.5 }; });
+      var vert = Math.abs(pts[1].x - pts[0].x) < 2;
+      var a = vert ? pts[0].y : pts[0].x, z = vert ? pts[pts.length - 1].y : pts[pts.length - 1].x, p;
+      if (reduced) p = 1;
+      else if (vert) p = (vh * 0.6 - r.top - a) / (z - a);
+      else p = (vh * 0.88 - r.top) / (vh * 0.5);
+      p = Math.max(0, Math.min(1, p));
+      var pos = a + (z - a) * p, x = vert ? pts[0].x : pos, y = vert ? pos : pts[0].y;
+      wrap.style.setProperty('--fx', x + 'px'); wrap.style.setProperty('--fy', y + 'px');
+      steps.forEach(function (li, i) { li.classList.toggle('is-on', (vert ? pts[i].y : pts[i].x) <= pos + 1); });
+    }
+    function req() { if (!ticking) { ticking = true; requestAnimationFrame(upd); } }
+    window.addEventListener('scroll', req, { passive: true }); window.addEventListener('resize', req); upd();
+  }
+
   gallery();
   reveals();
+  filProgress();
   photo20();
   countdown();
 
