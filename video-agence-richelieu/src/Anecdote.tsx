@@ -6,15 +6,14 @@ import { fade } from "@remotion/transitions/fade";
 import { Captions } from "./Overlays";
 import { FinPartenaire } from "./Expert";
 import { BandeauRubrique, OuvertureTemoignage } from "./Rubrique";
-import { CarteMorale, ReperTemps, ZoomLent } from "./Formats";
+import { ReperTemps, ZoomLent } from "./Formats";
 import { BANDEAUX, C, FONT, MEDIA, OFFSETS, SOUS_TITRES } from "./theme";
 import { cover } from "./montage";
 import VOLUME_MUSIQUE from "./volumeMusiqueAnecdote.json";
 
-// « Anecdote d'agent » : accroche → « Il y a 30 ans… » → « Aujourd'hui »
-// → la chute (« Mes parents ont acheté avec vous ») → réaction de Gil → la morale (David : accomplir leurs rêves)
-const D = { accroche: 120, histoire: 510, reaction: 88, morale: 66, reves: 171, fin: 150 };
-const TR = { a: 10, b: 8, c: 10, d: 10, e: 12 }; // fondus enchaînés
+// « Anecdote d'agent » : accroche → « Il y a 30 ans… » → « Aujourd'hui » → réaction de Gil → écran de fin
+const D = { accroche: 120, histoire: 510, reaction: 88, fin: 150 };
+const TR = { a: 10, b: 8, e: 14 }; // fondus enchaînés
 const T_HISTOIRE = D.accroche - TR.a;
 const T_REACTION = T_HISTOIRE + D.histoire - TR.b;
 export const DUREE_ANECDOTE = Object.values(D).reduce((x, y) => x + y, 0) - Object.values(TR).reduce((x, y) => x + y, 0);
@@ -62,7 +61,7 @@ export const Anecdote: React.FC = () => (
 
       <TransitionSeries.Sequence durationInFrames={D.reaction}>
         <ZoomLent duration={D.reaction} de={1.12} a={1.18}>
-          <Video src={MEDIA.reaction} style={cover} volume={enveloppe(D.reaction, TR.b, TR.c)} />
+          <Video src={MEDIA.reaction} style={cover} volume={enveloppe(D.reaction, TR.b, TR.e)} />
         </ZoomLent>
         <AbsoluteFill style={{ justifyContent: "flex-end", alignItems: "center", paddingBottom: 590 }}>
           <div style={{ fontFamily: FONT, fontWeight: 800, fontSize: 28, color: C.or, background: C.marine, borderRadius: 999, padding: "8px 24px 10px", letterSpacing: 3, textTransform: "uppercase", boxShadow: "0 6px 16px rgba(0,0,0,0.25)" }}>
@@ -70,19 +69,6 @@ export const Anecdote: React.FC = () => (
           </div>
         </AbsoluteFill>
         <Captions items={SOUS_TITRES.reaction} offset={OFFSETS.reaction} />
-      </TransitionSeries.Sequence>
-      <TransitionSeries.Transition presentation={fade()} timing={linearTiming({ durationInFrames: TR.c })} />
-
-      <TransitionSeries.Sequence durationInFrames={D.morale}>
-        <CarteMorale texte="La morale de l’histoire" duration={D.morale} />
-      </TransitionSeries.Sequence>
-      <TransitionSeries.Transition presentation={fade()} timing={linearTiming({ durationInFrames: TR.d })} />
-
-      <TransitionSeries.Sequence durationInFrames={D.reves}>
-        <ZoomLent duration={D.reves} de={1.05} a={1.1}>
-          <Video src={MEDIA.reves} style={cover} volume={enveloppe(D.reves, TR.d, TR.e)} />
-        </ZoomLent>
-        <Captions items={SOUS_TITRES.reves} offset={OFFSETS.reves} />
       </TransitionSeries.Sequence>
       <TransitionSeries.Transition presentation={fade()} timing={linearTiming({ durationInFrames: TR.e })} />
 
