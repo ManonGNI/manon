@@ -6,7 +6,6 @@ import { fade } from "@remotion/transitions/fade";
 import { Captions } from "./Overlays";
 import { FinPartenaire } from "./Expert";
 import { BandeauRubrique, OuvertureTemoignage } from "./Rubrique";
-import { ReperTemps } from "./Formats";
 import { BANDEAUX, MEDIA, OFFSETS, SOUS_TITRES } from "./theme";
 import { cover } from "./montage";
 import VOLUME_MUSIQUE from "./volumeMusiqueAnecdote.json";
@@ -18,9 +17,6 @@ const TR = { a: 10, b: 8, e: 14 }; // fondus enchaînés
 const T_REVES = D.accroche - TR.a;
 export const DUREE_ANECDOTE = Object.values(D).reduce((x, y) => x + y, 0) - Object.values(TR).reduce((x, y) => x + y, 0);
 
-// repères dans le récit (images, depuis le début du plan « histoire » ; source IMG_0361 à 102,10 s)
-const AUJOURDHUI = 241; // « qui sont aujourd'hui des hommes et des femmes »
-const CHUTE = 357; // « Mes parents ont acheté avec vous »
 
 const enveloppe = (duree: number, f0: number, f1: number) => (f: number) =>
   interpolate(f, [0, f0, duree - f1, duree], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
@@ -52,12 +48,6 @@ export const Anecdote: React.FC = () => (
 
       <TransitionSeries.Sequence durationInFrames={D.histoire}>
         <Video src={MEDIA.fidelite} style={cover} volume={enveloppe(D.histoire, TR.b, TR.e)} />
-        <Sequence from={6} durationInFrames={AUJOURDHUI - 10}>
-          <ReperTemps texte="Il y a 30 ans…" duration={AUJOURDHUI - 10} />
-        </Sequence>
-        <Sequence from={AUJOURDHUI + 2} durationInFrames={CHUTE - AUJOURDHUI - 6}>
-          <ReperTemps texte="Aujourd’hui" clair duration={CHUTE - AUJOURDHUI - 6} />
-        </Sequence>
         <Captions items={SOUS_TITRES.fidelite} offset={OFFSETS.fidelite} />
       </TransitionSeries.Sequence>
       <TransitionSeries.Transition presentation={fade()} timing={linearTiming({ durationInFrames: TR.e })} />
