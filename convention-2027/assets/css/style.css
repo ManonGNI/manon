@@ -1184,3 +1184,4 @@ h1 em, h2 em, h3 em { text-transform: none; line-height: 1.1; padding: 0 .08em; 
 /* En-tête allégé */
 .hero__headliner { margin-top: 14px; font: 500 13px/1.4 var(--f-sans); letter-spacing: .2em; text-transform: uppercase; }
 .hero__headliner small { margin-left: 6px; font-size: 13px; text-transform: none; }
+.day__bar { padding-top: 0; }
