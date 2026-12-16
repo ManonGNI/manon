@@ -195,8 +195,8 @@
     var g = $('[data-map-parkings]');
     if (g && A && pk.length) {
       g.innerHTML = pk.filter(function (x) { return x.lat && x.lng; }).map(function (x, i) {
-        var px = 372 + (x.lng - A.lng) * 81 * 228, py = 470 - (x.lat - A.lat) * 111 * 228;
-        return '<g transform="translate(' + px.toFixed(0) + ' ' + py.toFixed(0) + ')"><rect x="-13" y="-13" width="26" height="26" rx="5" fill="#2F6FB5"/><text y="6" text-anchor="middle" fill="#fff" font-family="Montserrat" font-weight="800" font-size="15">P</text></g>';
+        var px = 270 + (x.lng - A.lng) * 81000 * .5, py = 780 - (x.lat - A.lat) * 111000 * .5;
+        return '<g transform="translate(' + px.toFixed(0) + ' ' + py.toFixed(0) + ')"><rect x="-18" y="-18" width="36" height="36" rx="7" fill="#2F6FB5"/><text y="8" text-anchor="middle" fill="#fff" font-family="Montserrat" font-weight="800" font-size="21">P</text></g>';
       }).join('');
       $$('[data-legend-p]').forEach(function (e) { e.hidden = false; });
     }
