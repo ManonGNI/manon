@@ -86,6 +86,12 @@
     var spHtml = sp.length
       ? sp.map(function (s) { return '<article class="speaker reveal"><div class="speaker__img">' + (s.photo ? '<img src="' + esc(s.photo) + '" alt="' + esc(s.nom) + '" loading="lazy">' : '<span class="q">?</span>') + '</div><h4>' + esc(s.nom) + '</h4><p>' + esc(s.role) + '</p></article>'; }).join('')
       : '<p class="soon speakers__soon">Intervenants dévoilés prochainement.</p>';
+    // Silhouettes : d'autres intervenants arrivent
+    var nAv = sp.length ? (conf.intervenantsAVenir || 0) : 0, sil = '';
+    for (var si = 0; si < nAv; si++) {
+      sil += '<article class="speaker speaker--soon reveal" aria-label="Intervenant à venir"><div class="speaker__img"><svg class="speaker__sil" viewBox="0 0 120 160" aria-hidden="true"><circle cx="60" cy="66" r="25"/><path d="M12 160c0-35 21-60 48-60s48 25 48 60z"/></svg><span class="speaker__q">?</span></div><h4>À venir</h4><p>Intervenant dévoilé prochainement</p></article>';
+    }
+    if (sil) spHtml += sil;
     fill('conf-intervenants', spHtml);
 
     fill('soiree-horaires', soir.horaires ? esc(soir.horaires) : '');

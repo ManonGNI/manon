@@ -34,7 +34,11 @@ window.GNI_CONFIG = {
     // Programme : { heure: "14h00", titre: "Accueil des participants", detail: "" }
     programme: [],
     // Intervenants : { nom: "Prénom Nom", role: "Fonction", photo: "assets/img/intervenants/nom.webp" }
-    intervenants: [],
+    intervenants: [
+      { nom: "Dorian Delchambre", role: "Dirigeant, Groupe National Immobilier", photo: "assets/img/intervenants/dorian-delchambre.webp" } // fonction à confirmer
+    ],
+    // Nombre de silhouettes « à venir » affichées après les intervenants annoncés (0 = aucune)
+    intervenantsAVenir: 3,
     // Thématiques : simples textes, ex. "Transmission d'agence"
     thematiques: [],
     // Photo du lieu (optionnelle)

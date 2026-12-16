@@ -1127,3 +1127,10 @@ h1 em, h2 em, h3 em { text-transform: none; line-height: 1.1; padding: 0 .08em; 
   .hl-feature__ghost span:last-child { transform: translateX(calc(var(--p) * -50px)); }
   .hl-feature__photo img { translate: 0 calc(var(--p) * 16px); }
 }
+
+/* Intervenants : silhouettes « à venir » */
+.speaker--soon .speaker__img { display: grid; place-items: end center; background: linear-gradient(170deg, #1d2433, #10141d); }
+.speaker__sil { width: 78%; height: auto; fill: rgba(233,217,191,.10); stroke: rgba(201,154,69,.35); stroke-width: 1; }
+.speaker__q { position: absolute; top: 14px; right: 16px; font: 900 22px/1 var(--f-display); color: var(--or); opacity: .8; }
+.speaker--soon h4 { color: rgba(233,217,191,.55); }
+.speaker--soon p { color: rgba(233,217,191,.4); font-style: italic; }
