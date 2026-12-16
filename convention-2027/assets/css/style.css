@@ -1114,3 +1114,16 @@ h1 em, h2 em, h3 em { text-transform: none; line-height: 1.1; padding: 0 .08em; 
   clip-path: polygon(44% 0, 56% 0, 96% 100%, 4% 100%); }
 @keyframes hlBeam { from { transform: translateX(-50%) rotate(-12deg); } to { transform: translateX(-50%) rotate(12deg); } }
 @media (prefers-reduced-motion: reduce) { .hl-feature__beam { animation: none; transform: translateX(-50%); } }
+/* Faisceau plus transparent */
+.hl-feature__beam { opacity: .45; }
+/* Défilement : filigrane en glissement opposé, photo en léger relief */
+.hl-feature { --p: 0; }
+.hl-feature__ghost span { display: block; will-change: transform; transition: transform .15s linear; }
+.hl-feature__ghost span:first-child { transform: translateX(calc(var(--p) * 90px)); }
+.hl-feature__ghost span:last-child { transform: translateX(calc(var(--p) * -90px)); }
+.hl-feature__photo img { translate: 0 calc(var(--p) * 28px); }
+@media (max-width: 900px) {
+  .hl-feature__ghost span:first-child { transform: translateX(calc(var(--p) * 50px)); }
+  .hl-feature__ghost span:last-child { transform: translateX(calc(var(--p) * -50px)); }
+  .hl-feature__photo img { translate: 0 calc(var(--p) * 16px); }
+}

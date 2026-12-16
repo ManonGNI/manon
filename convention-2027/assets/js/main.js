@@ -133,7 +133,7 @@
         // 04 : mis en avant sur toute la largeur, sous les trois premiers temps forts
         var lay = $('.act2__layout'), ft = doc.createElement('div');
         ft.className = 'hl-feature reveal';
-        ft.innerHTML = (ta.photo ? '<div class="hl-feature__photo"><span class="hl-feature__beam" aria-hidden="true"></span><span class="hl-feature__ghost" aria-hidden="true">' + ta.nom.split(' ').map(esc).join('<br>') + '</span><span class="hl-feature__glow" aria-hidden="true"></span><img src="' + esc(ta.photo) + '" alt="' + esc(ta.nom) + ', tête d\'affiche de la soirée des 20 ans" width="586" height="661" loading="lazy" decoding="async">' + (ta.credit ? '<small>' + esc(ta.credit) + '</small>' : '') + '</div>' : '') +
+        ft.innerHTML = (ta.photo ? '<div class="hl-feature__photo"><span class="hl-feature__beam" aria-hidden="true"></span><span class="hl-feature__ghost" aria-hidden="true">' + ta.nom.split(' ').map(function (w) { return '<span>' + esc(w) + '</span>'; }).join('') + '</span><span class="hl-feature__glow" aria-hidden="true"></span><img src="' + esc(ta.photo) + '" alt="' + esc(ta.nom) + ', tête d\'affiche de la soirée des 20 ans" width="586" height="661" loading="lazy" decoding="async">' + (ta.credit ? '<small>' + esc(ta.credit) + '</small>' : '') + '</div>' : '') +
           '<div class="hl-feature__text"><p class="hl-feature__label"><b>04</b>En tête d\'affiche</p>' +
           '<h3 class="hl-feature__name">' + esc(ta.nom) + '</h3>' +
           (ta.role ? '<p class="hl-feature__role">' + esc(ta.role) + '</p>' : '') +
@@ -141,6 +141,18 @@
           '<p class="hl-feature__meta">Le soir · R2 Rooftop · 28.06.27</p>' +
           (ta.confirme ? '' : '<p class="hl-feature__tbc">Sous réserve de confirmation</p>') + '</div>';
         if (lay) { lay.parentNode.insertBefore(ft, lay.nextSibling); hm.remove(); }
+        // Au défilement : les deux lignes du filigrane glissent en sens opposé, la photo monte légèrement
+        if (!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+          var tick = false, upd = function () {
+            tick = false;
+            var r = ft.getBoundingClientRect(), vh = window.innerHeight;
+            if (r.bottom < -200 || r.top > vh + 200) return;
+            var p = ((r.top + r.height / 2) - vh / 2) / (vh / 2 + r.height / 2);
+            ft.style.setProperty('--p', Math.max(-1, Math.min(1, p)).toFixed(3));
+          };
+          window.addEventListener('scroll', function () { if (!tick) { tick = true; requestAnimationFrame(upd); } }, { passive: true });
+          upd();
+        }
       }
       var hh = $('[data-hl-hero]'); if (hh) { $('[data-hl-hero-nom]', hh).textContent = ta.nom; if (!ta.confirme) hh.insertAdjacentHTML('beforeend', ' <small>(sous réserve de confirmation)</small>'); hh.hidden = false; }
     }
