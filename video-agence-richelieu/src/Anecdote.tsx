@@ -33,7 +33,8 @@ export const Anecdote: React.FC = () => (
           video={
             <Video src={MEDIA.rire} muted playbackRate={0.6} style={cover} />
           }
-          titre="La fidélité,|ça se construit|sur 30 ans"
+          titre="La fidélité,|ça se construit…"
+          tailleTitre={100}
           sousTitre={["Agence partenaire · Richelieu Immobilier"]}
           lieu="Versailles"
           duration={D.accroche}

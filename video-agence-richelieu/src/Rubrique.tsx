@@ -340,12 +340,13 @@ const Pin: React.FC<{ taille: number; couleur: string }> = ({ taille, couleur })
 export const OuvertureTemoignage: React.FC<{
   video: React.ReactNode;
   titre: string;
+  tailleTitre?: number; // taille du titre (118 par défaut)
   sousTitre: string[];
   lieu: string | string[];
   duration: number;
   decalage?: number; // décalage vertical du bloc (px)
   voileCentre?: boolean; // voile bleu renforcé derrière le bloc (bloc centré sur une image chargée)
-}> = ({ video, titre, sousTitre, lieu, duration, decalage = 0, voileCentre = false }) => {
+}> = ({ video, titre, sousTitre, lieu, duration, decalage = 0, voileCentre = false, tailleTitre = 118 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const voile = interpolate(frame, [0, 10], [0.3, 0.62], clamp);
@@ -390,7 +391,7 @@ export const OuvertureTemoignage: React.FC<{
         <div
           style={{
             fontWeight: 800,
-            fontSize: 118,
+            fontSize: tailleTitre,
             lineHeight: 1,
             letterSpacing: -3,
             textShadow: "0 0 28px rgba(255,255,255,0.35), 0 6px 24px rgba(0,0,0,0.45)",
@@ -400,7 +401,7 @@ export const OuvertureTemoignage: React.FC<{
           }}
         >
           {titre.split("|").map((l, i) => (
-            <div key={i}>{l}</div>
+            <div key={i} style={{ whiteSpace: "nowrap" }}>{l}</div>
           ))}
         </div>
         <div style={{ marginTop: 20, opacity: pSous, transform: `translateY(${(1 - pSous) * 18}px)` }}>
