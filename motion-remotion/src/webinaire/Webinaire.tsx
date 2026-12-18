@@ -10,9 +10,11 @@ const MONT = "Montserrat, 'Helvetica Neue', Arial, sans-serif";
 const FPS = 30;
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 import { SUBS } from "./subs";
+import { G } from "../gShapes";
 
+const INTRO_S = 3.2;           // ouverture : Loïc qui rit (fin de la prise IMG_6367), sans le son
 const VIDEO_S = 35.1;          // durée de la prise montée
-const CARTON_AT = 34.3;        // entrée du carton final (pendant « Au revoir »)
+const CARTON_AT = INTRO_S + 34.3; // entrée du carton final (pendant « Au revoir »)
 const CARTON_S = 4.7;
 export const WEBINAIRE_DURATION = Math.round((CARTON_AT + CARTON_S) * FPS);
 
@@ -42,22 +44,42 @@ const Captions: React.FC = () => {
   );
 };
 
-/* Bandeau titre : grand pendant 4 s (sert aussi de vignette WhatsApp), puis se resserre en en-tête compact */
-const TitleBlock: React.FC = () => {
+/* Sigle G du nouveau logo (vectoriel) : G blanc, barre or */
+const Sigle: React.FC<{ size: number }> = ({ size }) => (
+  <svg width={size * (G.w / G.h)} height={size} viewBox={`0 0 ${G.w} ${G.h}`} style={{ overflow: "visible" }}>
+    <path d={G.newPath} fill={GNI.blanc} />
+    <path d={G.barPath} fill={GNI.or} />
+  </svg>
+);
+
+/* Ouverture au style des autres vidéos GNI : voile marine en transparence sur la vidéo,
+   sigle, titre centré, pastille date. Reste en surimpression au début de la prise principale puis s'efface. */
+const TitreOuverture: React.FC = () => {
   const frame = useCurrentFrame();
-  const k = interpolate(frame, [4 * FPS, 4 * FPS + 16], [0, 1], { ...clamp, easing: Easing.inOut(Easing.cubic) });
-  const trait = interpolate(frame, [0, 14], [0.35, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
+  const { durationInFrames } = useVideoConfig();
+  const r = (d: number) => spring({ frame: frame - d, fps: FPS, config: { damping: 20, stiffness: 140, mass: 0.7 } });
+  // tout est lisible dès la 1re image (vignette WhatsApp) ; seul un léger glissement anime l'entrée
+  const el = (d: number): React.CSSProperties => ({ opacity: 0.75 + 0.25 * r(d), transform: `translateY(${(1 - r(d)) * 18}px)` });
+  const out = interpolate(frame, [durationInFrames - 14, durationInFrames], [1, 0], { ...clamp, easing: Easing.in(Easing.cubic) });
+  const shadow = "0 3px 14px rgba(0,0,0,0.35)";
   return (
-    <div style={{ position: "absolute", left: 0, top: 120, transformOrigin: "0 0", transform: `scale(${1 - 0.3 * k})`, fontFamily: MONT, color: GNI.blanc }}>
-      <div style={{ background: GNI.marine, padding: "46px 64px 50px 72px", width: 800 }}>
-        <div style={{ fontWeight: 700, fontSize: 28, letterSpacing: "0.22em", opacity: 0.8 }}>WEBINAIRE</div>
-        <div style={{ width: 120 * trait, height: 8, background: GNI.or, margin: "22px 0 26px", borderRadius: 4 }} />
-        <div style={{ fontWeight: 800, fontSize: 96, lineHeight: 0.98, letterSpacing: "-0.02em" }}>Location<br />&amp; gestion</div>
-        <div style={{ fontWeight: 500, fontSize: 36, marginTop: 30, lineHeight: 1.3 }}>
-          Vendredi <b style={{ fontWeight: 800 }}>8 janvier</b> · 9 h – 10 h 30
+    <AbsoluteFill style={{ opacity: out, fontFamily: MONT, color: GNI.blanc, textAlign: "center" }}>
+      <AbsoluteFill style={{ background: `linear-gradient(180deg, rgba(43,66,88,0.78) 0%, rgba(43,66,88,0.55) 30%, rgba(43,66,88,0) 58%)` }} />
+      <div style={{ position: "absolute", top: 150, left: 0, right: 0, display: "flex", flexDirection: "column", alignItems: "center" }}>
+        <div style={{ ...el(0) }}><Sigle size={104} /></div>
+        <div style={{ fontWeight: 800, fontSize: 112, letterSpacing: "-0.02em", lineHeight: 1, marginTop: 34, textShadow: shadow, ...el(5) }}>Webinaire</div>
+        <div style={{ fontWeight: 700, fontSize: 44, lineHeight: 1.25, marginTop: 22, textShadow: shadow, ...el(9) }}>
+          Location &amp; gestion :<br />partageons nos bonnes pratiques
+        </div>
+        <div style={{ display: "flex", alignItems: "center", gap: 14, marginTop: 34, padding: "12px 30px 14px", borderRadius: 999,
+          background: "rgba(217,174,87,0.38)", border: `2px solid rgba(217,174,87,0.85)`, fontWeight: 700, fontSize: 36, ...el(14) }}>
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+            <rect x="3" y="5" width="18" height="16" rx="2" /><path d="M3 10h18M8 3v4M16 3v4" />
+          </svg>
+          Vendredi 8 janvier · 9 h – 10 h 30
         </div>
       </div>
-    </div>
+    </AbsoluteFill>
   );
 };
 
@@ -106,14 +128,18 @@ const Carton: React.FC = () => {
   );
 };
 
-export const Webinaire: React.FC = () => (
+export const Webinaire: React.FC = () => {
+  const I = Math.round(INTRO_S * FPS);
+  return (
   <AbsoluteFill style={{ background: GNI.marine }}>
-    <Sequence durationInFrames={Math.round(VIDEO_S * FPS)}>
+    <Sequence durationInFrames={I}><OffthreadVideo src={staticFile("medias/webinaire/loic-rire.mp4")} muted /></Sequence>
+    <Sequence from={I} durationInFrames={Math.round(VIDEO_S * FPS)}>
       <OffthreadVideo src={staticFile("medias/webinaire/loic.mp4")} />
       <Captions />
-      <TitleBlock />
-      <Sequence from={Math.round(1.0 * FPS)} durationInFrames={Math.round(5.5 * FPS)}><NameTag /></Sequence>
+      <Sequence from={Math.round(3.0 * FPS)} durationInFrames={Math.round(5.0 * FPS)}><NameTag /></Sequence>
     </Sequence>
+    <Sequence durationInFrames={I + Math.round(2.4 * FPS)}><TitreOuverture /></Sequence>
     <Sequence from={Math.round(CARTON_AT * FPS)}><Carton /></Sequence>
   </AbsoluteFill>
-);
+  );
+};

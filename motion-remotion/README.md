@@ -20,9 +20,9 @@ npx remotion render src/index.ts GniReel out/GNI-nouveau-logo-reel.mp4
 
 # Teasing webinaire « Location & gestion » (WhatsApp)
 
-Composition `WebinaireLoic` — `src/webinaire/Webinaire.tsx` — 1080 × 1920, 39 s.
+Composition `WebinaireLoic` — `src/webinaire/Webinaire.tsx` — 1080 × 1920, 42 s.
 Face caméra de Loïc (prise IMG_6369, `public/medias/webinaire/loic.mp4`), sous-titres incrustés,
-bandeau titre (grand 4 s puis compact), nom de l'intervenant, carton final (vendredi 8 janvier 2027, 9 h – 10 h 30).
+ouverture en transparence sur Loïc qui rit (sigle, « Webinaire », pastille date), nom de l'intervenant, carton final (vendredi 8 janvier 2027, 9 h – 10 h 30).
 Charte : marine #2B4258, or #D9AE57, Montserrat, logo blanc officiel.
 
 ```bash
