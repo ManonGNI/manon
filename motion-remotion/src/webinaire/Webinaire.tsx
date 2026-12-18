@@ -2,20 +2,20 @@ import React from "react";
 import { AbsoluteFill, Img, OffthreadVideo, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig, Easing } from "remotion";
 
 /* Teasing webinaire Location & gestion — vendredi 8 janvier 2027, 9 h – 10 h 30
-   Face caméra de Loïc (prise IMG_6369, recadrée à 0,35 s), sous-titres incrustés, carton final.
+   Face caméra de Loïc (montage resserré des prises IMG_6367 / IMG_6369), sous-titres incrustés, carton final.
    Charte GNI : bleu marine #2B4258, or #D9AE57 (accent rare), blanc ; Montserrat. */
 
 export const GNI = { marine: "#2B4258", or: "#D9AE57", blanc: "#FFFFFF" };
 const MONT = "Montserrat, 'Helvetica Neue', Arial, sans-serif";
 const FPS = 30;
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
-import { SUBS } from "./subs";
+import { SUBS, MONTAGE, MONTAGE_S } from "./subs";
 import { G } from "../gShapes";
 
-const INTRO_S = 3.2;           // ouverture : Loïc qui rit (fin de la prise IMG_6367), sans le son
-const VIDEO_S = 35.1;          // durée de la prise montée
-const CARTON_AT = INTRO_S + 34.3; // entrée du carton final (pendant « Au revoir »)
-const CARTON_S = 4.7;
+// Montage resserré (loic-montage.mp4, 29,2 s) : sourire de Loïc (IMG_6367, sans parole, son d'ambiance)
+// puis prise IMG_6369 sans les blancs ni le passage hésitant. Voir MONTAGE dans subs.ts.
+const CARTON_AT = 28.55;       // entrée du carton final (sur « Au revoir »)
+const CARTON_S = 4.5;
 export const WEBINAIRE_DURATION = Math.round((CARTON_AT + CARTON_S) * FPS);
 
 /* Sous-titres au style habituel des vidéos GNI (cf. témoignage Alexandra) :
@@ -128,18 +128,31 @@ const Carton: React.FC = () => {
   );
 };
 
-export const Webinaire: React.FC = () => {
-  const I = Math.round(INTRO_S * FPS);
+/* Vidéo montée : recadrage alterné à chaque coupe (plan large / plan serré) pour rendre les coupes franches et dynamiques */
+const ZOOM: Record<string, [number, number]> = { intro: [1.04, 1.1], a: [1, 1.015], b: [1.13, 1.15], d: [1, 1.03] };
+const Montage: React.FC = () => {
+  const frame = useCurrentFrame();
+  const t = frame / FPS;
+  const seg = [...MONTAGE].reverse().find((m) => t >= m.at) ?? MONTAGE[0];
+  const next = MONTAGE[MONTAGE.indexOf(seg) + 1];
+  const end = next ? next.at : MONTAGE_S;
+  const [z0, z1] = ZOOM[seg.zoom];
+  const z = interpolate(t, [seg.at, end], [z0, z1], clamp);
   return (
-  <AbsoluteFill style={{ background: GNI.marine }}>
-    <Sequence durationInFrames={I}><OffthreadVideo src={staticFile("medias/webinaire/loic-rire.mp4")} muted /></Sequence>
-    <Sequence from={I} durationInFrames={Math.round(VIDEO_S * FPS)}>
-      <OffthreadVideo src={staticFile("medias/webinaire/loic.mp4")} />
-      <Captions />
-      <Sequence from={Math.round(3.0 * FPS)} durationInFrames={Math.round(5.0 * FPS)}><NameTag /></Sequence>
-    </Sequence>
-    <Sequence durationInFrames={I + Math.round(2.4 * FPS)}><TitreOuverture /></Sequence>
-    <Sequence from={Math.round(CARTON_AT * FPS)}><Carton /></Sequence>
-  </AbsoluteFill>
+    <AbsoluteFill style={{ transform: `scale(${z})`, transformOrigin: "50% 36%" }}>
+      <OffthreadVideo src={staticFile("medias/webinaire/loic-montage.mp4")} />
+    </AbsoluteFill>
   );
 };
+
+export const Webinaire: React.FC = () => (
+  <AbsoluteFill style={{ background: GNI.marine }}>
+    <Sequence durationInFrames={Math.round(MONTAGE_S * FPS)}>
+      <Montage />
+      <Captions />
+      <Sequence from={Math.round(4.9 * FPS)} durationInFrames={Math.round(4.6 * FPS)}><NameTag /></Sequence>
+    </Sequence>
+    <Sequence durationInFrames={Math.round(4.7 * FPS)}><TitreOuverture /></Sequence>
+    <Sequence from={Math.round(CARTON_AT * FPS)}><Carton /></Sequence>
+  </AbsoluteFill>
+);
