@@ -59,12 +59,13 @@ const TitreOuverture: React.FC = () => {
   const { durationInFrames } = useVideoConfig();
   const r = (d: number) => spring({ frame: frame - d, fps: FPS, config: { damping: 20, stiffness: 140, mass: 0.7 } });
   // tout est lisible dès la 1re image (vignette WhatsApp) ; seul un léger glissement anime l'entrée
-  const el = (d: number): React.CSSProperties => ({ opacity: 0.75 + 0.25 * r(d), transform: `translateY(${(1 - r(d)) * 18}px)` });
+  const el = (d: number): React.CSSProperties => ({ opacity: 1, transform: `translateY(${(1 - r(d)) * 18}px)` });
   const out = interpolate(frame, [durationInFrames - 14, durationInFrames], [1, 0], { ...clamp, easing: Easing.in(Easing.cubic) });
   const shadow = "0 3px 14px rgba(0,0,0,0.35)";
   return (
     <AbsoluteFill style={{ opacity: out, fontFamily: MONT, color: GNI.blanc, textAlign: "center" }}>
-      <AbsoluteFill style={{ background: `linear-gradient(180deg, rgba(43,66,88,0.78) 0%, rgba(43,66,88,0.55) 30%, rgba(43,66,88,0) 58%)` }} />
+      {/* filtre bleu marine sur toute l'image */}
+      <AbsoluteFill style={{ background: "rgba(43,66,88,0.62)" }} />
       <div style={{ position: "absolute", top: 150, left: 0, right: 0, display: "flex", flexDirection: "column", alignItems: "center" }}>
         <div style={{ ...el(0) }}><Sigle size={104} /></div>
         <div style={{ fontWeight: 800, fontSize: 112, letterSpacing: "-0.02em", lineHeight: 1, marginTop: 34, textShadow: shadow, ...el(5) }}>Webinaire</div>
@@ -149,10 +150,13 @@ export const Webinaire: React.FC = () => (
   <AbsoluteFill style={{ background: GNI.marine }}>
     <Sequence durationInFrames={Math.round(MONTAGE_S * FPS)}>
       <Montage />
+    </Sequence>
+    <Sequence durationInFrames={Math.round(4.7 * FPS)}><TitreOuverture /></Sequence>
+    {/* sous-titres et nom au-dessus du filtre bleu de l'ouverture */}
+    <Sequence durationInFrames={Math.round(MONTAGE_S * FPS)}>
       <Captions />
       <Sequence from={Math.round(4.9 * FPS)} durationInFrames={Math.round(4.6 * FPS)}><NameTag /></Sequence>
     </Sequence>
-    <Sequence durationInFrames={Math.round(4.7 * FPS)}><TitreOuverture /></Sequence>
     <Sequence from={Math.round(CARTON_AT * FPS)}><Carton /></Sequence>
   </AbsoluteFill>
 );
