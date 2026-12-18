@@ -26,31 +26,20 @@ const Trait: React.FC<{ delay?: number; width?: number }> = ({ delay = 0, width 
   return <div style={{ width: w, height: 12, borderRadius: 6, background: OR }} />;
 };
 
-// Plan vidéo plein cadre, léger zoom lent pour adoucir les plans fixes
+// Plan vidéo plein cadre : léger « punch-in » à chaque coupe puis lente dérive, pour un rythme réseaux sociaux
 const Plan: React.FC<{ src: string; volume?: number; zoom?: [number, number] }> = ({ src, volume = 1, zoom = [1, 1.06] }) => {
   const f = useCurrentFrame();
   const { durationInFrames } = useVideoConfig();
-  const s = interpolate(f, [0, durationInFrames], zoom);
+  const derive = interpolate(f, [0, durationInFrames], zoom);
+  const punch = interpolate(f, [0, 9], [1.1, 1], { ...clamp, easing: ease });
   return (
     <AbsoluteFill style={{ overflow: "hidden", background: MARINE }}>
-      <OffthreadVideo src={staticFile(`clips/${src}.mp4`)} volume={volume} style={{ width: "100%", height: "100%", objectFit: "cover", transform: `scale(${s})` }} />
+      <OffthreadVideo src={staticFile(`clips/${src}.mp4`)} volume={volume} style={{ width: "100%", height: "100%", objectFit: "cover", transform: `scale(${derive * punch})` }} />
     </AbsoluteFill>
   );
 };
 
-// Photo paysage recadrée en vertical, travelling horizontal
-const Photo: React.FC<{ src: string; from: number; to: number }> = ({ src, from, to }) => {
-  const f = useCurrentFrame();
-  const { durationInFrames } = useVideoConfig();
-  const x = interpolate(f, [0, durationInFrames], [from, to]);
-  return (
-    <AbsoluteFill style={{ overflow: "hidden", background: MARINE }}>
-      <Img src={staticFile(`photos/${src}.jpg`)} style={{ height: "100%", width: "auto", position: "absolute", left: 0, top: 0, transform: `translateX(-${x}%) scale(1.04)`, transformOrigin: "0 50%" }} />
-    </AbsoluteFill>
-  );
-};
-
-// Sous-titres au style habituel GNI : capitales Montserrat très grasses, blanc contouré, mot prononcé en or
+// Sous-titres : phrase en Montserrat ExtraBold blanc, ombre douce ; le mot prononcé passe sur une pastille or
 type Mot = [number, number, string];
 const SousTitres: React.FC<{ id: string }> = ({ id }) => {
   const f = useCurrentFrame();
@@ -58,26 +47,30 @@ const SousTitres: React.FC<{ id: string }> = ({ id }) => {
   const t = f / FPS;
   const chunks: Mot[][] = (MOTS as Record<string, Mot[][]>)[id] ?? [];
   const idx = chunks.findIndex((c, i) => {
-    const debut = c[0][0];
     const fin = i + 1 < chunks.length ? chunks[i + 1][0][0] : c[c.length - 1][1] + 0.5;
-    return t >= debut && t < fin;
+    return t >= c[0][0] - 0.05 && t < fin;
   });
   if (idx < 0) return null;
   const c = chunks[idx];
   const local = f - Math.round(c[0][0] * FPS);
-  const pop = spring({ frame: local, fps, config: { damping: 14, stiffness: 220 }, durationInFrames: 10 });
+  const pop = spring({ frame: local, fps, config: { damping: 15, stiffness: 240 }, durationInFrames: 10 });
   return (
-    <div style={{ position: "absolute", left: 60, right: 60, top: 1540, display: "flex", justifyContent: "center", flexWrap: "wrap", columnGap: 20, rowGap: 0, transform: `scale(${0.86 + 0.14 * pop})` }}>
+    <div style={{
+      position: "absolute", left: 50, right: 50, top: 1430, display: "flex", justifyContent: "center", flexWrap: "wrap",
+      columnGap: 4, rowGap: 6, opacity: Math.min(1, pop * 1.4), transform: `translateY(${(1 - pop) * 24}px) scale(${0.92 + 0.08 * pop})`,
+    }}>
       {c.map(([ws], k) => {
         const next = k + 1 < c.length ? c[k + 1][0] : c[k][1] + 0.5;
         const actif = t >= ws && t < next;
-        const visible = true;
+        const on = actif ? spring({ frame: f - Math.round(ws * FPS), fps, config: { damping: 18, stiffness: 300 }, durationInFrames: 6 }) : 0;
         return (
           <span key={k} style={{
-            fontFamily: FONT, fontWeight: 800, fontSize: 76, lineHeight: 1.12, textTransform: "uppercase",
-            color: actif ? OR : BLANC, opacity: visible ? 1 : 0,
-            WebkitTextStroke: "10px #15212C", paintOrder: "stroke fill",
-            textShadow: "0 6px 16px rgba(0,0,0,.45)",
+            fontFamily: FONT, fontWeight: 800, fontSize: 64, lineHeight: 1.18, color: BLANC,
+            padding: "0 12px", borderRadius: 12,
+            background: actif ? `rgba(217, 174, 87, ${0.6 + 0.4 * on})` : "transparent",
+            transform: `scale(${actif ? 1 + 0.06 * on : 1})`,
+            textShadow: actif ? "none" : "0 3px 14px rgba(0,0,0,.55), 0 1px 3px rgba(0,0,0,.4)",
+            boxShadow: actif ? "0 6px 18px rgba(0,0,0,.25)" : "none",
           }}>{c[k][2]}</span>
         );
       })}
@@ -92,7 +85,7 @@ const Nom: React.FC<{ prenom: string; nom: string; role: string; from?: number; 
   const inn = interpolate(f, [0, 12], [0, 1], { ...clamp, easing: ease });
   const out = interpolate(f, [dur - 10, dur], [1, 0], clamp);
   return (
-    <div style={{ position: "absolute", left: MARGE, top: 1250, opacity: out * inn, transform: `translateX(${(1 - inn) * -40}px)` }}>
+    <div style={{ position: "absolute", left: MARGE, top: 300, opacity: out * inn, transform: `translateX(${(1 - inn) * -40}px)` }}>
       <div style={{ display: "inline-block", background: MARINE, padding: "14px 30px 16px", borderLeft: `8px solid ${OR}` }}>
         <div style={{ color: BLANC, fontFamily: FONT, fontWeight: 500, fontSize: 40, lineHeight: 1.1 }}>{prenom}</div>
         <div style={{ color: OR, fontFamily: FONT, fontWeight: 800, fontSize: 62, lineHeight: 1.05, textTransform: "uppercase" }}>{nom}</div>
@@ -133,9 +126,9 @@ const Ouverture: React.FC = () => (
   </AbsoluteFill>
 );
 
-const Interview: React.FC<{ id: string; children?: React.ReactNode }> = ({ id, children }) => (
+const Interview: React.FC<{ id: string; serre?: boolean; children?: React.ReactNode }> = ({ id, serre, children }) => (
   <AbsoluteFill>
-    <Plan src={id} zoom={[1.02, 1.07]} />
+    <Plan src={id} zoom={serre ? [1.18, 1.24] : [1.02, 1.07]} />
     <SousTitres id={id} />
     {children}
   </AbsoluteFill>
@@ -143,27 +136,27 @@ const Interview: React.FC<{ id: string; children?: React.ReactNode }> = ({ id, c
 
 const Chapitre: React.FC = () => (
   <AbsoluteFill>
-    <Photo src="IMG_6346" from={30} to={36} />
+    <Plan src="chapitre" volume={0.15} zoom={[1.04, 1.12]} />
     <Titre label="La conférence" titre={"15 conseils\npour faire de *2027*\nune année\nde réussite"} sous="« Moins, mais mieux »" dur={96} filtre={0.5} taille={88} />
   </AbsoluteFill>
 );
 
 const Convivialite: React.FC = () => (
   <AbsoluteFill>
-    <Sequence durationInFrames={72}><Plan src="convivial-1" volume={0.3} /></Sequence>
-    <Sequence from={72} durationInFrames={72}><Plan src="convivial-2" volume={0.3} /></Sequence>
-    <Sequence from={144} durationInFrames={66}><Plan src="convivial-3" volume={0.3} /></Sequence>
-    <Titre label="Et pour finir" titre={"Un moment\nd'échange\nentre *agences*"} dur={150} filtre={0.45} taille={96} />
+    <Sequence durationInFrames={78}><Plan src="convivial-1" volume={0.3} /></Sequence>
+    <Sequence from={78} durationInFrames={72}><Plan src="convivial-2" volume={0.3} /></Sequence>
+    <Titre label="Et pour finir" titre={"Un moment\nd'échange\nentre *agences*"} dur={140} filtre={0.45} taille={96} />
   </AbsoluteFill>
 );
 
 const PlansDeCoupe: React.FC = () => (
   <AbsoluteFill>
-    <Sequence durationInFrames={62}><Plan src="broll-1" volume={0.25} /></Sequence>
-    <Sequence from={62} durationInFrames={46}><Photo src="IMG_6338" from={8} to={14} /></Sequence>
-    <Sequence from={108} durationInFrames={62}><Plan src="broll-2" volume={0.25} /></Sequence>
-    <Titre label="Au siège" titre={"Nos agences\n*réunies*"} dur={100} filtre={0.45} taille={104} />
-    <Sequence from={108}><Titre label="Témoignages" titre={"Ce que nos\nagences en\n*retiennent*"} dur={62} filtre={0.5} taille={96} /></Sequence>
+    <Sequence durationInFrames={40}><Plan src="broll-1" volume={0.25} /></Sequence>
+    <Sequence from={40} durationInFrames={40}><Plan src="broll-salle" volume={0.25} /></Sequence>
+    <Sequence from={80} durationInFrames={45}><Plan src="broll-4" volume={0.25} /></Sequence>
+    <Sequence from={125} durationInFrames={45}><Plan src="broll-2" volume={0.25} /></Sequence>
+    <Titre label="Au siège" titre={"Nos agences\n*réunies*"} dur={95} filtre={0.45} taille={104} />
+    <Sequence from={105}><Titre label="Témoignages" titre={"Ce que nos\nagences en\n*retiennent*"} dur={65} filtre={0.5} taille={96} /></Sequence>
   </AbsoluteFill>
 );
 
@@ -173,12 +166,16 @@ const Fin: React.FC = () => {
   const s = spring({ frame: f - 4, fps, config: { damping: 200 }, durationInFrames: 26 });
   const l = (d: number) => ({ opacity: interpolate(f - d, [0, 12], [0, 1], clamp), transform: `translateY(${interpolate(f - d, [0, 16], [24, 0], { ...clamp, easing: ease })}px)` });
   return (
-    <AbsoluteFill style={{ background: MARINE, padding: `0 ${MARGE}px`, justifyContent: "center" }}>
+    <AbsoluteFill>
+    <Plan src="broll-3" volume={0.2} zoom={[1.05, 1.15]} />
+    <AbsoluteFill style={{ background: "rgba(43, 66, 88, 0.86)" }} />
+    <AbsoluteFill style={{ padding: `0 ${MARGE}px`, justifyContent: "center" }}>
       <Img src={staticFile("logo/nouveau-logo-blanc.png")} style={{ width: 620, opacity: s, transform: `translateY(${(1 - s) * 30}px)`, marginLeft: -6 }} />
       <div style={{ ...l(22), marginTop: 110, color: BLANC, fontFamily: FONT, fontWeight: 700, fontSize: 54, lineHeight: 1.18 }}>
         Merci à toutes les agences présentes et à Romain Cartier.
       </div>
       <div style={{ ...l(34), marginTop: 46, color: OR, fontFamily: FONT, fontWeight: 500, fontSize: 36 }}>groupenationalimmobilier.fr</div>
+    </AbsoluteFill>
     </AbsoluteFill>
   );
 };
@@ -194,12 +191,12 @@ const BLOCS: Bloc[] = [
   [170, <PlansDeCoupe />],
   [185, <Interview id="temoin-1" />],
   [120, <Interview id="temoin-2a" />],
-  [162, <Interview id="temoin-2b" />],
+  [162, <Interview id="temoin-2b" serre />],
   [207, <Interview id="temoin-3" />],
   [187, <Interview id="temoin-4" />],
   [110, <Interview id="temoin-5a" />],
-  [117, <Interview id="temoin-5b" />],
-  [210, <Convivialite />],
+  [117, <Interview id="temoin-5b" serre />],
+  [150, <Convivialite />],
   [165, <Fin />],
 ];
 export const DURATION = BLOCS.reduce((a, [d]) => a + d, 0);
