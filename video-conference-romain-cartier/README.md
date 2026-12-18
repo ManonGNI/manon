@@ -19,7 +19,7 @@ Vidéo finale : `GNI-retour-conference-romain-cartier.mp4`
 
 ## Modifier
 
-- Sous-titres : `src/captions.ts` (`*mot*` = mot en or)
+- Sous-titres (style habituel : capitales, contour, mot prononcé en or) : `src/mots.json` (texte et minutage mot à mot)
 - Textes, durées, ordre des plans : `src/Reel.tsx` (tableau `BLOCS`)
 - Extraits vidéo prédécoupés : `public/clips/` (issus des rushes iPhone du dossier Drive)
 
