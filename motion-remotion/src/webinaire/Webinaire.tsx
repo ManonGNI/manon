@@ -9,74 +9,35 @@ export const GNI = { marine: "#2B4258", or: "#D9AE57", blanc: "#FFFFFF" };
 const MONT = "Montserrat, 'Helvetica Neue', Arial, sans-serif";
 const FPS = 30;
 const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
+import { SUBS } from "./subs";
 
 const VIDEO_S = 35.1;          // durée de la prise montée
 const CARTON_AT = 34.3;        // entrée du carton final (pendant « Au revoir »)
 const CARTON_S = 4.7;
 export const WEBINAIRE_DURATION = Math.round((CARTON_AT + CARTON_S) * FPS);
 
-// Sous-titres : [début s, fin s, texte] — temps de la vidéo montée ; *mot* = en or
-const OFFSET = 0.35;
-const RAW: [number, number, string][] = [
-  [0.55, 1.68, "Bonjour à tous et à toutes,"],
-  [1.68, 2.68, "j’espère que vous allez bien,"],
-  [2.68, 4.6, "je vous souhaite une très belle année 2027."],
-  [4.7, 5.7, "À cette occasion,"],
-  [5.7, 7.45, "*vendredi 8*, on organise"],
-  [7.45, 8.5, "un temps d’échange avec toutes"],
-  [8.5, 10.3, "les agences du Groupe National Immobilier"],
-  [10.3, 12.1, "qui pratiquent la *gestion* et la *location*,"],
-  [12.1, 13.4, "tout simplement pour vous donner"],
-  [13.4, 15.2, "les bonnes pratiques ensemble,"],
-  [15.2, 16.4, "les bons tips"],
-  [16.4, 18.5, "et pouvoir mieux gérer vos agences"],
-  [18.5, 20.3, "et ainsi…"],
-  [20.3, 22.6, "répartir l’ensemble de vos services."],
-  [23.1, 24.9, "Tous ensemble pour cette réunion"],
-  [24.9, 25.8, "*vendredi 8*"],
-  [25.8, 27.65, "de *9 h à 10 h 30*."],
-  [27.75, 28.9, "Venez nombreux !"],
-  [28.9, 30.0, "C’est libre,"],
-  [30.0, 31.7, "et c’est tout simplement pour"],
-  [31.7, 33.5, "les agences du Groupe National Immobilier."],
-  [33.5, 34.5, "Je vous dis à vendredi."],
-];
-const SUBS = RAW.map(([a, b, t]) => [a - OFFSET, b - OFFSET, t] as const);
-
-/* Texte avec mots en or (*…*) */
-const Rich: React.FC<{ text: string }> = ({ text }) => {
-  let gold = false;
-  return (
-    <>
-      {text.split(" ").map((w, i, arr) => {
-        if (w.startsWith("*")) gold = true;
-        const isGold = gold;
-        if (w.replace(/[,.!…]+$/, "").endsWith("*")) gold = false;
-        return (
-          <React.Fragment key={i}>
-            <span style={{ color: isGold ? GNI.or : undefined }}>{w.replace(/\*/g, "")}</span>
-            {i < arr.length - 1 ? " " : null}
-          </React.Fragment>
-        );
-      })}
-    </>
-  );
-};
-
-/* Sous-titres : lignes sur aplat marine, fer à gauche, apparition par ressort */
+/* Sous-titres au style habituel des vidéos GNI (cf. témoignage Alexandra) :
+   Montserrat ExtraBold blanc, centré, ombre légère ; le mot prononcé est surligné d'un aplat or. */
 const Captions: React.FC = () => {
   const frame = useCurrentFrame();
   const t = frame / FPS;
-  const cur = SUBS.find(([a, b]) => t >= a && t < b);
+  const cur = SUBS.find((s) => t >= s.a && t < s.b);
   if (!cur) return null;
-  const local = frame - Math.round(cur[0] * FPS);
-  const p = spring({ frame: local, fps: FPS, config: { damping: 18, stiffness: 220, mass: 0.6 } });
+  const local = frame - Math.round(cur.a * FPS);
+  const p = spring({ frame: local, fps: FPS, config: { damping: 16, stiffness: 240, mass: 0.5 } });
+  let active = -1;
+  cur.w.forEach(([, s], i) => { if (t >= s - 0.04) active = i; });
   return (
-    <div style={{ position: "absolute", left: 72, right: 110, top: 1250, fontFamily: MONT, fontWeight: 800, fontSize: 62, lineHeight: 1.32, color: GNI.blanc,
-      opacity: Math.min(1, local / 3 + 0.2), transform: `translateY(${(1 - p) * 26}px)` }}>
-      <span style={{ background: GNI.marine, padding: "4px 22px 8px", boxDecorationBreak: "clone", WebkitBoxDecorationBreak: "clone" }}>
-        <Rich text={cur[2]} />
-      </span>
+    <div style={{ position: "absolute", left: 90, right: 90, top: 1230, textAlign: "center", fontFamily: MONT, fontWeight: 800, fontSize: 66,
+      lineHeight: 1.38, wordSpacing: "0.04em", color: GNI.blanc, textShadow: "0 3px 10px rgba(0,0,0,0.45)",
+      opacity: Math.min(1, local / 3 + 0.3), transform: `scale(${0.92 + 0.08 * p})` }}>
+      {cur.w.map(([w], i) => (
+        <React.Fragment key={i}>
+          <span style={{ display: "inline-block", padding: "0 10px", margin: "0 -4px", borderRadius: 8,
+            background: i === active ? GNI.or : "transparent" }}>{w}</span>
+          {i < cur.w.length - 1 ? " " : null}
+        </React.Fragment>
+      ))}
     </div>
   );
 };
