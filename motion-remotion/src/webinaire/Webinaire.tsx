@@ -1,6 +1,6 @@
 import React from "react";
 import { getInputProps } from "remotion";
-import { AbsoluteFill, Audio, Img, OffthreadVideo, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig, Easing } from "remotion";
+import { AbsoluteFill, Audio, Freeze, Img, OffthreadVideo, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig, Easing } from "remotion";
 
 /* Teasing webinaire Location & gestion — vendredi 8 janvier 2027, 9 h – 10 h 30
    Face caméra de Loïc (montage resserré des prises IMG_6367 / IMG_6369), sous-titres incrustés, carton final.
@@ -91,13 +91,7 @@ const TitreOuverture: React.FC = () => {
         <div style={{ fontWeight: 700, fontSize: 44, lineHeight: 1.25, marginTop: 22, textShadow: shadow, ...el(9) }}>
           Location &amp; gestion :<br />partageons nos bonnes pratiques
         </div>
-        <div style={{ display: "flex", alignItems: "center", gap: 14, marginTop: 34, padding: "12px 30px 14px", borderRadius: 999,
-          background: "rgba(217,174,87,0.38)", border: `2px solid rgba(217,174,87,0.85)`, fontWeight: 700, fontSize: 36, ...el(14) }}>
-          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-            <rect x="3" y="5" width="18" height="16" rx="2" /><path d="M3 10h18M8 3v4M16 3v4" />
-          </svg>
-          Vendredi 8 janvier · 9 h – 10 h 30
-        </div>
+        <Pastille style={{ marginTop: 34, ...el(14) }} />
       </div>
     </AbsoluteFill>
   );
@@ -122,28 +116,39 @@ const NameTag: React.FC = () => {
   );
 };
 
-/* Carton final */
+/* Pastille date (la « bulle »), commune à l'ouverture et à la fin */
+const Pastille: React.FC<{ style?: React.CSSProperties; size?: number }> = ({ style, size = 36 }) => (
+  <div style={{ display: "flex", alignItems: "center", gap: size * 0.4, padding: `${size / 3}px ${size * 0.85}px ${size * 0.4}px`, borderRadius: 999,
+    background: "rgba(217,174,87,0.38)", border: `2px solid rgba(217,174,87,0.85)`, fontWeight: 700, fontSize: size, ...style }}>
+    <svg width={size * 0.85} height={size * 0.85} viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+      <rect x="3" y="5" width="18" height="16" rx="2" /><path d="M3 10h18M8 3v4M16 3v4" />
+    </svg>
+    Vendredi 8 janvier · 9 h – 10 h 30
+  </div>
+);
+
+/* Fin : même esprit que l'ouverture — filtre bleu sur Loïc, sigle, titre, bulle date qui « pop » */
 const Carton: React.FC = () => {
   const frame = useCurrentFrame();
-  const up = spring({ frame, fps: FPS, config: { damping: 200 }, durationInFrames: 18 });
-  const r = (d: number) => spring({ frame: frame - d, fps: FPS, config: { damping: 20, stiffness: 150, mass: 0.7 } });
-  const line = (d: number): React.CSSProperties => ({ opacity: Math.min(1, r(d) * 1.4), transform: `translateY(${(1 - r(d)) * 40}px)` });
+  const voile = interpolate(frame, [0, 9], [0, 1], { ...clamp, easing: Easing.out(Easing.cubic) });
+  const pop = (d: number) => spring({ frame: frame - d, fps: FPS, config: { damping: 11, stiffness: 170, mass: 0.6 } });
+  const glisse = (d: number) => spring({ frame: frame - d, fps: FPS, config: { damping: 18, stiffness: 150, mass: 0.7 } });
+  const el = (d: number): React.CSSProperties => ({ opacity: Math.min(1, glisse(d) * 1.5), transform: `translateY(${(1 - glisse(d)) * 50}px)` });
+  const shadow = "0 3px 14px rgba(0,0,0,0.35)";
+  // la bulle arrive en rebond puis « respire » doucement
+  const pb = pop(16);
+  const respire = frame > 40 ? 1 + 0.025 * Math.sin((frame - 40) / 7) : 1;
   return (
-    <AbsoluteFill style={{ background: GNI.marine, transform: `translateY(${(1 - up) * 100}%)`, fontFamily: MONT, color: GNI.blanc }}>
-      <Img src={staticFile("medias/webinaire/nouveau-logo-blanc.png")} style={{ position: "absolute", left: 62, top: 150, width: 470, ...line(8) }} />
-      <div style={{ position: "absolute", left: 100, top: 640 }}>
-        <div style={{ fontWeight: 700, fontSize: 30, letterSpacing: "0.22em", opacity: 0.8, ...line(12) }}>WEBINAIRE</div>
-        <div style={{ fontWeight: 800, fontSize: 124, lineHeight: 0.98, letterSpacing: "-0.025em", marginTop: 24, ...line(15) }}>Location<br />&amp; gestion</div>
-        <div style={{ width: 140 * r(22), height: 10, background: GNI.or, margin: "56px 0 50px", borderRadius: 5 }} />
-        <div style={{ fontWeight: 800, fontSize: 84, lineHeight: 1.05, letterSpacing: "-0.02em", ...line(24) }}>
-          Vendredi<br /><span style={{ color: GNI.or }}>8 janvier 2027</span>
-        </div>
-        <div style={{ fontWeight: 500, fontSize: 60, marginTop: 22, ...line(28) }}>9 h 00 – 10 h 30</div>
-        <div style={{ fontWeight: 500, fontSize: 34, lineHeight: 1.35, marginTop: 70, opacity: 0.9, width: 820, ...line(34) }}>
-          Réservé aux agences du Groupe National Immobilier qui font de la location et de la gestion.
-        </div>
-        <div style={{ fontWeight: 800, fontSize: 40, marginTop: 40, ...line(40) }}>Notez la date !</div>
+    <AbsoluteFill style={{ fontFamily: MONT, color: GNI.blanc, textAlign: "center" }}>
+      <AbsoluteFill style={{ background: GNI.marine, opacity: 0.8 * voile }} />
+      <div style={{ position: "absolute", top: 560, left: 0, right: 0, display: "flex", flexDirection: "column", alignItems: "center" }}>
+        <div style={{ opacity: Math.min(1, pop(2) * 2), transform: `scale(${0.4 + 0.6 * pop(2)})` }}><Sigle size={130} /></div>
+        <div style={{ fontWeight: 800, fontSize: 130, letterSpacing: "-0.02em", lineHeight: 1, marginTop: 40, textShadow: shadow, ...el(7) }}>Webinaire</div>
+        <div style={{ fontWeight: 700, fontSize: 54, lineHeight: 1.2, marginTop: 22, textShadow: shadow, ...el(11) }}>Location &amp; gestion</div>
+        <div style={{ marginTop: 46, opacity: Math.min(1, pb * 2), transform: `scale(${(0.3 + 0.7 * pb) * respire})` }}><Pastille size={40} /></div>
       </div>
+      <Img src={staticFile("medias/webinaire/nouveau-logo-blanc.png")}
+        style={{ position: "absolute", left: 540 - 170, top: 1560, width: 340, ...el(24) }} />
     </AbsoluteFill>
   );
 };
@@ -171,9 +176,12 @@ export const Webinaire: React.FC = () => (
     <Sequence durationInFrames={Math.round(MONTAGE_S * FPS)}>
       <Montage />
     </Sequence>
+    <Sequence from={Math.round(MONTAGE_S * FPS)}>
+      <Freeze frame={Math.round(MONTAGE_S * FPS) - 2}><Montage /></Freeze>
+    </Sequence>
     <Sequence durationInFrames={Math.round(4.7 * FPS)}><TitreOuverture /></Sequence>
     {/* sous-titres et nom au-dessus du filtre bleu de l'ouverture */}
-    <Sequence durationInFrames={Math.round(MONTAGE_S * FPS)}>
+    <Sequence durationInFrames={Math.round(CARTON_AT * FPS)}>
       <Captions />
       <Sequence from={Math.round(4.9 * FPS)} durationInFrames={Math.round(4.6 * FPS)}><NameTag /></Sequence>
     </Sequence>
