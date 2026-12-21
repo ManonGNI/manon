@@ -89,7 +89,7 @@ const TitreOuverture: React.FC = () => {
         <div style={{ ...el(0) }}><Sigle size={104} /></div>
         <div style={{ fontWeight: 800, fontSize: 112, letterSpacing: "-0.02em", lineHeight: 1, marginTop: 34, textShadow: shadow, ...el(5) }}>Webinaire</div>
         <div style={{ fontWeight: 700, fontSize: 44, lineHeight: 1.25, marginTop: 22, textShadow: shadow, ...el(9) }}>
-          Location &amp; gestion :<br />partageons nos bonnes pratiques
+          Location &amp; gestion
         </div>
         <Pastille style={{ marginTop: 34, ...el(14) }} />
       </div>
