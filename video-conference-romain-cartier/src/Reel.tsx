@@ -137,15 +137,14 @@ const Interview: React.FC<{ id: string; serre?: boolean; children?: React.ReactN
 const Chapitre: React.FC = () => (
   <AbsoluteFill>
     <Plan src="chapitre" volume={0.15} zoom={[1.04, 1.12]} />
-    <Titre label="La conférence" titre={"15 conseils\npour faire de *2027*\nune année\nde réussite"} sous="« Moins, mais mieux »" dur={96} filtre={0.5} taille={88} />
+    <Titre label="Retour en images" titre={"15 conseils\npour faire de *2027*\nune année\nde réussite"} sous="« Moins, mais mieux »" dur={96} filtre={0.5} taille={88} />
   </AbsoluteFill>
 );
 
 const Convivialite: React.FC = () => (
   <AbsoluteFill>
-    <Sequence durationInFrames={78}><Plan src="convivial-1" volume={0.3} /></Sequence>
-    <Sequence from={78} durationInFrames={72}><Plan src="convivial-2" volume={0.3} /></Sequence>
-    <Titre label="Et pour finir" titre={"Un moment\nd'échange\nentre *agences*"} dur={140} filtre={0.45} taille={96} />
+    <Plan src="convivial-1" volume={0.3} />
+    <Titre label="Et pour finir" titre={"Un moment\nd'échange\nentre *agences*"} dur={80} filtre={0.45} taille={96} />
   </AbsoluteFill>
 );
 
@@ -184,8 +183,7 @@ const Fin: React.FC = () => {
 
 type Bloc = [number, React.ReactNode];
 const BLOCS: Bloc[] = [
-  [118, <Ouverture />],
-  [330, <Interview id="romain-intro"><Nom prenom="Romain" nom="Cartier" role="Conférencier invité" from={6} dur={130} /></Interview>],
+  [330, <Interview id="romain-intro"><Nom prenom="Romain" nom="Cartier" role="Conférencier" from={6} dur={130} /></Interview>],
   [96, <Chapitre />],
   [206, <Interview id="romain-scene" />],
   [170, <PlansDeCoupe />],
@@ -196,7 +194,7 @@ const BLOCS: Bloc[] = [
   [187, <Interview id="temoin-4" />],
   [110, <Interview id="temoin-5a" />],
   [117, <Interview id="temoin-5b" serre />],
-  [150, <Convivialite />],
+  [80, <Convivialite />],
   [165, <Fin />],
 ];
 export const DURATION = BLOCS.reduce((a, [d]) => a + d, 0);
