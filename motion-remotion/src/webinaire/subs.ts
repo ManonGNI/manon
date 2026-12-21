@@ -201,19 +201,15 @@ export const SUBS: Sub[] = [
    ],
    [
     "pratiquent",
-    12.172
+    12.24
    ],
    [
     "la",
-    12.444
+    12.58
    ],
    [
     "gestion",
-    12.716
-   ],
-   [
-    "de",
-    12.988
+    12.92
    ],
    [
     "location,",
