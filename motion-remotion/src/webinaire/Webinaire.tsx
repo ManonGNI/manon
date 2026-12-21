@@ -1,5 +1,5 @@
 import React from "react";
-import { AbsoluteFill, Img, OffthreadVideo, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig, Easing } from "remotion";
+import { AbsoluteFill, Audio, Img, OffthreadVideo, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig, Easing } from "remotion";
 
 /* Teasing webinaire Location & gestion — vendredi 8 janvier 2027, 9 h – 10 h 30
    Face caméra de Loïc (montage resserré des prises IMG_6367 / IMG_6369), sous-titres incrustés, carton final.
@@ -16,6 +16,20 @@ import { G } from "../gShapes";
 // puis prise IMG_6369 sans les blancs ni le passage hésitant. Voir MONTAGE dans subs.ts.
 const CARTON_AT = 28.55;       // entrée du carton final (sur « Au revoir »)
 const CARTON_S = 4.5;
+const VOIX_AT = 1.97;          // son de la prise coupé avant « Bonjour » (l'ouverture est en musique seule)
+
+/* Musique GNI : pleine sur l'ouverture, baissée (≈ −18 dB) sous la voix de Loïc, remontée sur le carton, fondu de fin */
+const musiqueVolume = (f: number) => {
+  const t = f / FPS;
+  const total = (CARTON_AT + CARTON_S);
+  let g = 1;
+  if (t >= 1.85 && t < 2.25) g = 1 - ((t - 1.85) / 0.4) * 0.86;
+  else if (t >= 2.25 && t < 29.15) g = 0.14;
+  else if (t >= 29.15 && t < 29.85) g = 0.14 + ((t - 29.15) / 0.7) * 0.86;
+  const fin = interpolate(t, [total - 1.5, total], [1, 0], clamp);
+  const debut = interpolate(t, [0, 0.3], [0, 1], clamp);
+  return 0.62 * g * fin * debut;
+};
 export const WEBINAIRE_DURATION = Math.round((CARTON_AT + CARTON_S) * FPS);
 
 /* Sous-titres au style habituel des vidéos GNI (cf. témoignage Alexandra) :
@@ -141,13 +155,14 @@ const Montage: React.FC = () => {
   const z = interpolate(t, [seg.at, end], [z0, z1], clamp);
   return (
     <AbsoluteFill style={{ transform: `scale(${z})`, transformOrigin: "50% 36%" }}>
-      <OffthreadVideo src={staticFile("medias/webinaire/loic-montage.mp4")} />
+      <OffthreadVideo src={staticFile("medias/webinaire/loic-montage.mp4")} volume={(f) => (f < VOIX_AT * FPS ? 0 : 1)} />
     </AbsoluteFill>
   );
 };
 
 export const Webinaire: React.FC = () => (
   <AbsoluteFill style={{ background: GNI.marine }}>
+    <Audio src={staticFile("medias/webinaire/musique-gni-instrumentale-2.mp3")} volume={musiqueVolume} />
     <Sequence durationInFrames={Math.round(MONTAGE_S * FPS)}>
       <Montage />
     </Sequence>
