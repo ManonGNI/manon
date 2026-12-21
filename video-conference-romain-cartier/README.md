@@ -11,9 +11,9 @@ Vidéo finale : `GNI-retour-conference-romain-cartier.mp4`
 | 0 – 14 s | Romain Cartier présente la conférence, jusqu’à « … pour cette belle conférence ! » (bandeau « Romain CARTIER · Conférencier ») |
 | 11 – 14 s | « Retour en images · 15 conseils pour faire de 2027 une année de réussite » sur filtre bleu |
 | 14 – 21 s | Romain Cartier en conférence |
-| 21 – 27 s | Plans de la salle : « Nos agences réunies », puis « Ce que nos agences en retiennent » |
+| 21 – 27 s | Plans de la salle : « Au siège · Une matinée de formation », puis « Ce que nos agences en retiennent » |
 | 27 – 62 s | 5 témoignages d'agences, sous-titrés (mot prononcé sur pastille or) |
-| 62 – 65 s | Buffet : « Un moment d'échange entre agences » |
+| 62 – 65 s | Extrait vidéo du buffet, sans titre |
 | 65 – 74 s | Logo, « Merci à toutes les agences présentes et à Romain Cartier. », site |
 
 ## Modifier

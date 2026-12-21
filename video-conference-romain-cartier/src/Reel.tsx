@@ -144,7 +144,6 @@ const Chapitre: React.FC = () => (
 const Convivialite: React.FC = () => (
   <AbsoluteFill>
     <Plan src="convivial-1" volume={0.3} />
-    <Titre label="Et pour finir" titre={"Un moment\nd'échange\nentre *agences*"} dur={80} filtre={0.45} taille={96} />
   </AbsoluteFill>
 );
 
@@ -154,7 +153,7 @@ const PlansDeCoupe: React.FC = () => (
     <Sequence from={40} durationInFrames={40}><Plan src="broll-salle" volume={0.25} /></Sequence>
     <Sequence from={80} durationInFrames={45}><Plan src="broll-4" volume={0.25} /></Sequence>
     <Sequence from={125} durationInFrames={45}><Plan src="broll-2" volume={0.25} /></Sequence>
-    <Titre label="Au siège" titre={"Nos agences\n*réunies*"} dur={95} filtre={0.45} taille={104} />
+    <Titre label="Au siège" titre={"Une matinée\nde *formation*"} dur={95} filtre={0.45} taille={104} />
     <Sequence from={105}><Titre label="Témoignages" titre={"Ce que nos\nagences en\n*retiennent*"} dur={65} filtre={0.5} taille={96} /></Sequence>
   </AbsoluteFill>
 );
