@@ -1,4 +1,5 @@
 import React from "react";
+import { getInputProps } from "remotion";
 import { AbsoluteFill, Audio, Img, OffthreadVideo, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig, Easing } from "remotion";
 
 /* Teasing webinaire Location & gestion — vendredi 8 janvier 2027, 9 h – 10 h 30
@@ -14,8 +15,10 @@ import { G } from "../gShapes";
 
 // Montage resserré (loic-montage.mp4, 29,2 s) : sourire de Loïc (IMG_6367, sans parole, son d'ambiance)
 // puis prise IMG_6369 sans les blancs ni le passage hésitant. Voir MONTAGE dans subs.ts.
-const CARTON_AT = 28.55;       // entrée du carton final (sur « Au revoir »)
+const CARTON_AT = 28.79;       // entrée du carton final (sur « Au revoir »)
 const CARTON_S = 4.5;
+// musique choisie au rendu : --props='{"musique":"medias/webinaire/musique-alternative.mp3"}'
+const MUSIQUE = (getInputProps() as { musique?: string }).musique ?? "medias/webinaire/musique-gni-instrumentale-2.mp3";
 const VOIX_AT = 1.97;          // son de la prise coupé avant « Bonjour » (l'ouverture est en musique seule)
 
 /* Musique GNI : pleine sur l'ouverture, baissée (≈ −18 dB) sous la voix de Loïc, remontée sur le carton, fondu de fin */
@@ -24,8 +27,8 @@ const musiqueVolume = (f: number) => {
   const total = (CARTON_AT + CARTON_S);
   let g = 1;
   if (t >= 1.85 && t < 2.25) g = 1 - ((t - 1.85) / 0.4) * 0.86;
-  else if (t >= 2.25 && t < 29.15) g = 0.14;
-  else if (t >= 29.15 && t < 29.85) g = 0.14 + ((t - 29.15) / 0.7) * 0.86;
+  else if (t >= 2.25 && t < 29.39) g = 0.14;
+  else if (t >= 29.39 && t < 30.09) g = 0.14 + ((t - 29.39) / 0.7) * 0.86;
   const fin = interpolate(t, [total - 1.5, total], [1, 0], clamp);
   const debut = interpolate(t, [0, 0.3], [0, 1], clamp);
   return 0.62 * g * fin * debut;
@@ -162,7 +165,7 @@ const Montage: React.FC = () => {
 
 export const Webinaire: React.FC = () => (
   <AbsoluteFill style={{ background: GNI.marine }}>
-    <Audio src={staticFile("medias/webinaire/musique-gni-instrumentale-2.mp3")} volume={musiqueVolume} />
+    <Audio src={staticFile(MUSIQUE)} volume={musiqueVolume} />
     <Sequence durationInFrames={Math.round(MONTAGE_S * FPS)}>
       <Montage />
     </Sequence>
