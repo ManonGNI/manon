@@ -1,6 +1,6 @@
 # Retour en images · Conférence Romain Cartier (18 décembre 2026)
 
-Reel 9:16 (1080 × 1920), 71 s, 30 i/s, son normalisé (-14 LUFS). Charte GNI : marine #2B4258, or #D9AE57 en accent, blanc ; Montserrat ; trait or du « G » comme seule signature graphique.
+Reel 9:16 (1080 × 1920), 74 s, 30 i/s, son normalisé (-14 LUFS). Charte GNI : marine #2B4258, or #D9AE57 en accent, blanc ; Montserrat ; trait or du « G » comme seule signature graphique.
 
 Vidéo finale : `GNI-retour-conference-romain-cartier.mp4`
 
@@ -8,13 +8,13 @@ Vidéo finale : `GNI-retour-conference-romain-cartier.mp4`
 
 | Temps | Plan |
 |---|---|
-| 0 – 11 s | Romain Cartier présente la conférence (bandeau « Romain CARTIER · Conférencier ») |
+| 0 – 14 s | Romain Cartier présente la conférence, jusqu’à « … pour cette belle conférence ! » (bandeau « Romain CARTIER · Conférencier ») |
 | 11 – 14 s | « Retour en images · 15 conseils pour faire de 2027 une année de réussite » sur filtre bleu |
 | 14 – 21 s | Romain Cartier en conférence |
 | 21 – 27 s | Plans de la salle : « Nos agences réunies », puis « Ce que nos agences en retiennent » |
 | 27 – 62 s | 5 témoignages d'agences, sous-titrés (mot prononcé sur pastille or) |
 | 62 – 65 s | Buffet : « Un moment d'échange entre agences » |
-| 65 – 71 s | Logo, « Merci à toutes les agences présentes et à Romain Cartier. », site |
+| 65 – 74 s | Logo, « Merci à toutes les agences présentes et à Romain Cartier. », site |
 
 ## Modifier
 

@@ -183,7 +183,7 @@ const Fin: React.FC = () => {
 
 type Bloc = [number, React.ReactNode];
 const BLOCS: Bloc[] = [
-  [330, <Interview id="romain-intro"><Nom prenom="Romain" nom="Cartier" role="Conférencier" from={6} dur={130} /></Interview>],
+  [423, <Interview id="romain-intro"><Nom prenom="Romain" nom="Cartier" role="Conférencier" from={6} dur={130} /></Interview>],
   [96, <Chapitre />],
   [206, <Interview id="romain-scene" />],
   [170, <PlansDeCoupe />],
