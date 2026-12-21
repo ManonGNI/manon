@@ -165,8 +165,7 @@ const Fin: React.FC = () => {
   const l = (d: number) => ({ opacity: interpolate(f - d, [0, 12], [0, 1], clamp), transform: `translateY(${interpolate(f - d, [0, 16], [24, 0], { ...clamp, easing: ease })}px)` });
   return (
     <AbsoluteFill>
-    <Plan src="broll-3" volume={0.2} zoom={[1.05, 1.15]} />
-    <AbsoluteFill style={{ background: "rgba(43, 66, 88, 0.86)" }} />
+    <AbsoluteFill style={{ background: MARINE }} />
     <AbsoluteFill style={{ padding: `0 ${MARGE}px`, justifyContent: "center" }}>
       <Img src={staticFile("logo/nouveau-logo-blanc.png")} style={{ width: 620, opacity: s, transform: `translateY(${(1 - s) * 30}px)`, marginLeft: -6 }} />
       <div style={{ ...l(22), marginTop: 110, color: BLANC, fontFamily: FONT, fontWeight: 700, fontSize: 54, lineHeight: 1.18 }}>
@@ -181,11 +180,27 @@ const Fin: React.FC = () => {
 // ---------- Montage ----------
 
 type Bloc = [number, React.ReactNode];
+// Extraits de la salle qui défilent (sans texte) : on voit le monde présent. Son d'ambiance discret, voix de la salle coupée.
+const SALLE: [string, number, number][] = [
+  ["salle", 60, 0.25], ["broll-salle", 45, 0.25], ["romain-scene", 60, 0], ["broll-4", 45, 0.25],
+  ["chapitre", 50, 0], ["broll-1", 45, 0.25], ["broll-3", 45, 0.25], ["broll-2", 60, 0.25],
+];
+const Salle: React.FC = () => {
+  let t = 0;
+  return (
+    <AbsoluteFill>
+      {SALLE.map(([src, d, v], i) => {
+        const from = t;
+        t += d;
+        return <Sequence key={i} from={from} durationInFrames={d}><Plan src={src} volume={v} zoom={[1.02, 1.1]} /></Sequence>;
+      })}
+    </AbsoluteFill>
+  );
+};
+
 const BLOCS: Bloc[] = [
   [423, <Interview id="romain-intro"><Nom prenom="Romain" nom="Cartier" role="Conférencier" from={6} dur={130} /></Interview>],
-  [96, <Chapitre />],
-  [206, <Interview id="romain-scene" />],
-  [170, <PlansDeCoupe />],
+  [SALLE.reduce((a, [, d]) => a + d, 0), <Salle />],
   [185, <Interview id="temoin-1" />],
   [120, <Interview id="temoin-2a" />],
   [162, <Interview id="temoin-2b" serre />],
@@ -193,8 +208,8 @@ const BLOCS: Bloc[] = [
   [187, <Interview id="temoin-4" />],
   [110, <Interview id="temoin-5a" />],
   [117, <Interview id="temoin-5b" serre />],
-  [80, <Convivialite />],
-  [165, <Fin />],
+  [80, <Plan src="convivial-1" volume={0.3} />],
+  [150, <Fin />],
 ];
 export const DURATION = BLOCS.reduce((a, [d]) => a + d, 0);
 
