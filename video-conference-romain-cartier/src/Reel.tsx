@@ -180,16 +180,13 @@ const Fin: React.FC = () => {
 // ---------- Montage ----------
 
 type Bloc = [number, React.ReactNode];
-// Extraits de la salle qui défilent (sans texte) : on voit le monde présent. Son d'ambiance discret, voix de la salle coupée.
-const SALLE: [string, number, number][] = [
-  ["salle", 60, 0.25], ["broll-salle", 45, 0.25], ["romain-scene", 60, 0], ["broll-4", 45, 0.25],
-  ["chapitre", 50, 0], ["broll-1", 45, 0.25], ["broll-3", 45, 0.25], ["broll-2", 60, 0.25],
-];
-const Salle: React.FC = () => {
+// Extraits de la salle, sans texte : peu de plans, tous différents (vue d'ensemble, Romain sur scène, public de près),
+// répartis entre les témoignages pour éviter l'effet répétitif. Son d'ambiance discret, voix de la salle coupée.
+const Extraits: React.FC<{ plans: [string, number, number][] }> = ({ plans }) => {
   let t = 0;
   return (
     <AbsoluteFill>
-      {SALLE.map(([src, d, v], i) => {
+      {plans.map(([src, d, v], i) => {
         const from = t;
         t += d;
         return <Sequence key={i} from={from} durationInFrames={d}><Plan src={src} volume={v} zoom={[1.02, 1.1]} /></Sequence>;
@@ -197,15 +194,18 @@ const Salle: React.FC = () => {
     </AbsoluteFill>
   );
 };
+const OUVERTURE_SALLE: [string, number, number][] = [["salle", 66, 0.25], ["romain-scene", 66, 0]];
 
 const BLOCS: Bloc[] = [
   [423, <Interview id="romain-intro"><Nom prenom="Romain" nom="Cartier" role="Conférencier" from={6} dur={130} /></Interview>],
-  [SALLE.reduce((a, [, d]) => a + d, 0), <Salle />],
+  [132, <Extraits plans={OUVERTURE_SALLE} />],
   [185, <Interview id="temoin-1" />],
   [120, <Interview id="temoin-2a" />],
   [162, <Interview id="temoin-2b" serre />],
+  [60, <Plan src="broll-2" volume={0.25} zoom={[1.02, 1.1]} />],
   [207, <Interview id="temoin-3" />],
   [187, <Interview id="temoin-4" />],
+  [54, <Plan src="chapitre" volume={0} zoom={[1.02, 1.1]} />],
   [110, <Interview id="temoin-5a" />],
   [117, <Interview id="temoin-5b" serre />],
   [80, <Plan src="convivial-1" volume={0.3} />],
