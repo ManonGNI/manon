@@ -15,7 +15,9 @@ import { G } from "../gShapes";
 
 // Montage resserré (loic-montage.mp4, 29,2 s) : sourire de Loïc (IMG_6367, sans parole, son d'ambiance)
 // puis prise IMG_6369 sans les blancs ni le passage hésitant. Voir MONTAGE dans subs.ts.
-const CARTON_AT = 28.79;       // entrée du carton final (sur « Au revoir »)
+const AU_REVOIR = SUBS[SUBS.length - 1];          // dernière phrase : « Au revoir ! »
+const CARTON_AT = AU_REVOIR.a - 0.09;            // entrée du carton final (sur « Au revoir »)
+const VOIX_FIN = AU_REVOIR.b - 0.04;             // fin de la voix : la musique remonte
 const CARTON_S = 4.5;
 // musique choisie au rendu : --props='{"musique":"medias/webinaire/musique-alternative.mp3"}'
 const MUSIQUE = (getInputProps() as { musique?: string }).musique ?? "medias/webinaire/musique-gni-instrumentale-2.mp3";
@@ -27,8 +29,8 @@ const musiqueVolume = (f: number) => {
   const total = (CARTON_AT + CARTON_S);
   let g = 1;
   if (t >= 1.85 && t < 2.25) g = 1 - ((t - 1.85) / 0.4) * 0.86;
-  else if (t >= 2.25 && t < 29.39) g = 0.14;
-  else if (t >= 29.39 && t < 30.09) g = 0.14 + ((t - 29.39) / 0.7) * 0.86;
+  else if (t >= 2.25 && t < VOIX_FIN) g = 0.14;
+  else if (t >= VOIX_FIN && t < VOIX_FIN + 0.7) g = 0.14 + ((t - VOIX_FIN) / 0.7) * 0.86;
   const fin = interpolate(t, [total - 1.5, total], [1, 0], clamp);
   const debut = interpolate(t, [0, 0.3], [0, 1], clamp);
   return 0.62 * g * fin * debut;
@@ -147,7 +149,7 @@ const Carton: React.FC = () => {
 };
 
 /* Vidéo montée : recadrage alterné à chaque coupe (plan large / plan serré) pour rendre les coupes franches et dynamiques */
-const ZOOM: Record<string, [number, number]> = { intro: [1.04, 1.1], a: [1, 1.015], b: [1.13, 1.15], d: [1, 1.03] };
+const ZOOM: Record<string, [number, number]> = { intro: [1.04, 1.1], a: [1, 1.03], d: [1.13, 1.15], e: [1, 1.02] };
 const Montage: React.FC = () => {
   const frame = useCurrentFrame();
   const t = frame / FPS;
