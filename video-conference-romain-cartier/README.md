@@ -1,6 +1,6 @@
 # Retour en images · Conférence Romain Cartier (18 décembre 2026)
 
-Reel 9:16 (1080 × 1920), 66 s, 30 i/s, son normalisé (-14 LUFS). Charte GNI : marine #2B4258, or #D9AE57 en accent, blanc ; Montserrat ; trait or du « G » comme seule signature graphique.
+Reel 9:16 (1080 × 1920), 59 s, 30 i/s, son normalisé (-14 LUFS). Charte GNI : marine #2B4258, or #D9AE57 en accent, blanc ; Montserrat ; trait or du « G » comme seule signature graphique.
 
 Vidéo finale : `GNI-retour-conference-romain-cartier.mp4`
 
@@ -14,9 +14,8 @@ Vidéo finale : `GNI-retour-conference-romain-cartier.mp4`
 | 34 – 36 s | Public de près, autour des tables |
 | 36 – 49 s | Témoignages 3 et 4 |
 | 49 – 51 s | Romain Cartier devant son support |
-| 51 – 58 s | Témoignage 5 |
-| 58 – 61 s | Extrait vidéo du buffet |
-| 61 – 66 s | Carton marine : logo, remerciement, site |
+| 51 – 54 s | Témoignage 5 : « J'ai trouvé cette conférence très intéressante. » |
+| 54 – 59 s | Buffet au ralenti léger, logo, « Merci à toutes les agences présentes et à Romain Cartier. », site |
 
 ## Modifier
 

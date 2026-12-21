@@ -158,21 +158,25 @@ const PlansDeCoupe: React.FC = () => (
   </AbsoluteFill>
 );
 
+// Fin chaleureuse : le buffet continue de défiler (léger ralenti), logo et remerciement posés en bas sur un dégradé sombre discret
 const Fin: React.FC = () => {
   const f = useCurrentFrame();
-  const { fps } = useVideoConfig();
-  const s = spring({ frame: f - 4, fps, config: { damping: 200 }, durationInFrames: 26 });
+  const { fps, durationInFrames } = useVideoConfig();
+  const derive = interpolate(f, [0, durationInFrames], [1.02, 1.12]);
+  const voile = interpolate(f, [30, 55], [0, 1], { ...clamp, easing: ease });
+  const s = spring({ frame: f - 40, fps, config: { damping: 200 }, durationInFrames: 24 });
   const l = (d: number) => ({ opacity: interpolate(f - d, [0, 12], [0, 1], clamp), transform: `translateY(${interpolate(f - d, [0, 16], [24, 0], { ...clamp, easing: ease })}px)` });
   return (
-    <AbsoluteFill>
-    <AbsoluteFill style={{ background: MARINE }} />
-    <AbsoluteFill style={{ padding: `0 ${MARGE}px`, justifyContent: "center" }}>
-      <Img src={staticFile("logo/nouveau-logo-blanc.png")} style={{ width: 620, opacity: s, transform: `translateY(${(1 - s) * 30}px)`, marginLeft: -6 }} />
-      <div style={{ ...l(22), marginTop: 110, color: BLANC, fontFamily: FONT, fontWeight: 700, fontSize: 54, lineHeight: 1.18 }}>
-        Merci à toutes les agences présentes et à Romain Cartier.
-      </div>
-      <div style={{ ...l(34), marginTop: 46, color: OR, fontFamily: FONT, fontWeight: 500, fontSize: 36 }}>groupenationalimmobilier.fr</div>
-    </AbsoluteFill>
+    <AbsoluteFill style={{ overflow: "hidden" }}>
+      <OffthreadVideo src={staticFile("clips/convivial-1.mp4")} playbackRate={0.8} volume={0.3} style={{ width: "100%", height: "100%", objectFit: "cover", transform: `scale(${derive})` }} />
+      <AbsoluteFill style={{ background: "linear-gradient(to top, rgba(10,16,22,.78) 0%, rgba(10,16,22,.55) 38%, rgba(10,16,22,0) 62%)", opacity: voile }} />
+      <AbsoluteFill style={{ padding: `0 ${MARGE}px 190px`, justifyContent: "flex-end" }}>
+        <Img src={staticFile("logo/nouveau-logo-blanc.png")} style={{ width: 470, opacity: s, transform: `translateY(${(1 - s) * 30}px)`, marginLeft: -4 }} />
+        <div style={{ ...l(56), marginTop: 60, color: BLANC, fontFamily: FONT, fontWeight: 700, fontSize: 50, lineHeight: 1.2 }}>
+          Merci à toutes les agences présentes et à Romain Cartier.
+        </div>
+        <div style={{ ...l(68), marginTop: 30, color: OR, fontFamily: FONT, fontWeight: 600, fontSize: 36 }}>groupenationalimmobilier.fr</div>
+      </AbsoluteFill>
     </AbsoluteFill>
   );
 };
@@ -206,10 +210,8 @@ const BLOCS: Bloc[] = [
   [207, <Interview id="temoin-3" />],
   [187, <Interview id="temoin-4" />],
   [54, <Plan src="chapitre" volume={0} zoom={[1.02, 1.1]} />],
-  [110, <Interview id="temoin-5a" />],
-  [117, <Interview id="temoin-5b" serre />],
-  [80, <Plan src="convivial-1" volume={0.3} />],
-  [150, <Fin />],
+  [73, <Interview id="temoin-5a" />],
+  [158, <Fin />],
 ];
 export const DURATION = BLOCS.reduce((a, [d]) => a + d, 0);
 
