@@ -1,6 +1,6 @@
 import React from "react";
 import {
-  AbsoluteFill, Easing, Img, OffthreadVideo, Sequence, interpolate, spring, staticFile,
+  Audio,   AbsoluteFill, Easing, Img, OffthreadVideo, Sequence, interpolate, spring, staticFile,
   useCurrentFrame, useVideoConfig,
 } from "remotion";
 import MOTS from "./mots.json";
@@ -210,10 +210,34 @@ const BLOCS: Bloc[] = [
   [207, <Interview id="temoin-3" />],
   [187, <Interview id="temoin-4" />],
   [54, <Plan src="chapitre" volume={0} zoom={[1.02, 1.1]} />],
-  [73, <Interview id="temoin-5a" />],
+  [67, <Interview id="temoin-5a" />],
   [158, <Fin />],
 ];
 export const DURATION = BLOCS.reduce((a, [d]) => a + d, 0);
+
+// Musique (piste Adobe du Drive) : volume réduit pendant les prises de parole, remonté sur les plans de salle et la fin
+const MUSIQUE_PLEINE = 0.3;
+const MUSIQUE_PAROLE = 0.06;
+const RAMPE = 10;
+const PAROLES: [number, number][] = (() => {
+  const r: [number, number][] = [];
+  let t = 0;
+  for (const [d, node] of BLOCS) {
+    if (React.isValidElement(node) && node.type === Interview) r.push([t, t + d]);
+    t += d;
+  }
+  return r;
+})();
+const volumeMusique = (f: number) => {
+  // distance à la parole la plus proche -> rampe douce
+  let v = MUSIQUE_PLEINE;
+  for (const [a, b] of PAROLES) {
+    const k = f < a ? interpolate(f, [a - RAMPE, a], [0, 1], clamp) : f > b ? interpolate(f, [b, b + RAMPE], [1, 0], clamp) : 1;
+    v = Math.min(v, MUSIQUE_PLEINE - (MUSIQUE_PLEINE - MUSIQUE_PAROLE) * k);
+  }
+  const fin = interpolate(f, [DURATION - 45, DURATION - 2], [1, 0], clamp);
+  return v * fin;
+};
 
 export const Reel: React.FC = () => {
   let t = 0;
@@ -224,6 +248,7 @@ export const Reel: React.FC = () => {
         t += d;
         return <Sequence key={i} from={from} durationInFrames={d}>{node}</Sequence>;
       })}
+      <Audio src={staticFile("musique/musique-adobe-6.m4a")} volume={volumeMusique} />
     </AbsoluteFill>
   );
 };
